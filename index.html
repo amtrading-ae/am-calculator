@@ -1,0 +1,1328 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<!-- AM Trading Compound Calculator · Copyright 2026 Amer Ali AlSeiari (AM Trading) · Licensed under the Apache License, Version 2.0 -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="حاسبة ربح تراكمي مجانية ومفتوحة المصدر: نمو الرصيد، ومتى توصل لهدفك، وكم يعني العائد في السنة، وكم لوت تحتاج.">
+<meta name="author" content="Amer Ali AlSeiari — AM Trading">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d0c0a" media="(prefers-color-scheme: dark)">
+<meta property="og:title" content="حاسبة الربح التراكمي · AM Trading">
+<meta property="og:description" content="حاسبة ربح تراكمي مجانية ومفتوحة المصدر: نمو الرصيد، ومتى توصل لهدفك، وكم يعني العائد في السنة، وكم لوت تحتاج.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="الربح التراكمي">
+<title>حاسبة الربح التراكمي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE   work: a money tool for the audience of a gold-trading channel
+   IDEA    a broker's growth slip: what goes in, what it grows to, and what that rate really means over a year
+   PICTURE the balance as a solid gold mass climbing to the right edge, final figure at its summit, the target as a dashed rule it crosses
+   COLOUR  white or warm black ground, warm ink, gold leads every mark, green for profit, red only for risk
+   TYPE    IBM Plex Sans Arabic for display, figures and text
+   LAYOUT  laptop: inputs and reality check beside a tall result card, then plan, gold and table; phone: title, inputs, result, the rest, and a slim result bar while scrolling */
+:root{color-scheme:light;--bg:#fff;--panel:#f8f6f1;--field:#fff;--ink:#16130e;--muted:#6b6457;--line:#e6e0d4;--gold:#b8892b;--gold-ink:#86610f;--gold-soft:#f5ecd4;--up:#0d7a57;--up-soft:#e1f2ea;--down:#b42318;--down-soft:#fbe8e6;--warn:#a85304;--warn-soft:#fcefdd;--on-gold:#1d1606;--on-down:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0d0c0a;--panel:#16140f;--field:#0a0907;--ink:#f3efe6;--muted:#a59e90;--line:#2c2820;--gold:#e0b04a;--gold-ink:#ecc566;--gold-soft:rgba(224,176,74,.13);--up:#4fca9e;--up-soft:rgba(79,202,158,.12);--down:#f2766b;--down-soft:rgba(242,118,107,.13);--warn:#f2a93b;--warn-soft:rgba(242,169,59,.13);--on-down:#1c0907}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0d0c0a;--panel:#16140f;--field:#0a0907;--ink:#f3efe6;--muted:#a59e90;--line:#2c2820;--gold:#e0b04a;--gold-ink:#ecc566;--gold-soft:rgba(224,176,74,.13);--up:#4fca9e;--up-soft:rgba(79,202,158,.12);--down:#f2766b;--down-soft:rgba(242,118,107,.13);--warn:#f2a93b;--warn-soft:rgba(242,169,59,.13);--on-down:#1c0907}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans Arabic",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+.wrap{max-width:1180px;margin-inline:auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:14px 4px}
+.brand{display:flex;align-items:center;gap:10px}
+.mark{width:40px;height:40px;flex:none}
+.brand b{display:block;font-size:17px;line-height:1.2}
+.brand small{display:block;font-size:13px;color:var(--muted)}
+.top-end{display:flex;align-items:center;gap:8px}
+.chan{font-size:14px;font-weight:600;color:var(--gold-ink);text-decoration:none;border:1px solid var(--line);border-radius:10px;padding:7px 12px}
+.seg{display:inline-flex;gap:2px;border:1px solid var(--line);border-radius:12px;padding:3px;background:var(--panel)}
+.seg button{border:0;background:none;color:var(--muted);font:inherit;font-size:14px;font-weight:600;padding:6px 12px;border-radius:9px;cursor:pointer;min-height:36px}
+.seg button[aria-pressed=true]{background:var(--gold-soft);color:var(--gold-ink)}
+.seg.sm button{font-size:13px;padding:4px 10px;min-height:32px}
+button:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.intro{padding-block:14px 18px}
+h1{font-size:clamp(32px,4.6vw,48px);line-height:1.1;margin:0 0 6px;font-weight:700}
+.lede{margin:0;color:var(--muted);font-size:17px;max-width:62ch}
+h2{font-size:18px;line-height:1.3;margin:0;font-weight:700}
+.main{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+.col{display:contents}
+#cIn{order:1}#cRes{order:2}#cReal{order:3}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px}
+.card-h{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.lotf .f-inst,.lotf .f-val{grid-column:1/-1}
+@media (min-width:760px){.fields.lotf{grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr))}.lotf .f-inst,.lotf .f-val{grid-column:auto}}
+.f{display:flex;flex-direction:column}
+.f>input,.f>select,.f>.step{margin-top:auto}
+.f label{font-size:14px;color:var(--muted);line-height:1.3}
+.lr{display:flex;align-items:center;gap:6px;margin-bottom:6px;min-height:24px}
+.lr>label,.lr>.lbl{margin:0}
+.qm{flex:none;width:24px;height:24px;padding:0;border-radius:50%;border:1px solid var(--line);background:var(--field);color:var(--gold-ink);font:inherit;font-size:13px;font-weight:700;line-height:1;display:inline-grid;place-items:center;cursor:pointer}
+.qm[aria-expanded=true]{background:var(--gold-soft);border-color:var(--gold)}
+.hint{margin:0 0 8px;font-size:13.5px;line-height:1.65;font-weight:400;color:var(--ink);background:var(--gold-soft);border-radius:10px;padding:8px 10px;text-align:start}
+.brief{margin:-4px 0 12px;font-size:14px}
+.brief summary{cursor:pointer;color:var(--gold-ink);font-weight:600;padding-block:4px;width:fit-content}
+.brief p,.brief-p{margin:6px 0 0;line-height:1.75;font-size:14.5px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.brief-p{margin:0 0 12px}
+.checkrow{display:flex;align-items:center;gap:8px;margin-top:14px}
+.checkrow .check{margin-top:0}
+#tdWrap .hint{margin:8px 0 0}
+.helpbtn{display:inline-flex;align-items:center;gap:6px;background:none;font:inherit;font-size:14px;font-weight:600;cursor:pointer;min-height:36px}
+.helpbtn[aria-pressed=true]{background:var(--gold-soft);border-color:var(--gold)}
+dialog{border:1px solid var(--line);border-radius:18px;background:var(--panel);color:var(--ink);padding:20px;width:min(440px,calc(100vw - 32px))}
+dialog::backdrop{background:rgba(0,0,0,.5)}
+dialog h2{margin:0 0 8px;font-size:19px}
+dialog p{margin:0 0 16px;line-height:1.7}
+.pdfrow{margin-top:14px}
+#pdfMsg.bad{color:var(--down)}
+.own{color:var(--ink)}
+input,select{width:100%;font:inherit;font-size:16px;font-weight:600;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-height:48px}
+input:focus,select:focus{outline:2px solid var(--gold);outline-offset:0;border-color:transparent}
+.num{font-variant-numeric:tabular-nums;text-align:left}
+:root[dir=rtl] .num{text-align:right}
+.step{display:flex;gap:6px}
+.step input{text-align:center!important}
+.step button{flex:none;width:44px;min-height:48px;border:1px solid var(--line);border-radius:12px;background:var(--field);color:var(--ink);font:inherit;font-size:20px;cursor:pointer}
+.check{display:flex;align-items:center;gap:10px;margin-top:14px;font-size:15px;cursor:pointer}
+.check input{width:20px;height:20px;min-height:0;margin:0;accent-color:var(--gold);flex:none}
+.err{margin:12px 0 0;color:var(--down);font-weight:600;font-size:15px}
+.link{border:0;background:none;color:var(--gold-ink);font:inherit;font-size:14px;font-weight:600;cursor:pointer;padding:6px 2px;min-height:36px}
+.link.danger{color:var(--down)}
+.btn{font:inherit;font-weight:700;font-size:15px;border-radius:12px;padding:10px 16px;min-height:44px;cursor:pointer;border:1px solid var(--gold);background:var(--gold);color:var(--on-gold)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.result{display:flex;flex-direction:column}
+.result.stale>*:not(.lr):not(.hint):not(.brief){opacity:.3}
+.lbl{font-size:14px;color:var(--muted);margin:0}
+.big{font-size:clamp(36px,5.4vw,54px);line-height:1.08;font-weight:700;color:var(--up);margin:6px 0 2px;overflow-wrap:anywhere}
+.big.neg{color:var(--down)}
+.big.zero{color:var(--muted)}
+.cur{font-size:.42em;font-weight:600;color:var(--muted)}
+.formula{margin:0 0 14px;color:var(--muted);font-size:14px;text-align:right}
+:root[dir=ltr] .formula{text-align:left}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.tiles>div{border:1px solid var(--line);border-radius:14px;padding:10px 12px;background:var(--bg)}
+.tiles .tl,.lots .tl{display:flex;align-items:flex-start;justify-content:space-between;gap:6px;font-size:13px;color:var(--muted);line-height:1.35}
+.tiles b{display:block;font-size:18px;margin-top:4px}
+.tiles .cur{display:block;font-size:13px}
+.tiles .hint,.lots .hint{margin:8px 0 0}
+.goal{margin:14px 0 4px;font-weight:600;color:var(--gold-ink)}
+.chart-h{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px}
+.fig{position:relative;height:clamp(230px,56vw,300px);margin-top:8px;direction:ltr;touch-action:pan-y}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+svg text{font:13px "IBM Plex Sans Arabic",system-ui,sans-serif;fill:var(--muted);paint-order:stroke;stroke:var(--panel);stroke-width:4px;stroke-linejoin:round}
+.gl{stroke:var(--line)}
+.ax{stroke:var(--muted);stroke-opacity:.6}
+.ln{fill:none;stroke:var(--gold);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
+.tl{stroke:var(--ink);stroke-opacity:.55;stroke-dasharray:6 5}
+.hl{stroke:var(--ink);stroke-opacity:.3;stroke-dasharray:3 4}
+.hd{fill:var(--panel);stroke:var(--ink);stroke-width:2}
+.end{fill:var(--gold);stroke:var(--panel);stroke-width:2.5}
+.hvl{stroke:var(--muted);stroke-dasharray:2 3}
+.hvc{fill:var(--up);stroke:var(--panel);stroke-width:2}
+.empty{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:16px;color:var(--muted);font-size:15px;border:1px dashed var(--line);border-radius:14px;unicode-bidi:plaintext}
+.lab{position:absolute;left:0;top:0;font-size:13px;font-weight:700;white-space:nowrap;unicode-bidi:plaintext;pointer-events:none;padding:1px 6px;border-radius:7px;background:color-mix(in srgb,var(--panel) 88%,transparent)}
+.lab[data-k=top]{transform:translate(-100%,calc(-100% - 9px));color:var(--gold-ink)}
+.lab[data-k=tgt]{transform:translate(2px,calc(-100% - 4px));font-weight:600}
+.lab[data-k=hit]{transform:translate(-50%,9px);font-weight:600;border:1px solid var(--line);background:var(--panel)}
+.tip{position:absolute;left:0;top:0;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;font-weight:600;padding:5px 9px;border-radius:9px;white-space:nowrap;transform:translate(-50%,calc(-100% - 12px));unicode-bidi:plaintext;z-index:2}
+.badge{display:inline-block;font-size:14px;font-weight:700;padding:3px 12px;border-radius:999px;white-space:nowrap}
+.v-up{background:var(--up-soft);color:var(--up)}
+.v-gold{background:var(--gold-soft);color:var(--gold-ink)}
+.v-warn{background:var(--warn-soft);color:var(--warn)}
+.v-down{background:var(--down-soft);color:var(--down)}
+.v-hot{background:var(--down);color:var(--on-down)}
+.v-mute{background:var(--line);color:var(--muted)}
+.meter{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;margin-top:2px}
+.meter i{height:8px;border-radius:4px;background:var(--c);opacity:.2}
+.meter i:nth-child(-n+2){--c:var(--up)}
+.meter i:nth-child(3){--c:var(--gold)}
+.meter i:nth-child(4){--c:var(--warn)}
+.meter i:nth-child(n+5){--c:var(--down)}
+.meter i.lit{opacity:1}
+.meter i.on{outline:2px solid var(--c);outline-offset:2px}
+.ends{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin:6px 0 2px}
+.facts{margin:0}
+.facts>div{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.facts dt{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:15px}
+.facts dd{margin:0;font-weight:700;font-size:17px;text-align:end}
+.facts dd.hint{flex-basis:100%;margin:2px 0 0;font-size:13.5px;font-weight:400;text-align:start}
+.row2{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px}
+.row2 label{font-size:15px;color:var(--muted)}
+.mini{width:96px;min-height:40px;padding:6px 10px}
+.mini.wide{width:150px}
+.row2 input[type=date]{width:auto;min-height:40px;padding:6px 10px}
+.note{margin:12px 0 0;font-size:15px}
+.muted{color:var(--muted);font-size:14px;margin:8px 0 0}
+details.sub{margin-top:12px;font-size:14px}
+details.sub summary{cursor:pointer;color:var(--gold-ink);font-weight:600;padding-block:4px}
+details.sub ul{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:4px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-inline-end:8px}
+.d1,.d2{background:var(--up)}.d3{background:var(--gold)}.d4{background:var(--warn)}.d5,.d6{background:var(--down)}
+.plan-empty{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}
+.plan-empty p{flex:1 1 260px;margin:0}
+.plan-empty .hint{flex-basis:100%}
+.row2+.hint{margin-top:8px}
+.plan-on{display:grid;gap:0 28px}
+.sum{margin:0;font-weight:600}
+.bar{height:10px;border-radius:5px;background:var(--line);overflow:hidden;margin-top:12px}
+.bar i{display:block;height:100%;width:0;background:var(--gold);border-radius:5px}
+.diff{margin:10px 0 0;font-weight:700}
+.good{color:var(--up)}.warn{color:var(--warn)}.bad{color:var(--down)}
+.mis{margin-top:14px;padding:12px;border-radius:14px;background:var(--gold-soft)}
+.mis p{margin:0 0 10px;font-weight:600}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.sec{margin-top:16px}
+.lots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
+.lots>div{border:1px solid var(--line);border-radius:14px;padding:10px 12px;background:var(--bg)}
+.lots b{display:block;font-size:24px;line-height:1.25;margin-top:4px}
+.lots small{display:block;font-size:13px;color:var(--muted)}
+details.fold{padding:0}
+details.fold>summary{list-style:none;cursor:pointer;padding:16px 18px;font-weight:700;font-size:17px;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:56px}
+details.fold>summary::-webkit-details-marker{display:none}
+details.fold>summary::after{content:"+";font-size:22px;line-height:1;color:var(--gold-ink)}
+details.fold[open]>summary::after{content:"−"}
+.fold .in{padding:0 18px 18px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:start;white-space:nowrap}
+th{color:var(--muted);font-weight:600;font-size:13px}
+tr.hit td{background:var(--gold-soft);font-weight:700}
+#more{margin-top:12px}
+.foot{padding-block:22px 36px;color:var(--muted);font-size:14px}
+.foot p{margin:0 0 6px}
+.foot a{color:var(--gold-ink)}
+.peek{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;align-items:center;gap:10px;width:100%;padding:10px max(5vw,16px) calc(10px + env(safe-area-inset-bottom,0px));background:var(--panel);border:0;border-top:1px solid var(--line);color:var(--ink);font:inherit;font-size:14px;cursor:pointer;text-align:start}
+.peek b{font-size:17px;margin-inline-end:auto}
+@media (max-width:879px){body{padding-bottom:64px}}
+@media (max-width:420px){.brand small{display:none}.step button{width:36px}.step input{padding-inline:4px}}
+@media (max-width:380px){.helpbtn .hl-t{display:none}}
+@media (max-width:760px){.lots{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:599px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.tiles>div:last-child{grid-column:1/-1}}
+@media (min-width:880px){.main{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}.col{display:flex;flex-direction:column;gap:16px}.result{flex:1}.result .fig{flex:1;height:auto;min-height:260px}.plan-on{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.peek{display:none!important}}
+@media (prefers-reduced-motion:no-preference){.bar i{transition:width .4s ease}}
+</style>
+</head>
+<body>
+<header class="wrap top">
+  <div class="brand">
+    <svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><rect x="1" y="1" width="38" height="38" rx="11" fill="var(--panel)" stroke="var(--gold)" stroke-width="1.5"/><path d="M8 30C17 29.5 25 25 31.5 11V31H8Z" fill="var(--gold)" opacity=".22"/><path d="M8 30C17 29.5 25 25 31.5 11" fill="none" stroke="var(--gold)" stroke-width="3" stroke-linecap="round"/><circle cx="31.5" cy="11" r="3.4" fill="var(--up)"/></svg>
+    <div><b id="brandName" dir="ltr">AM Trading</b><small data-i18n="tag">احسبها صح قبل ما تدخل</small></div>
+  </div>
+  <div class="top-end">
+    <a class="chan" id="chanTop" href="#" hidden data-i18n="channel">القناة</a>
+    <button type="button" class="chan helpbtn" id="helpAll" aria-pressed="false"><span aria-hidden="true">؟</span><span class="hl-t" data-i18n="helpAll">الشرح</span></button>
+    <div class="seg" role="group" aria-label="Language"><button type="button" id="lang-ar" aria-pressed="true">عربي</button><button type="button" id="lang-en" aria-pressed="false">EN</button></div>
+  </div>
+</header>
+
+<section class="wrap intro">
+  <h1 data-i18n="h1">الربح التراكمي</h1>
+  <p class="lede" data-i18n="lede">شوف كيف يكبر رصيدك بعائد ثابت لكل فترة، ومتى توصل لهدفك، وكم يعني هالعائد في السنة.</p>
+</section>
+
+<main class="wrap main">
+  <div class="col">
+    <section class="card" id="cIn" aria-labelledby="inH">
+      <div class="card-h"><h2 id="inH" data-i18n="inputs">المدخلات</h2><button type="button" class="link" id="reset" data-i18n="reset">تصفير</button></div>
+      <details class="brief"><summary data-i18n="briefQ">شو هذا القسم؟</summary><p data-i18n="b_inputs"></p></details>
+      <div class="fields">
+        <div class="f"><div class="lr"><label for="capital" data-i18n="capital">رأس المال</label><button type="button" class="qm" aria-controls="h-capital" aria-expanded="false">؟</button></div><p class="hint" id="h-capital" data-i18n="h_capital" hidden></p><input id="capital" class="num" dir="ltr" inputmode="decimal" autocomplete="off" placeholder="0"></div>
+        <div class="f"><div class="lr"><label for="currency" data-i18n="currency">العملة</label><button type="button" class="qm" aria-controls="h-currency" aria-expanded="false">؟</button></div><p class="hint" id="h-currency" data-i18n="h_currency" hidden></p><select id="currency" dir="ltr"></select></div>
+        <div class="f"><div class="lr"><label for="rate" data-i18n="rate">العائد لكل فترة %</label><button type="button" class="qm" aria-controls="h-rate" aria-expanded="false">؟</button></div><p class="hint" id="h-rate" data-i18n="h_rate" hidden></p><input id="rate" class="num" dir="ltr" inputmode="decimal" autocomplete="off" placeholder="0"></div>
+        <div class="f"><div class="lr"><label for="periods" data-i18n="periods">عدد الفترات</label><button type="button" class="qm" aria-controls="h-periods" aria-expanded="false">؟</button></div><p class="hint" id="h-periods" data-i18n="h_periods" hidden></p><div class="step"><button type="button" id="pMinus" aria-label="−1">−</button><input id="periods" class="num" dir="ltr" inputmode="numeric" autocomplete="off" placeholder="0"><button type="button" id="pPlus" aria-label="+1">+</button></div></div>
+        <div class="f"><div class="lr"><label for="ptype" data-i18n="ptype">نوع الفترة</label><button type="button" class="qm" aria-controls="h-ptype" aria-expanded="false">؟</button></div><p class="hint" id="h-ptype" data-i18n="h_ptype" hidden></p><select id="ptype"><option value="day" data-i18n="pt_day">يوم</option><option value="week" data-i18n="pt_week">أسبوع</option><option value="month" data-i18n="pt_month">شهر</option><option value="year" data-i18n="pt_year">سنة</option></select></div>
+        <div class="f"><div class="lr"><label for="target" data-i18n="target">الرصيد المستهدف</label><button type="button" class="qm" aria-controls="h-target" aria-expanded="false">؟</button></div><p class="hint" id="h-target" data-i18n="h_target" hidden></p><input id="target" class="num" dir="ltr" inputmode="decimal" autocomplete="off" placeholder="0"></div>
+      </div>
+      <div id="tdWrap"><div class="checkrow"><label class="check" for="tdays"><input type="checkbox" id="tdays"><span data-i18n="tdays">أيام التداول فقط، بدون السبت والأحد</span></label><button type="button" class="qm" aria-controls="h-tdays" aria-expanded="false">؟</button></div><p class="hint" id="h-tdays" data-i18n="h_tdays" hidden></p></div>
+      <p class="err" id="err" role="alert" hidden></p>
+    </section>
+
+    <section class="card" id="cReal" aria-labelledby="realH">
+      <div class="card-h"><h2 id="realH" data-i18n="reality">ميزان الواقعية</h2><span class="badge" id="badge"></span></div>
+      <details class="brief"><summary data-i18n="briefQ">شو هذا القسم؟</summary><p data-i18n="b_real"></p></details>
+      <div class="meter" id="meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="ends" aria-hidden="true"><span data-i18n="calmEnd">متحفظ</span><span data-i18n="gambleEnd">مقامرة</span></div>
+      <dl class="facts">
+        <div><dt><span data-i18n="yearEq">يعادل في السنة</span><button type="button" class="qm" aria-controls="h-yearEq" aria-expanded="false">؟</button></dt><dd id="yearEq">—</dd><dd class="hint" id="h-yearEq" data-i18n="h_yearEq" hidden></dd></div>
+        <div><dt><span data-i18n="thousand">كل 1,000 تصير بعد سنة</span><button type="button" class="qm" aria-controls="h-thousand" aria-expanded="false">؟</button></dt><dd id="thousand">—</dd><dd class="hint" id="h-thousand" data-i18n="h_thousand" hidden></dd></div>
+        <div><dt><span id="needRLbl">الربح الصافي المطلوب</span><button type="button" class="qm" aria-controls="h-needR" aria-expanded="false">؟</button></dt><dd id="needR">—</dd><dd class="hint" id="h-needR" data-i18n="h_needR" hidden></dd></div>
+      </dl>
+      <div class="row2"><div class="lr"><label for="risk" data-i18n="riskLbl">مخاطرتك لكل صفقة %</label><button type="button" class="qm" aria-controls="h-risk" aria-expanded="false">؟</button></div><input id="risk" class="num mini" dir="ltr" inputmode="decimal" autocomplete="off" placeholder="0"></div>
+      <p class="hint" id="h-risk" data-i18n="h_risk" hidden></p>
+      <p class="note" id="vText"></p>
+      <details class="sub"><summary data-i18n="how">كيف نقيّم؟</summary><ul id="scale"></ul><p class="muted" id="yearBasis"></p></details>
+    </section>
+  </div>
+
+  <div class="col">
+    <section class="card result" id="cRes" aria-live="polite">
+      <details class="brief"><summary data-i18n="briefQ">شو هذا القسم؟</summary><p data-i18n="b_result"></p></details>
+      <div class="lr"><p class="lbl" id="expLbl">الرصيد المتوقع</p><button type="button" class="qm" aria-controls="h-final" aria-expanded="false">؟</button></div>
+      <p class="hint" id="h-final" data-i18n="h_final" hidden></p>
+      <p class="big" id="final">—</p>
+      <p class="formula" id="formula" dir="ltr"></p>
+      <div class="tiles">
+        <div><span class="tl"><span data-i18n="net">صافي الربح</span><button type="button" class="qm" aria-controls="h-net" aria-expanded="false">؟</button></span><b id="net">—</b><p class="hint" id="h-net" data-i18n="h_net" hidden></p></div>
+        <div><span class="tl"><span data-i18n="total">العائد الكلي</span><button type="button" class="qm" aria-controls="h-total" aria-expanded="false">؟</button></span><b id="total">—</b><p class="hint" id="h-total" data-i18n="h_total" hidden></p></div>
+        <div><span class="tl"><span data-i18n="need">المطلوب للهدف في نفس المدة</span><button type="button" class="qm" aria-controls="h-need" aria-expanded="false">؟</button></span><b id="need">—</b><p class="hint" id="h-need" data-i18n="h_need" hidden></p></div>
+      </div>
+      <p class="goal" id="goal"></p>
+      <div class="chart-h"><span class="lr"><span class="lbl" data-i18n="growth">نمو الرصيد</span><button type="button" class="qm" aria-controls="h-chart" aria-expanded="false">؟</button></span><div class="seg sm" role="group" aria-label="Scale"><button type="button" id="sc-lin" aria-pressed="true" data-i18n="lin">خطي</button><button type="button" id="sc-log" aria-pressed="false" data-i18n="log">لوغاريتمي</button></div></div>
+      <p class="hint" id="h-chart" data-i18n="h_chart" hidden></p>
+      <div class="fig" id="fig"><svg id="chart" role="img" aria-label=""></svg><div class="lab" id="labTop" data-k="top" hidden></div><div class="lab" id="labTgt" data-k="tgt" hidden></div><div class="lab" id="labHit" data-k="hit" hidden></div><div class="tip" id="tip" hidden></div><div class="empty" id="figEmpty" data-i18n="figEmpty" hidden>الرسم يظهر هنا بعد ما تكتب أرقامك</div></div>
+    </section>
+  </div>
+</main>
+
+<section class="wrap sec">
+  <article class="card" id="planCard" aria-labelledby="planH">
+    <div class="card-h"><h2 id="planH" data-i18n="plan">خطتي</h2><button type="button" class="link danger" id="planDel" hidden data-i18n="del">حذف الخطة</button></div>
+    <details class="brief"><summary data-i18n="briefQ">شو هذا القسم؟</summary><p data-i18n="b_plan"></p></details>
+    <div class="plan-empty" id="planEmpty">
+      <p class="muted" data-i18n="planEmpty">احفظ الأرقام الحالية كخطة، وتابع كل يوم وين المفروض يكون رصيدك.</p>
+      <div class="row2"><div class="lr"><label for="planStart" data-i18n="start">تاريخ البداية</label><button type="button" class="qm" aria-controls="h-start" aria-expanded="false">؟</button></div><input type="date" id="planStart"></div>
+      <p class="hint" id="h-start" data-i18n="h_start" hidden></p>
+      <button type="button" class="btn" id="planSave" data-i18n="save">احفظ كخطتي</button>
+    </div>
+    <div class="plan-on" id="planOn" hidden>
+      <div>
+        <p class="sum" id="planSum"></p>
+        <div class="bar"><i id="planBar"></i></div>
+        <p class="muted" id="planNow"></p>
+        <div class="row2"><div class="lr"><label for="planStart2" data-i18n="start">تاريخ البداية</label><button type="button" class="qm" aria-controls="h-start2" aria-expanded="false">؟</button></div><input type="date" id="planStart2"></div>
+        <p class="hint" id="h-start2" data-i18n="h_start" hidden></p>
+        <div class="btns pdfrow"><button type="button" class="btn" id="planPdf" data-i18n="pdfBtn">حفظ خطتي PDF</button></div>
+        <p class="muted" id="pdfMsg" role="status" hidden></p>
+      </div>
+      <div>
+        <dl class="facts">
+          <div><dt><span data-i18n="shouldNow">المفروض رصيدك الحين</span><button type="button" class="qm" aria-controls="h-should" aria-expanded="false">؟</button></dt><dd id="planShould">—</dd><dd class="hint" id="h-should" data-i18n="h_should" hidden></dd></div>
+          <div><dt><span data-i18n="endTarget">هدف نهاية الفترة</span><button type="button" class="qm" aria-controls="h-end" aria-expanded="false">؟</button></dt><dd id="planEnd">—</dd><dd class="hint" id="h-end" data-i18n="h_end" hidden></dd></div>
+          <div><dt><label for="planActual" data-i18n="actual">رصيدك الفعلي</label><button type="button" class="qm" aria-controls="h-actual" aria-expanded="false">؟</button></dt><dd><input id="planActual" class="num mini wide" dir="ltr" inputmode="decimal" autocomplete="off" placeholder="0"></dd><dd class="hint" id="h-actual" data-i18n="h_actual" hidden></dd></div>
+        </dl>
+        <p class="diff" id="planDiff"></p>
+      </div>
+      <div class="mis" id="planMis" hidden>
+        <p data-i18n="mis">الأرقام في الحاسبة تختلف عن خطتك المحفوظة.</p>
+        <div class="btns"><button type="button" class="btn" id="planReplace" data-i18n="replace">استبدل الخطة بهذه الأرقام</button><button type="button" class="btn ghost" id="planLoad" data-i18n="load">اعرض خطتي</button></div>
+      </div>
+    </div>
+  </article>
+
+  <article class="card sec" id="goldCard" aria-labelledby="goldH">
+    <div class="card-h"><h2 id="goldH" data-i18n="goldH">ترجمها للوت: كم لوت تحتاج؟</h2></div>
+    <details class="brief"><summary data-i18n="briefQ">شو هذا القسم؟</summary><p data-i18n="b_gold"></p></details>
+    <div class="fields lotf">
+      <div class="f f-inst"><div class="lr"><label for="inst" data-i18n="inst">الأداة</label><button type="button" class="qm" aria-controls="h-inst" aria-expanded="false">؟</button></div><p class="hint" id="h-inst" data-i18n="h_inst" hidden></p><select id="inst"></select></div>
+      <div class="f"><div class="lr"><label for="gMove" id="gMoveL">الحركة الصافية (دولار)</label><button type="button" class="qm" aria-controls="h-gMove" aria-expanded="false">؟</button></div><p class="hint" id="h-gMove" data-i18n="h_gMove" hidden></p><input id="gMove" class="num" dir="ltr" inputmode="decimal" autocomplete="off" placeholder="0"></div>
+      <div class="f"><div class="lr"><label for="gStop" id="gStopL">الستوب (دولار)</label><button type="button" class="qm" aria-controls="h-gStop" aria-expanded="false">؟</button></div><p class="hint" id="h-gStop" data-i18n="h_gStop" hidden></p><input id="gStop" class="num" dir="ltr" inputmode="decimal" autocomplete="off" placeholder="0"></div>
+      <div class="f f-val"><div class="lr"><label for="gVal" id="gValL">ربح اللوت لكل دولار حركة ($)</label><button type="button" class="qm" aria-controls="h-gVal" aria-expanded="false">؟</button></div><p class="hint" id="h-gVal" data-i18n="h_gVal" hidden></p><input id="gVal" class="num" dir="ltr" inputmode="decimal" autocomplete="off" placeholder="0"></div>
+    </div>
+    <div class="lots">
+      <div><span class="tl"><span data-i18n="lot1">لوت أول فترة</span><button type="button" class="qm" aria-controls="h-lot1" aria-expanded="false">؟</button></span><b id="lot1">—</b><small id="lot1s"></small><p class="hint" id="h-lot1" data-i18n="h_lot1" hidden></p></div>
+      <div><span class="tl"><span data-i18n="lotN">لوت آخر فترة</span><button type="button" class="qm" aria-controls="h-lotN" aria-expanded="false">؟</button></span><b id="lotN">—</b><small id="lotNs"></small><p class="hint" id="h-lotN" data-i18n="h_lotN" hidden></p></div>
+      <div><span class="tl"><span data-i18n="risk1">مخاطرة أول صفقة</span><button type="button" class="qm" aria-controls="h-risk1" aria-expanded="false">؟</button></span><b id="risk1">—</b><small id="risk1s"></small><p class="hint" id="h-risk1" data-i18n="h_risk1" hidden></p></div>
+      <div><span class="tl"><span data-i18n="wipe">حركة تصفّر الحساب بدون ستوب</span><button type="button" class="qm" aria-controls="h-wipe" aria-expanded="false">؟</button></span><b id="wipe">—</b><small data-i18n="wipeS">على لوت أول فترة</small><p class="hint" id="h-wipe" data-i18n="h_wipe" hidden></p></div>
+    </div>
+    <p class="muted" data-i18n="gNote">اللوت = ربح الفترة ÷ (الحركة الصافية × ربح اللوت لكل وحدة حركة)، مقرّبًا للأعلى.</p>
+    <p class="muted" id="gUsd" data-i18n="gUsd" hidden>حساب اللوت بالدولار، فحوّل رأس المال للدولار ليطلع اللوت دقيقًا.</p>
+  </article>
+
+  <details class="card fold sec" id="schedBox">
+    <summary data-i18n="sched">الجدول فترة بفترة</summary>
+    <div class="in">
+      <p class="brief-p" data-i18n="b_sched"></p>
+      <div class="scroll"><table><thead><tr><th>#</th><th data-i18n="c_d">التاريخ</th><th id="thP">الربح</th><th id="thB">الرصيد</th></tr></thead><tbody id="tbody"></tbody></table></div>
+      <button type="button" class="btn ghost" id="more" hidden data-i18n="more">اعرض 100 فترة إضافية</button>
+    </div>
+  </details>
+</section>
+
+<footer class="wrap foot">
+  <p data-i18n="fine">الحساب نظري: نفس العائد في كل فترة، بدون خسائر ولا تكاليف ولا سحب. للتعليم فقط، وليس نصيحة مالية.</p>
+  <p class="own">© 2026 <bdi id="ownBrand">AM Trading</bdi><span id="ownWrap"> · <bdi id="ownName">Amer Ali AlSeiari</bdi></span></p>
+  <p><span data-i18n="oss">الكود مفتوح المصدر برخصة</span> <bdi>Apache 2.0</bdi><span id="repoWrap" hidden> · <a id="repoLink" href="#" data-i18n="code">الكود المصدري</a></span><span id="chanWrap" hidden> · <a id="chanLink" href="#" data-i18n="channel">القناة</a></span></p>
+  <p data-i18n="tm">الاسم والشعار ملك AM Trading وما تشملهم الرخصة، وأي نسخة من الكود لازم تحتفظ باسم صاحبه.</p>
+</footer>
+
+<button type="button" class="peek" id="peek" hidden><span data-i18n="peek">الرصيد المتوقع</span><b id="peekVal"></b><span class="badge" id="peekBadge"></span></button>
+
+<dialog id="pdfAsk" aria-labelledby="pdfAskH">
+  <h2 id="pdfAskH" data-i18n="askH">انحفظت خطتك</h2>
+  <p data-i18n="askP">خطتك محفوظة في هالجهاز. تبا تحفظ نسخة PDF في ملفاتك عشان تطبعها أو ترجعلها؟</p>
+  <div class="btns"><button type="button" class="btn" id="askPdf" data-i18n="askPdf">حفظ ملف PDF</button><button type="button" class="btn ghost" id="askStay" data-i18n="askStay">البقاء في الموقع</button></div>
+</dialog>
+
+<script>
+{
+/*! AM Trading Compound Calculator · Copyright 2026 Amer Ali AlSeiari (AM Trading) · Licensed under the Apache License, Version 2.0 */
+/* ====== الإعدادات: عدّل هنا ====== */
+const CONFIG = {
+  brandName: "AM Trading",
+  owner: "Amer Ali AlSeiari", // صاحب الأداة: يظهر أسفل الصفحة وفي ملف الخطة
+  siteUrl: "",      // رابط موقعك بعد النشر، يظهر أسفل صفحات ملف الخطة (على GitHub Pages ينكتب تلقائيًا)
+  repoUrl: "",      // رابط المستودع، يظهر أسفل الصفحة
+  channelUrl: "",   // رابط قناتك، يظهر زر القناة
+  defaults: { capital: 0, currency: "USD", rate: 0, periods: 0, ptype: "day", target: 0, tdays: true, risk: 0, inst: "xau", gVal: 100, gMove: 0, gStop: 0 }
+};
+/* الأدوات الجاهزة: v = ربح اللوت الواحد لكل وحدة حركة بالدولار (الشائع عند أغلب الوسطاء) */
+const INST = [
+  { k: "xau", g: "com", u: "usd", v: 100, s: "XAUUSD" },
+  { k: "xag", g: "com", u: "usd", v: 5000, s: "XAGUSD" },
+  { k: "oil", g: "com", u: "usd", v: 100, s: "USOIL" },
+  { k: "fx", g: "fx", u: "pip", v: 10, s: "EURUSD · GBPUSD · AUDUSD" },
+  { k: "btc", g: "cry", u: "usd", v: 1, s: "BTCUSD" },
+  { k: "eth", g: "cry", u: "usd", v: 1, s: "ETHUSD" },
+  { k: "nas", g: "idx", u: "pt", v: 1, s: "NAS100" },
+  { k: "us30", g: "idx", u: "pt", v: 1, s: "US30" },
+  { k: "spx", g: "idx", u: "pt", v: 1, s: "SPX500" },
+  { k: "oth", g: "oth", u: "unit", v: 0, s: "" }
+];
+const instOf = k => INST.find(x => x.k === k) || INST[0];
+const SITE = CONFIG.siteUrl || (/\.github\.io$/.test(location.hostname) ? location.origin + location.pathname.replace(/index\.html$/, "") : "");
+const CURRENCIES = ["USD", "AED", "SAR", "KWD", "QAR", "BHD", "OMR", "EGP", "EUR", "GBP", "USDT"];
+
+const TXT = {
+  ar: {
+    title: "حاسبة الربح التراكمي", tag: "احسبها صح قبل ما تدخل", channel: "القناة",
+    h1: "الربح التراكمي", lede: "شوف كيف يكبر رصيدك بعائد ثابت لكل فترة، ومتى توصل لهدفك، وكم يعني هالعائد في السنة.",
+    inputs: "المدخلات", reset: "تصفير", capital: "رأس المال", currency: "العملة", rate: "العائد لكل فترة %",
+    periods: "عدد الفترات", ptype: "نوع الفترة", target: "الرصيد المستهدف",
+    pt_day: "يوم", pt_week: "أسبوع", pt_month: "شهر", pt_year: "سنة", tdays: "أيام التداول فقط، بدون السبت والأحد",
+    expAfter: "الرصيد المتوقع بعد {n}", expBlank: "الرصيد المتوقع", fillIn: "اكتب رأس المال وعدد الفترات، والنتيجة تطلع هنا مباشرة.",
+    fillReal: "التقييم يطلع بعد ما تكتب أرقامك.", figEmpty: "الرسم يظهر هنا بعد ما تكتب أرقامك", net: "صافي الربح", total: "العائد الكلي", need: "المطلوب للهدف في نفس المدة", reached: "محقق",
+    goalIn: "تصل للهدف نظريًا بعد {n}، تقريبًا في {d}.", goalAlready: "رصيدك الحالي أعلى من الهدف.",
+    goalNever: "بهذا العائد ما توصل للهدف.", goalNone: "اكتب رصيدًا مستهدفًا ويطلع لك متى توصل.",
+    growth: "نمو الرصيد", lin: "خطي", log: "لوغاريتمي", tgtLbl: "الهدف", tgtOff: "الهدف أعلى من حدود الرسم",
+    periodN: "الفترة {k}", chartAria: "نمو الرصيد من {a} إلى {b} خلال {n}",
+    reality: "ميزان الواقعية", calmEnd: "متحفظ", gambleEnd: "مقامرة", yearEq: "يعادل في السنة", thousand: "كل 1,000 تصير بعد سنة",
+    needR: "الربح الصافي المطلوب {per}", needRVal: "{x} × مخاطرة الصفقة", riskLbl: "مخاطرتك لكل صفقة %",
+    v_calm: "متحفظ", v_strong: "قوي", v_rare: "استثنائي", v_high: "خطر عالي", v_severe: "خطر شديد", v_gamble: "مقامرة", v_loss: "خسارة", v_flat: "بدون نمو",
+    d_calm: "نمو هادئ لا يحتاج مخاطرة كبيرة في كل صفقة.",
+    d_strong: "عائد قوي. الاستمرار عليه سنوات يحتاج انضباطًا وأفضلية حقيقية.",
+    d_rare: "عائد استثنائي يقارب مضاعفة الحساب في السنة. قليل من يحافظ عليه سنوات.",
+    d_high: "يحتاج مخاطرة مرتفعة في كل صفقة، والتراجعات الكبيرة متوقعة في الطريق.",
+    d_severe: "يتطلب مخاطرة تخلي سلسلة خسائر قصيرة تمسح جزءًا كبيرًا من الحساب.",
+    d_gamble: "يعني إن الحساب يكبر أكثر من 100 ضعف في السنة. الخطة المبنية عليه تحتاج مخاطرة قد تمسح الحساب كله.",
+    d_loss: "العائد سالب، والرصيد ينقص كل فترة.", d_flat: "بدون عائد يبقى الرصيد كما هو.",
+    how: "كيف نقيّم؟",
+    scale: ["متحفظ: حتى +10% في السنة", "قوي: حتى +30%", "استثنائي: حتى ضعف الحساب", "خطر عالي: حتى 10 أضعاف", "خطر شديد: حتى 100 ضعف", "مقامرة: أكثر من 100 ضعف في السنة"],
+    yearBasis: "السنة هنا {n}.",
+    plan: "خطتي", del: "حذف الخطة", delSure: "اضغط مرة ثانية للحذف",
+    planEmpty: "احفظ الأرقام الحالية كخطة، وتابع كل يوم وين المفروض يكون رصيدك.", start: "تاريخ البداية", save: "احفظ كخطتي",
+    planSum: "رأس المال {c} · {r} {per} · {n} · بدأت {d}", planNow: "الفترة {k} من {n}، تنتهي {d}", todayW: "اليوم",
+    planWait: "الخطة تبدأ {d}.", planDone: "انتهت مدة الخطة.",
+    shouldNow: "المفروض رصيدك الحين", endTarget: "هدف نهاية الفترة", actual: "رصيدك الفعلي",
+    ahead: "متقدم على الخطة بـ {x} ({p})", behind: "متأخر عن الخطة بـ {x} ({p})", even: "مطابق للخطة.",
+    mis: "الأرقام في الحاسبة تختلف عن خطتك المحفوظة.", replace: "استبدل الخطة بهذه الأرقام", load: "اعرض خطتي",
+    goldH: "ترجمها للوت: كم لوت تحتاج؟", inst: "الأداة", gMoveL: "الحركة الصافية ({u})", gStopL: "الستوب ({u})", gValL: "ربح اللوت لكل {u1} ($)",
+    ig_com: "سلع", ig_fx: "فوركس", ig_cry: "كريبتو", ig_idx: "مؤشرات", ig_oth: "غيرها",
+    i_xau: "الذهب", i_xag: "الفضة", i_oil: "النفط", i_fx: "أزواج الفوركس اللي تنتهي بالدولار", i_btc: "البتكوين", i_eth: "الإيثيريوم",
+    i_nas: "ناسداك 100", i_us30: "داو جونز 30", i_spx: "إس آند بي 500", i_oth: "أداة ثانية (اكتب القيمة بنفسك)",
+    u_usd: "دولار", u_pip: "نقطة", u_pt: "نقطة", u_unit: "وحدة", u1_usd: "دولار حركة", u1_pip: "نقطة", u1_pt: "نقطة", u1_unit: "وحدة حركة",
+    lot1: "لوت أول فترة", lotN: "لوت آخر فترة", risk1: "مخاطرة أول صفقة", wipe: "حركة تصفّر الحساب بدون ستوب",
+    profitOf: "ربح {x}", riskS: "خسارة {x} لو ضرب الستوب", wipeS: "على لوت أول فترة",
+    gNote: "اللوت = ربح الفترة ÷ (الحركة الصافية × ربح اللوت لكل وحدة حركة)، مقرّبًا للأعلى. القيم الجاهزة هي الشائعة عند أغلب الوسطاء وتختلف من منصة لمنصة، فتأكد من مواصفات الرمز في منصتك.",
+    gUsd: "حساب اللوت بالدولار، فحوّل رأس المال للدولار ليطلع اللوت دقيقًا.",
+    sched: "الجدول فترة بفترة", schedNote: "التواريخ تبدأ من اليوم.", c_d: "التاريخ", c_p: "الربح", c_b: "الرصيد", more: "اعرض 100 فترة إضافية",
+    fine: "الحساب نظري: نفس العائد في كل فترة، بدون خسائر ولا تكاليف ولا سحب. للتعليم فقط، وليس نصيحة مالية.",
+    oss: "الكود مفتوح المصدر برخصة", code: "الكود المصدري", peek: "الرصيد المتوقع",
+    tm: "الاسم والشعار ملك AM Trading وما تشملهم الرخصة، وأي نسخة من الكود لازم تحتفظ باسم صاحبه.",
+    eCap: "رأس المال ما يكون بالسالب.", eRate: "العائد لازم يكون أكبر من −100 وحتى 1000.", ePer: "عدد الفترات من 1 إلى 5000.",
+    per_day: "يوميًا", per_week: "أسبوعيًا", per_month: "شهريًا", per_year: "سنويًا", bn: "مليار", tn: "تريليون", qn: "كوادريليون"
+  },
+  en: {
+    title: "Compound Profit Calculator", tag: "Do the math before you trade", channel: "Channel",
+    h1: "Compound profit", lede: "See how your balance grows at a fixed return per period, when you reach your target, and what that return means over a year.",
+    inputs: "Inputs", reset: "Clear", capital: "Starting capital", currency: "Currency", rate: "Return per period %",
+    periods: "Number of periods", ptype: "Period", target: "Target balance",
+    pt_day: "Day", pt_week: "Week", pt_month: "Month", pt_year: "Year", tdays: "Trading days only (skip Saturday and Sunday)",
+    expAfter: "Projected balance after {n}", expBlank: "Projected balance", fillIn: "Enter your capital and number of periods to see the result here.",
+    fillReal: "The rating appears once you enter your numbers.", figEmpty: "The chart appears here once you enter your numbers", net: "Net profit", total: "Total return", need: "Needed for the target in the same time", reached: "Reached",
+    goalIn: "In theory you reach the target after {n}, around {d}.", goalAlready: "Your balance is already above the target.",
+    goalNever: "At this return you never reach the target.", goalNone: "Enter a target balance to see when you reach it.",
+    growth: "Balance growth", lin: "Linear", log: "Log", tgtLbl: "Target", tgtOff: "Target is above the chart",
+    periodN: "Period {k}", chartAria: "Balance growth from {a} to {b} over {n}",
+    reality: "Reality check", calmEnd: "Conservative", gambleEnd: "Gamble", yearEq: "Equivalent per year", thousand: "Every 1,000 after a year",
+    needR: "Net profit needed {per}", needRVal: "{x} × the risk per trade", riskLbl: "Your risk per trade %",
+    v_calm: "Conservative", v_strong: "Strong", v_rare: "Exceptional", v_high: "High risk", v_severe: "Severe risk", v_gamble: "Gamble", v_loss: "Loss", v_flat: "No growth",
+    d_calm: "Steady growth that does not need large risk on each trade.",
+    d_strong: "A strong return. Keeping it up for years takes discipline and a real edge.",
+    d_rare: "An exceptional return, close to doubling the account each year. Few people sustain it for years.",
+    d_high: "Needs high risk on every trade, and large drawdowns along the way are likely.",
+    d_severe: "Needs so much risk that a short losing streak can wipe out a large part of the account.",
+    d_gamble: "The account would grow more than 100-fold a year. A plan built on it needs risk that can wipe out the whole account.",
+    d_loss: "The return is negative, so the balance shrinks every period.", d_flat: "With no return the balance stays the same.",
+    how: "How we rate it",
+    scale: ["Conservative: up to +10% a year", "Strong: up to +30%", "Exceptional: up to doubling the account", "High risk: up to 10×", "Severe risk: up to 100×", "Gamble: more than 100× a year"],
+    yearBasis: "A year here is {n}.",
+    plan: "My plan", del: "Delete plan", delSure: "Tap again to delete",
+    planEmpty: "Save the current numbers as a plan and check each day where your balance should be.", start: "Start date", save: "Save as my plan",
+    planSum: "Capital {c} · {r} {per} · {n} · started {d}", planNow: "Period {k} of {n}, ends {d}", todayW: "today",
+    planWait: "The plan starts {d}.", planDone: "The plan period is over.",
+    shouldNow: "Where your balance should be now", endTarget: "Target at the end of this period", actual: "Your actual balance",
+    ahead: "Ahead of plan by {x} ({p})", behind: "Behind plan by {x} ({p})", even: "Right on plan.",
+    mis: "The numbers in the calculator differ from your saved plan.", replace: "Replace the plan with these numbers", load: "Show my plan",
+    goldH: "Translate it to lots: what size do you need?", inst: "Instrument", gMoveL: "Net move ({u})", gStopL: "Stop ({u})", gValL: "Lot profit per {u1} ($)",
+    ig_com: "Commodities", ig_fx: "Forex", ig_cry: "Crypto", ig_idx: "Indices", ig_oth: "Other",
+    i_xau: "Gold", i_xag: "Silver", i_oil: "Crude oil", i_fx: "Forex pairs ending in USD", i_btc: "Bitcoin", i_eth: "Ethereum",
+    i_nas: "Nasdaq 100", i_us30: "Dow Jones 30", i_spx: "S&P 500", i_oth: "Other (enter the value yourself)",
+    u_usd: "$", u_pip: "pips", u_pt: "points", u_unit: "units", u1_usd: "$1 move", u1_pip: "pip", u1_pt: "point", u1_unit: "unit of movement",
+    lot1: "First-period lot", lotN: "Last-period lot", risk1: "First-trade risk", wipe: "Move that wipes the account with no stop",
+    profitOf: "profit {x}", riskS: "loses {x} if the stop is hit", wipeS: "on the first-period lot",
+    gNote: "Lot = period profit ÷ (net move × lot profit per unit of movement), rounded up. The preset values are the common ones at most brokers and vary between platforms, so check the symbol specification on yours.",
+    gUsd: "Lot sizing is in dollars, so convert your capital to dollars for an exact lot.",
+    sched: "Period-by-period table", schedNote: "Dates start today.", c_d: "Date", c_p: "Profit", c_b: "Balance", more: "Show 100 more periods",
+    fine: "Theoretical math: the same return every period, with no losses, costs or withdrawals. For education only, not financial advice.",
+    oss: "Open source under the", code: "Source code", peek: "Projected balance",
+    tm: "The AM Trading name and logo are not covered by the license, and every copy of the code must keep its author's notice.",
+    eCap: "Capital cannot be negative.", eRate: "Return must be above −100 and up to 1000.", ePer: "Periods must be from 1 to 5000.",
+    per_day: "per day", per_week: "per week", per_month: "per month", per_year: "per year", bn: "billion", tn: "trillion", qn: "quadrillion"
+  }
+};
+/* ====== الشرح: نبذة لكل قسم وسطر لكل خانة (باللهجة الإماراتية) + نصوص ملف الخطة ====== */
+Object.assign(TXT.ar, {
+  helpAll: "الشرح", helpFor: "شرح: {x}", briefQ: "شو هذا القسم؟",
+  b_inputs: "هني تكتب أرقامك: رأس مالك، وكم نسبة الربح اللي تباها كل فترة، وكم فترة. ما يبالك تضغط أي زر، النتيجة تتغير بروحها أول ما تكتب. الخانات اللازمة بس رأس المال وعدد الفترات، والباقي على كيفك. وزر «تصفير» يرجّع كل شي صفر.",
+  b_result: "هني تشوف وين بيوصل حسابك لو مشيت على نفس النسبة كل فترة. الرقم الكبير رصيدك في آخر المدة، وتحته المعادلة اللي انحسب منها، وتحتها ربحك ونسبتك وكم يبالك عشان توصل هدفك. والرسم يوريك كيف يكبر الحساب فترة بفترة. وترا الحساب نظري، يعني يفترض إن ما في ولا يوم خسارة.",
+  b_real: "النسبة اليومية تخدع: 5% في اليوم تبين شوية، بس لو كملت عليها سنة الحساب يكبر أكثر من 200 ألف ضعف. الميزان ياخذ نسبتك ويحسب وين بتوصل لو كملت عليها سنة كاملة، وعقب يعطيها درجة من «متحفظ» لين «مقامرة»، والشريط الملون نفس الدرجات من الأخضر لين الأحمر. الميزان ما يقولك بتربح أو بتخسر، بس يقيس شكثر هدفك صعب.",
+  b_plan: "لو عجبتك الأرقام، احفظها كخطة وتابعها يوم بيوم. الحاسبة تقولك وين المفروض يكون رصيدك اليوم وتقارنه برصيدك الحقيقي، وتقدر تحفظ الخطة ملف PDF تطبعه أو تحتفظ فيه. الخطة تنحفظ في جهازك بس، وما حد غيرك يشوفها.",
+  b_gold: "هالقسم يحوّل نسبتك لشي تنفذه في المنصة: كم لوت تدخل. اختار الأداة اللي تتداولها، ذهب أو فضة أو نفط أو فوركس أو كريبتو أو مؤشرات، واكتب كم تطلع صافي من حركة السعر وكم الستوب. الأرقام هني حركة سعر مو فلوس في حسابك: الذهب والكريبتو بالدولار، والفوركس والمؤشرات بالنقاط. مثلًا كل 0.01 لوت ذهب يربحك أو يخسرك دولار واحد مع كل دولار يتحركه الذهب.",
+  b_sched: "الجدول يوريك خطتك فترة بفترة: رقم الفترة، وتاريخها، وكم المفروض تربح فيها، ورصيدك في آخرها. الصف الذهبي هو اليوم اللي توصل فيه هدفك، والتواريخ تبدا من اليوم.",
+  h_capital: "المبلغ اللي بتبدا فيه. مثلًا لو حسابك 1,000 دولار، اكتب 1000.",
+  h_currency: "تغيّر اسم العملة اللي يطلع جنب الأرقام بس، وما تحوّل الأسعار.",
+  h_rate: "كم نسبة تبا يزيد حسابك كل فترة، صافي بعد الخسارات. لو نوع الفترة «يوم» يعني كل يوم، ولو «أسبوع» يعني كل أسبوع.",
+  h_periods: "كم فترة بتحسب: كم يوم أو أسبوع أو شهر. تكتبه بإيدك أو تزيده وتنقصه بالأزرار.",
+  h_ptype: "تختار الفترة: يوم أو أسبوع أو شهر أو سنة، وعلى أساسها تنحسب النسبة والتواريخ.",
+  h_target: "اختياري. لو كتبت المبلغ اللي تبا توصله، الحاسبة تقولك متى بتوصله وكم نسبة يبالك.",
+  h_tdays: "لو مفعّلة، الحاسبة تتخطى السبت والأحد لأن السوق مسكّر فيهم، والسنة تنحسب 252 يوم تداول.",
+  h_final: "رصيدك في آخر يوم من المدة لو طلعت نفس النسبة كل فترة. والسطر اللي تحته يوريك طريقة الحساب.",
+  h_net: "الرصيد اللي بتوصله ناقص رأس مالك، يعني ربحك الصافي بس.",
+  h_total: "كم زاد حسابك بالنسبة على المدة كلها.",
+  h_need: "كم نسبة يبالك كل فترة عشان توصل هدفك في نفس عدد الفترات اللي كتبته.",
+  h_chart: "الخط الذهبي رصيدك، والخط المتقطع هدفك، والدائرة يوم توصل له. «خطي» يوريك المبالغ مثل ما هي، و«لوغاريتمي» يفيد لما الأرقام تكبر وايد. مرّر إصبعك على الرسم وتشوف رصيدك في أي فترة.",
+  h_yearEq: "كم ضعف يصير حسابك لو كملت سنة كاملة على نفس النسبة.",
+  h_thousand: "نفس الفكرة بالفلوس: كل 1,000 كم بتصير عقب سنة.",
+  h_needR: "كم صفقة رابحة صافية يبالك كل فترة على حسب مخاطرتك. مثلًا 5 يعني لازم تطلع ربح 5 صفقات صافي كل يوم بعد خسارتك.",
+  h_risk: "كم تخسر من حسابك لو صفقة وحدة ضربت الستوب. أغلب المحترفين يخلونها بين نص بالمية و1%.",
+  h_start: "اليوم اللي بتبدا فيه الخطة، ومنه تنحسب كل التواريخ.",
+  h_should: "الرصيد اللي المفروض توصله بعد الفترات اللي خلصت.",
+  h_end: "الرصيد اللي لازم توصله في آخر الفترة اللي إنت فيها الحين.",
+  h_actual: "اكتب رصيدك الحقيقي، والحاسبة تقولك إذا إنت متقدم أو متأخر عن خطتك.",
+  h_inst: "اختار الأداة اللي تتداولها، والحاسبة تعبّي لك ربح اللوت وتغيّر وحدة الحركة: دولار للذهب والفضة والنفط والكريبتو، ونقطة للفوركس والمؤشرات.",
+  h_gVal: "كم يربحك أو يخسرك لوت واحد مع كل دولار أو نقطة حركة. يتعبّى بروحه: الذهب 100، والفوركس 10، والناسداك 1. لو مواصفات منصتك غير، عدّله.",
+  h_gMove: "كم تطلع صافي من حركة السعر في الفترة بعد خسارتك، بنفس وحدة الأداة. مثلًا ربحت 20 وخسرت 5، يعني صافيك 15.",
+  h_gStop: "كم يبعد الستوب عن دخولك، بنفس الوحدة. مثلًا 5 يعني لو السعر مشى ضدك 5 تطلع من الصفقة.",
+  h_lot1: "اللوت اللي يطلعلك ربح أول فترة، مقرّب للأعلى لأن أغلب المنصات تمشي بخطوات 0.01.",
+  h_lotN: "اللوت اللي يبالك في آخر فترة، يوريك شكثر لازم يكبر اللوت ويّا حسابك.",
+  h_risk1: "كم تخسر من حسابك لو ضرب الستوب على لوت أول فترة. أخضر لين 2%، برتقالي لين 5%، وأحمر فوقها.",
+  h_wipe: "كم يمشي السعر ضدك لين يروح حسابك كله، لو دخلت بلوت أول فترة بدون ستوب.",
+  askH: "انحفظت خطتك ✓", askP: "خطتك محفوظة في هالجهاز. تبا تحفظ نسخة PDF في ملفاتك عشان تطبعها أو ترجعلها؟",
+  askPdf: "حفظ ملف PDF", askStay: "البقاء في الموقع", pdfBtn: "حفظ خطتي PDF",
+  pdfDone: "✓ انحفظ الملف: {f}", pdfTip: "إذا ما نزل، افتح الموقع في سفاري أو كروم وجرب مرة ثانية.", pdfShared: "✓ الملف جاهز.",
+  pdfFail: "ما قدرنا نسوي الملف في هالمتصفح، جرب متصفح ثاني.", pdfBusy: "في نافذة حفظ مفتوحة، كمّلها أول.",
+  pdfHost: "الحفظ مو متاح هني. افتح الصفحة في المتصفح أو من الكمبيوتر واحفظها من هناك.",
+  pdfTitle: "خطتي للربح التراكمي", pdfIssued: "تاريخ الإصدار: {d}", pdfDetails: "تفاصيل الخطة", pdfEnd: "تاريخ النهاية",
+  pdfResult: "النتيجة المتوقعة", pdfFinal: "الرصيد المتوقع في نهاية الخطة", pdfGoal: "توصل للهدف نظريًا بعد {n}، تقريبًا في {d}.",
+  pdfVerdict: "التقييم", pdfLots: "ترجمها للوت: {i}", pdfMove: "على حركة صافية {m} وستوب {s} {u}، وربح اللوت {v} دولار لكل {u1}.",
+  pdfProgress: "وين وصلت اليوم", pdfSched: "الجدول فترة بفترة",
+  pdfSchedNote: "المبالغ بعملة {cur}. اكتب رصيدك الفعلي في آخر كل فترة، وعلّم ✓ لما تخلصها.",
+  pdfCap: "الجدول يعرض أول {n} فترة، والباقي تلقاه في الموقع.", pdfPage: "صفحة {k} من {n}",
+  c_actual: "رصيدي الفعلي", c_tgt: "الرصيد المستهدف"
+});
+Object.assign(TXT.en, {
+  helpAll: "Guide", helpFor: "Explain: {x}", briefQ: "What is this?",
+  b_inputs: "Enter your numbers here: your capital, the return you aim for each period, and how many periods. There is no button to press; results update as you type. Only capital and number of periods are required. Clear sets everything back to zero.",
+  b_result: "This shows where your balance ends up if you earn the same return every period. The big number is your final balance, with the formula under it, then your profit, total return and what you need to reach your target. The chart shows the growth period by period. It is theoretical: it assumes no losing periods.",
+  b_real: "Daily percentages are deceptive: 5% a day sounds small, yet kept up for a year it multiplies an account more than 200,000 times. The reality check works out where a full year at your rate leads and rates it from Conservative to Gamble; the colored bar shows the same levels from green to red. It does not predict profit or loss; it measures how demanding your target is.",
+  b_plan: "If you like the numbers, save them as a plan and follow it day by day. The calculator shows where your balance should be today, compares it with your real balance, and can save the plan as a PDF to print or keep. The plan stays on this device only; nobody else can see it.",
+  b_gold: "This turns your rate into an order size on your platform. Pick what you trade, whether gold, silver, oil, forex, crypto or indices, then enter how much of the price move you capture net and your stop. These are price moves, not money in your account: gold and crypto in dollars, forex and indices in points. For example, every 0.01 lot of gold makes or loses one dollar for each dollar gold moves.",
+  b_sched: "The table lays out your plan period by period: the period number, its date, the profit due in it and your balance at its end. The gold row is when you reach your target. Dates start today.",
+  h_capital: "The amount you start with. If your account is 1,000 dollars, enter 1000.",
+  h_currency: "Only changes the currency label next to amounts; it does not convert prices.",
+  h_rate: "How much you want your account to grow each period, net of losses. With Day it means per day; with Week, per week.",
+  h_periods: "How many periods to calculate: days, weeks or months. Type it or use the buttons.",
+  h_ptype: "Choose the period: day, week, month or year. The rate and the dates follow it.",
+  h_target: "Optional. Enter the balance you want, and the calculator shows when you reach it and what rate you need.",
+  h_tdays: "When on, Saturdays and Sundays are skipped because the market is closed, and a year counts as 252 trading days.",
+  h_final: "Your balance on the last day if you earn the same rate every period. The line below shows the calculation.",
+  h_net: "Final balance minus your capital: your net profit only.",
+  h_total: "How much your account grows, in percent, over the whole period.",
+  h_need: "The rate you need each period to reach your target in the same number of periods.",
+  h_chart: "The gold line is your balance, the dashed line your target, and the circle the period you reach it. Linear shows real amounts; Log helps when numbers get very large. Move your finger over the chart to see any period.",
+  h_yearEq: "How many times your account would multiply over a full year at this rate.",
+  h_thousand: "The same idea in money: what every 1,000 becomes after a year.",
+  h_needR: "How many full winning trades you need, net, each period, given your risk. For example, 5 means netting the profit of 5 trades every day after losses.",
+  h_risk: "How much of your account you lose if one trade hits its stop. Most professionals keep it between 0.5% and 1%.",
+  h_start: "The day your plan starts; all dates count from it.",
+  h_should: "Where your balance should be after the periods completed so far.",
+  h_end: "The balance to reach by the end of the current period.",
+  h_actual: "Enter your real balance, and the calculator shows whether you are ahead of or behind your plan.",
+  h_inst: "Pick what you trade; the calculator fills in the lot value and switches the unit: dollars for gold, silver, oil and crypto, points for forex and indices.",
+  h_gVal: "How much one lot makes or loses for each dollar or point of movement. It fills in automatically: gold 100, forex 10, Nasdaq 1. Change it if your platform's specification differs.",
+  h_gMove: "How much of the price move you capture, net, each period after losses, in the instrument's unit. Win 20 and lose 5, and your net is 15.",
+  h_gStop: "How far your stop is from your entry, in the same unit. 5 means you exit if price moves 5 against you.",
+  h_lot1: "The lot that makes the first period's profit, rounded up because most platforms trade in steps of 0.01.",
+  h_lotN: "The lot you need in the last period; it shows how much the lot must grow with your account.",
+  h_risk1: "How much you lose if the stop is hit on the first-period lot. Green up to 2%, amber up to 5%, red above.",
+  h_wipe: "How far price must move against you to wipe out the account on the first-period lot with no stop.",
+  askH: "Your plan is saved ✓", askP: "Your plan is saved on this device. Do you want a PDF copy in your files to print or come back to?",
+  askPdf: "Save PDF file", askStay: "Stay on the site", pdfBtn: "Save my plan as PDF",
+  pdfDone: "✓ Saved: {f}", pdfTip: "If nothing downloaded, open the site in Safari or Chrome and try again.", pdfShared: "✓ File ready.",
+  pdfFail: "Couldn't create the file in this browser; try another browser.", pdfBusy: "A save prompt is already open; finish it first.",
+  pdfHost: "Saving isn't available here. Open the page in a browser or on a computer and save it there.",
+  pdfTitle: "My compound profit plan", pdfIssued: "Issued: {d}", pdfDetails: "Plan details", pdfEnd: "End date",
+  pdfResult: "Projected result", pdfFinal: "Projected balance at the end of the plan", pdfGoal: "In theory you reach the target after {n}, around {d}.",
+  pdfVerdict: "Rating", pdfLots: "Translate it to lots: {i}", pdfMove: "Based on a net move of {m} and a stop of {s} {u}, with {v} dollars per lot for each {u1}.",
+  pdfProgress: "Where you are today", pdfSched: "Period-by-period table",
+  pdfSchedNote: "Amounts in {cur}. Write your actual balance at the end of each period and tick ✓ when it is done.",
+  pdfCap: "The table shows the first {n} periods; the rest are on the site.", pdfPage: "Page {k} of {n}",
+  c_actual: "My actual balance", c_tgt: "Target balance"
+});
+const AR_FORMS = {
+  day: ["يوم واحد", "يومين", "أيام", "يومًا", "يوم"], tday: ["يوم تداول واحد", "يومي تداول", "أيام تداول", "يوم تداول", "يوم تداول"],
+  week: ["أسبوع واحد", "أسبوعين", "أسابيع", "أسبوعًا", "أسبوع"], month: ["شهر واحد", "شهرين", "أشهر", "شهرًا", "شهر"],
+  year: ["سنة واحدة", "سنتين", "سنوات", "سنة", "سنة"], period: ["فترة واحدة", "فترتين", "فترات", "فترة", "فترة"]
+};
+const EN_FORMS = { day: ["day", "days"], tday: ["trading day", "trading days"], week: ["week", "weeks"], month: ["month", "months"], year: ["year", "years"], period: ["period", "periods"] };
+const ORDER = ["calm", "strong", "rare", "high", "severe", "gamble"];
+const LIMITS = [1.1, 1.3, 2, 10, 100, Infinity];
+const VCLS = { calm: "v-up", strong: "v-up", rare: "v-gold", high: "v-warn", severe: "v-down", gamble: "v-hot", loss: "v-down", flat: "v-mute" };
+const IKEY = "am-compound-inputs-v2", PKEY = "am-compound-plan-v1", LKEY = "am-compound-lang";
+
+const $ = id => document.getElementById(id);
+const mem = {};
+const store = {
+  get(k) { try { const v = localStorage.getItem(k); if (v !== null) return JSON.parse(v); } catch (e) {} return k in mem ? mem[k] : null; },
+  set(k, v) { mem[k] = v; try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} },
+  del(k) { delete mem[k]; try { localStorage.removeItem(k); } catch (e) {} }
+};
+let lang = "ar", scale = "lin", last = null, geom = null, shown = 0, delArmed = 0, raf = 0;
+
+const F0 = new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 });
+const F1 = new Intl.NumberFormat("en-US", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const F2 = new Intl.NumberFormat("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const CMP = new Intl.NumberFormat("en-US", { notation: "compact", maximumFractionDigits: 1 });
+const SUP = "⁰¹²³⁴⁵⁶⁷⁸⁹";
+const iso = s => "⁦" + s + "⁩";
+const sup = n => String(n).replace(/\d/g, d => SUP[d]).replace("-", "⁻");
+const nice = x => Number.isInteger(x) ? F0.format(x) : F2.format(x);
+const t = (k, v) => { let s = TXT[lang][k] ?? TXT.ar[k] ?? k; if (v) s = s.replace(/\{(\w+)\}/g, (_, x) => v[x] ?? ""); return s; };
+function num(s) {
+  s = String(s ?? "").trim().replace(/[٠-٩]/g, d => d.charCodeAt(0) - 1632).replace(/[۰-۹]/g, d => d.charCodeAt(0) - 1776)
+    .replace(/٫/g, ".").replace(/[,٬\s]/g, "").replace(/^[−–]/, "-");
+  return s === "" ? NaN : Number(s);
+}
+function sci(v) { const e = Math.floor(Math.log10(Math.abs(v))); return F2.format(v / Math.pow(10, e)) + "×10" + sup(e); }
+function parts(v) {
+  if (!isFinite(v)) return ["∞", ""];
+  const a = Math.abs(v);
+  if (a >= 1e18) return [sci(v), ""];
+  if (a >= 1e15) return [F2.format(v / 1e15), t("qn")];
+  if (a >= 1e12) return [F2.format(v / 1e12), t("tn")];
+  if (a >= 1e9) return [F2.format(v / 1e9), t("bn")];
+  return [F2.format(v), ""];
+}
+const moneyTxt = v => { const [n, w] = parts(v); return iso(n) + (w ? " " + w : ""); };
+const moneyStr = (v, cur) => moneyTxt(v) + " " + cur;
+const pct = x => !isFinite(x) ? "∞" : (Math.abs(x) >= 1e7 ? sci(x * 100) : F2.format(x * 100)) + "%";
+const mult = m => !isFinite(m) ? "∞" : "×" + (m >= 1e9 ? sci(m) : (m >= 100 ? F0 : m >= 10 ? F1 : F2).format(m));
+const lotTxt = x => !isFinite(x) ? "∞" : x >= 1e6 ? sci(x) : F2.format(x);
+function setMoney(el, v, cur) { el.textContent = moneyTxt(v) + " "; const s = document.createElement("span"); s.className = "cur"; s.textContent = cur; el.appendChild(s); }
+
+const today = () => { const d = new Date(); return new Date(d.getFullYear(), d.getMonth(), d.getDate()); };
+const parseDate = s => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || ""); return m ? new Date(+m[1], +m[2] - 1, +m[3]) : null; };
+const ymd = d => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+const addDays = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
+const addMonths = (d, n) => { const x = new Date(d.getFullYear(), d.getMonth() + n, 1); x.setDate(Math.min(d.getDate(), new Date(x.getFullYear(), x.getMonth() + 1, 0).getDate())); return x; };
+const isWk = d => d.getDay() % 6 !== 0;
+const fmtDate = d => new Intl.DateTimeFormat(lang === "ar" ? "ar-u-nu-latn" : "en-GB", { day: "numeric", month: "long", year: "numeric" }).format(d);
+function periodEnd(s, k, ptype, td) {
+  if (ptype === "day") {
+    if (!td) return addDays(s, k - 1);
+    let d = s;
+    while (!isWk(d)) d = addDays(d, 1);
+    d = addDays(d, Math.floor((k - 1) / 5) * 7);
+    for (let r = (k - 1) % 5; r > 0;) { d = addDays(d, 1); if (isWk(d)) r--; }
+    return d;
+  }
+  if (ptype === "week") return addDays(s, 7 * k - 1);
+  return addDays(addMonths(s, (ptype === "month" ? 1 : 12) * k), -1);
+}
+function countDone(s, td, ptype, tdays, cap) {
+  if (ptype === "day") {
+    const days = Math.round((td - s) / 864e5);
+    if (!tdays) return Math.min(cap, days);
+    let c = 0, d = s;
+    for (let i = 0; i < days && c < cap; i++, d = addDays(d, 1)) if (isWk(d)) c++;
+    return c;
+  }
+  let k = 0;
+  while (k < cap && periodEnd(s, k + 1, ptype, tdays) < td) k++;
+  return k;
+}
+const unitOf = (ptype, td) => ptype === "day" ? (td ? "tday" : "day") : ptype;
+function count(n, unit) {
+  if (lang === "en") { const f = EN_FORMS[unit]; return F0.format(n) + " " + (n === 1 ? f[0] : f[1]); }
+  const f = AR_FORMS[unit];
+  if (n === 1) return f[0];
+  if (n === 2) return f[1];
+  const m = n % 100;
+  return F0.format(n) + " " + (m >= 3 && m <= 10 ? f[2] : m >= 11 ? f[3] : f[4]);
+}
+
+function readInputs() {
+  const cur = $("currency").value, z = id => { const v = num($(id).value); return isFinite(v) ? v : 0; };
+  return {
+    capital: z("capital"), currency: CURRENCIES.includes(cur) ? cur : "USD", rate: z("rate"),
+    periods: Math.round(z("periods")), ptype: $("ptype").value, target: z("target"), tdays: $("tdays").checked,
+    risk: z("risk"), inst: instOf($("inst").value).k, gVal: z("gVal"), gMove: z("gMove"), gStop: z("gStop")
+  };
+}
+function fillInst() {
+  const sel = $("inst"), v = sel.value || CONFIG.defaults.inst;
+  sel.textContent = "";
+  for (const gk of ["com", "fx", "cry", "idx", "oth"]) {
+    const og = document.createElement("optgroup");
+    og.label = t("ig_" + gk);
+    for (const it of INST.filter(x => x.g === gk)) { const o = document.createElement("option"); o.value = it.k; o.textContent = t("i_" + it.k) + (it.s ? " · " + it.s : ""); og.appendChild(o); }
+    sel.appendChild(og);
+  }
+  sel.value = instOf(v).k;
+}
+function writeInputs(p) {
+  const val = x => (typeof x === "number" && isFinite(x) && x !== 0) ? x : "";
+  for (const k of ["capital", "rate", "periods", "target", "risk", "gVal", "gMove", "gStop"]) $(k).value = val(p[k]);
+  $("inst").value = instOf(p.inst).k;
+  $("currency").value = CURRENCIES.includes(p.currency) ? p.currency : "USD";
+  $("ptype").value = ["day", "week", "month", "year"].includes(p.ptype) ? p.ptype : "day";
+  $("tdays").checked = !!p.tdays;
+}
+const ppyOf = p => ({ day: p.tdays ? 252 : 365, week: 52, month: 12, year: 1 })[p.ptype];
+function calc(p) {
+  const r = p.rate / 100, C = p.capital, N = p.periods, fin = C * Math.pow(1 + r, N), tg = p.target > 0 ? p.target : 0;
+  let hit = null, need = null;
+  if (tg) {
+    if (tg <= C) { hit = 0; need = 0; }
+    else { hit = r > 0 ? Math.ceil(Math.log(tg / C) / Math.log1p(r) - 1e-9) : Infinity; need = Math.pow(tg / C, 1 / N) - 1; }
+  }
+  const ppy = ppyOf(p);
+  return { r, fin, profit: fin - C, ret: fin / C - 1, hit, need, ppy, ym: Math.pow(1 + r, ppy) };
+}
+
+function render() {
+  const p = readInputs();
+  $("tdWrap").hidden = p.ptype !== "day";
+  const e = p.capital < 0 ? "eCap" : !(p.rate > -100 && p.rate <= 1000) ? "eRate" : (p.periods < 0 || p.periods > 5000) ? "ePer" : "";
+  const ready = !e && p.capital > 0 && p.periods >= 1;
+  $("err").hidden = !e;
+  $("err").textContent = e ? t(e) : "";
+  $("cRes").classList.toggle("stale", !!e);
+  $("planSave").disabled = !ready;
+  $("planReplace").disabled = !ready;
+  if (!e) store.set(IKEY, p);
+  if (!ready) { last = null; blank(p, !!e); return; }
+  const c = calc(p), unit = unitOf(p.ptype, p.tdays);
+  last = { p, c };
+  $("expLbl").textContent = t("expAfter", { n: count(p.periods, unit) });
+  setMoney($("final"), c.fin, p.currency);
+  $("final").classList.remove("zero");
+  $("final").classList.toggle("neg", c.r < 0);
+  $("formula").textContent = "= " + nice(p.capital) + " × " + String(+(1 + c.r).toFixed(8)) + sup(p.periods);
+  setMoney($("net"), c.profit, p.currency);
+  $("total").textContent = iso(pct(c.ret));
+  $("need").textContent = c.need === null ? "—" : c.need === 0 ? t("reached") : iso(pct(c.need)) + " " + t("per_" + p.ptype);
+  $("goal").textContent = c.hit === null ? t("goalNone") : c.hit === 0 ? t("goalAlready") : !isFinite(c.hit) ? t("goalNever")
+    : t("goalIn", { n: count(c.hit, unit), d: fmtDate(periodEnd(today(), c.hit, p.ptype, p.tdays)) });
+  setMoney($("peekVal"), c.fin, p.currency);
+  renderReality(p, c);
+  renderGold(p, c);
+  renderPlan(p);
+  draw();
+  renderTable(true);
+}
+
+function blank(p, isErr) {
+  $("expLbl").textContent = t("expBlank");
+  setMoney($("final"), 0, p.currency);
+  $("final").classList.remove("neg");
+  $("final").classList.add("zero");
+  $("formula").textContent = "";
+  for (const id of ["net", "total", "need"]) $(id).textContent = "—";
+  $("goal").textContent = isErr ? "" : t("fillIn");
+  renderReality(p, null);
+  renderGold(p, null);
+  renderPlan(p);
+  draw();
+  renderTable(true);
+  $("peek").hidden = true;
+}
+function renderReality(p, c) {
+  const v = !c ? "" : c.r < 0 ? "loss" : c.r === 0 ? "flat" : ORDER[LIMITS.findIndex(x => c.ym <= x)];
+  for (const id of ["badge", "peekBadge"]) { $(id).className = "badge " + (v ? VCLS[v] : "v-mute"); $(id).textContent = v ? t("v_" + v) : "—"; }
+  const idx = ORDER.indexOf(v);
+  [...$("meter").children].forEach((el, i) => { el.className = (i <= idx ? "lit" : "") + (i === idx ? " on" : ""); });
+  $("needRLbl").textContent = t("needR", { per: t("per_" + p.ptype) });
+  $("yearBasis").textContent = t("yearBasis", { n: count(ppyOf(p), unitOf(p.ptype, p.tdays)) });
+  if (!c) { for (const id of ["yearEq", "thousand", "needR"]) $(id).textContent = "—"; $("vText").textContent = t("fillReal"); return; }
+  $("yearEq").textContent = c.ym < 2 ? iso((c.ym >= 1 ? "+" : "") + pct(c.ym - 1)) : iso(mult(c.ym));
+  $("thousand").textContent = moneyStr(1000 * c.ym, p.currency);
+  const rk = p.risk / 100;
+  $("needR").textContent = c.r > 0 && rk > 0 ? t("needRVal", { x: iso((c.r / rk >= 100 ? F0 : F2).format(c.r / rk)) }) : "—";
+  $("vText").textContent = t("d_" + v);
+}
+
+/* حساب اللوت لأي أداة: ربح الفترة ÷ (الحركة × ربح اللوت لكل وحدة حركة)، مقرّبًا للأعلى لأقرب 0.01 */
+function lotMath(capital, r, fin, val, move, stop) {
+  const lot = x => { const v = Math.round(x / (move * val) * 1e8) / 1e8; return Math.max(0.01, Math.ceil(v * 100 - 1e-7) / 100); };
+  const p1 = capital * r, pN = fin * r / (1 + r), l1 = lot(p1), lN = lot(pN), loss = l1 * val * stop;
+  return { p1, pN, l1, lN, loss, rk: loss / capital, wipe: capital / (l1 * val) };
+}
+const unitAmt = (x, u) => lang === "en" && u === "usd" ? iso("$" + F2.format(x)) : iso((x >= 100 ? F0 : F2).format(x)) + " " + t("u_" + u);
+function renderGold(p, c) {
+  const u = instOf(p.inst).u;
+  $("gMoveL").textContent = t("gMoveL", { u: t("u_" + u) });
+  $("gStopL").textContent = t("gStopL", { u: t("u_" + u) });
+  $("gValL").textContent = t("gValL", { u1: t("u1_" + u) });
+  $("gUsd").hidden = p.currency === "USD" || p.currency === "USDT";
+  const ok = !!c && c.r > 0 && p.gMove > 0 && p.gStop > 0 && p.gVal > 0;
+  if (!ok) {
+    for (const id of ["lot1", "lotN", "risk1", "wipe"]) $(id).textContent = "—";
+    for (const id of ["lot1s", "lotNs", "risk1s"]) $(id).textContent = "";
+    $("risk1").className = "";
+    return;
+  }
+  const m = lotMath(p.capital, c.r, c.fin, p.gVal, p.gMove, p.gStop);
+  $("lot1").textContent = iso(lotTxt(m.l1));
+  $("lot1s").textContent = t("profitOf", { x: moneyStr(m.p1, p.currency) });
+  $("lotN").textContent = iso(lotTxt(m.lN));
+  $("lotNs").textContent = t("profitOf", { x: moneyStr(m.pN, p.currency) });
+  $("risk1").textContent = iso(pct(m.rk));
+  $("risk1").className = m.rk > 0.05 ? "bad" : m.rk > 0.02 ? "warn" : "good";
+  $("risk1s").textContent = t("riskS", { x: moneyStr(m.loss, p.currency) });
+  $("wipe").textContent = unitAmt(m.wipe, u);
+}
+
+const pos = x => x > 0 ? x : null;
+const planOf = (p, extra) => ({ capital: p.capital, currency: p.currency, rate: p.rate, periods: p.periods, ptype: p.ptype, tdays: !!p.tdays, target: pos(p.target),
+  risk: pos(p.risk), inst: p.inst, gVal: pos(p.gVal), gMove: pos(p.gMove), gStop: pos(p.gStop), ...extra });
+function renderPlan(p) {
+  const pl = store.get(PKEY);
+  $("planEmpty").hidden = !!pl;
+  $("planOn").hidden = !pl;
+  $("planDel").hidden = !pl;
+  if (!pl) { if (!parseDate($("planStart").value)) $("planStart").value = ymd(today()); return; }
+  const s = parseDate(pl.start) || today(), td = today(), r = pl.rate / 100, N = pl.periods;
+  const val = k => pl.capital * Math.pow(1 + r, k);
+  $("planSum").textContent = t("planSum", { c: moneyStr(pl.capital, pl.currency), r: iso(nice(pl.rate) + "%"), per: t("per_" + pl.ptype), n: count(N, "period"), d: fmtDate(s) });
+  if (document.activeElement !== $("planStart2")) $("planStart2").value = ymd(s);
+  const done = td > s ? countDone(s, td, pl.ptype, pl.tdays, N) : 0, over = done >= N;
+  $("planBar").style.width = (100 * Math.min(1, done / N)).toFixed(1) + "%";
+  if (td < s) $("planNow").textContent = t("planWait", { d: fmtDate(s) });
+  else if (over) $("planNow").textContent = t("planDone");
+  else {
+    const end = periodEnd(s, done + 1, pl.ptype, pl.tdays);
+    $("planNow").textContent = t("planNow", { k: F0.format(done + 1), n: F0.format(N), d: end.getTime() === td.getTime() ? t("todayW") : fmtDate(end) });
+  }
+  const should = val(Math.min(done, N));
+  $("planShould").textContent = moneyStr(should, pl.currency);
+  $("planEnd").textContent = moneyStr(val(over ? N : done + 1), pl.currency);
+  if (document.activeElement !== $("planActual")) $("planActual").value = pl.actual > 0 ? pl.actual : "";
+  const d = $("planDiff");
+  if (pl.actual > 0) {
+    const df = pl.actual - should, rel = df / should, even = Math.abs(rel) < 0.0005;
+    d.className = "diff " + (even ? "" : df > 0 ? "good" : "bad");
+    d.textContent = even ? t("even") : t(df > 0 ? "ahead" : "behind", { x: moneyStr(Math.abs(df), pl.currency), p: iso(pct(Math.abs(rel))) });
+  } else d.textContent = "";
+  const same = Math.abs(pl.capital - p.capital) < 1e-9 && Math.abs(pl.rate - p.rate) < 1e-9 && pl.periods === p.periods
+    && pl.ptype === p.ptype && pl.currency === p.currency && (pl.ptype !== "day" || !!pl.tdays === !!p.tdays);
+  $("planMis").hidden = same;
+}
+
+function renderTable(reset) {
+  if (!$("schedBox").open) return;
+  if (!last) { $("tbody").textContent = ""; $("more").hidden = true; shown = 0; return; }
+  const { p, c } = last, tb = $("tbody");
+  if (reset) {
+    tb.textContent = "";
+    shown = 0;
+    $("thP").textContent = t("c_p") + " (" + p.currency + ")";
+    $("thB").textContent = t("c_b") + " (" + p.currency + ")";
+  }
+  const s = today(), upto = Math.min(p.periods, shown + 100);
+  let h = "";
+  for (let k = shown + 1; k <= upto; k++) {
+    const b = p.capital * Math.pow(1 + c.r, k), a = p.capital * Math.pow(1 + c.r, k - 1);
+    h += "<tr" + (k === c.hit ? ' class="hit"' : "") + "><td>" + k + "</td><td>" + ymd(periodEnd(s, k, p.ptype, p.tdays)) + "</td><td>" + moneyTxt(b - a) + "</td><td>" + moneyTxt(b) + "</td></tr>";
+  }
+  tb.insertAdjacentHTML("beforeend", h);
+  shown = upto;
+  $("more").hidden = shown >= p.periods;
+}
+
+function linTicks(hi, n) {
+  const raw = hi / n, p = Math.pow(10, Math.floor(Math.log10(raw))), f = raw / p;
+  const st = (f <= 1 ? 1 : f <= 2 ? 2 : f <= 2.5 ? 2.5 : f <= 5 ? 5 : 10) * p, out = [];
+  for (let v = 0; v <= hi * 1.0001 && out.length < 12; v += st) out.push(v);
+  return out;
+}
+function logTicks(lo, hi) {
+  const out = [];
+  for (let e = Math.floor(lo); e <= Math.ceil(hi); e++) for (const m of [1, 2, 5]) { const v = m * Math.pow(10, e), l = Math.log10(v); if (l >= lo && l <= hi) out.push({ v, m }); }
+  return (out.length > 6 ? out.filter(o => o.m === 1) : out).map(o => o.v);
+}
+function place(id, x, y, s) { const el = $(id); el.textContent = s; el.style.left = x.toFixed(1) + "px"; el.style.top = y.toFixed(1) + "px"; el.hidden = false; }
+function draw() {
+  const fig = $("fig"), svg = $("chart"), W = fig.clientWidth, H = fig.clientHeight;
+  for (const id of ["labTop", "labTgt", "labHit"]) $(id).hidden = true;
+  unhover();
+  $("figEmpty").hidden = !!last;
+  if (!last || W < 60 || H < 60) { svg.innerHTML = ""; geom = null; return; }
+  const { p, c } = last, N = p.periods, C = p.capital, cur = p.currency, unit = unitOf(p.ptype, p.tdays);
+  const val = k => C * Math.pow(1 + c.r, k);
+  const m = { l: 52, r: 14, t: 36, b: 26 }, iw = W - m.l - m.r, ih = H - m.t - m.b, base = m.t + ih;
+  const tg = p.target > 0 ? p.target : 0, peak = Math.max(c.fin, C), tgIn = tg > 0 && tg <= peak * 4, top = tgIn ? Math.max(peak, tg) : peak;
+  if (!isFinite(top)) { svg.innerHTML = ""; geom = null; return; }
+  const isLog = scale === "log";
+  let lo = 0, hi = top * 1.06;
+  if (isLog) { lo = Math.log10(Math.min(C, c.fin, tgIn ? tg : Infinity)); hi = Math.log10(top); const pad = Math.max(0.06, (hi - lo) * 0.08); lo -= pad; hi += pad; }
+  const X = k => m.l + iw * k / N;
+  const Y = v => m.t + ih * (1 - ((isLog ? Math.log10(v) : v) - lo) / (hi - lo));
+  const n = Math.min(N * 8, Math.max(60, Math.round(iw / 2)));
+  let d = "", g = "", tl = "";
+  for (let i = 0; i <= n; i++) { const k = N * i / n; d += (i ? "L" : "M") + X(k).toFixed(1) + " " + Y(val(k)).toFixed(1); }
+  for (const v of (isLog ? logTicks(lo, hi) : linTicks(hi, ih < 200 ? 3 : 4))) {
+    const y = Y(v);
+    if (y < m.t - 2 || y > base + 2) continue;
+    g += '<line class="gl" x1="' + m.l + '" x2="' + (W - m.r) + '" y1="' + y.toFixed(1) + '" y2="' + y.toFixed(1) + '"/><text x="' + (m.l - 8) + '" y="' + (y + 4).toFixed(1) + '" text-anchor="end">' + CMP.format(v) + "</text>";
+  }
+  const xr = N / (iw < 420 ? 2 : 4), xp = Math.pow(10, Math.floor(Math.log10(xr))), xf = xr / xp;
+  const xst = Math.max(1, Math.round((xf <= 1 ? 1 : xf <= 2 ? 2 : xf <= 2.5 ? 2.5 : xf <= 5 ? 5 : 10) * xp)), xs = [];
+  for (let k = 0; k <= N; k += xst) xs.push(k);
+  if (N - xs[xs.length - 1] >= xst * 0.4) xs.push(N);
+  for (const k of xs) g += '<text x="' + X(k).toFixed(1) + '" y="' + (H - 6) + '" text-anchor="' + (k === 0 ? "start" : k === N ? "end" : "middle") + '">' + F0.format(k) + "</text>";
+  const hitIn = tgIn && c.hit > 0 && c.hit <= N;
+  if (tgIn) {
+    const y = Y(tg).toFixed(1), hx = hitIn ? X(c.hit).toFixed(1) : 0;
+    tl = '<line class="tl" x1="' + m.l + '" x2="' + (W - m.r) + '" y1="' + y + '" y2="' + y + '"/>';
+    if (hitIn) tl += '<line class="hl" x1="' + hx + '" x2="' + hx + '" y1="' + y + '" y2="' + base + '"/><circle class="hd" cx="' + hx + '" cy="' + y + '" r="5"/>';
+  }
+  svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+  svg.innerHTML = '<defs><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--gold);stop-opacity:.45"/><stop offset="1" style="stop-color:var(--gold);stop-opacity:.03"/></linearGradient></defs>'
+    + g + '<path d="' + d + "L" + X(N).toFixed(1) + " " + base + "L" + m.l + " " + base + 'Z" fill="url(#ga)"/><path class="ln" d="' + d + '"/>' + tl
+    + '<line class="ax" x1="' + m.l + '" x2="' + (W - m.r) + '" y1="' + base + '" y2="' + base + '"/><circle class="end" cx="' + X(N).toFixed(1) + '" cy="' + Y(c.fin).toFixed(1) + '" r="5.5"/>'
+    + '<g id="hov" visibility="hidden"><line id="hovL" class="hvl" y1="' + m.t + '" y2="' + base + '"/><circle id="hovC" class="hvc" r="5"/></g>';
+  svg.setAttribute("aria-label", t("chartAria", { a: moneyStr(C, cur), b: moneyStr(c.fin, cur), n: count(N, unit) }));
+  place("labTop", X(N), Y(c.fin), moneyStr(c.fin, cur));
+  if (tgIn) place("labTgt", m.l, Y(tg), t("tgtLbl") + " " + moneyTxt(tg));
+  else if (tg > 0) place("labTgt", m.l, m.t, t("tgtOff") + " ↑");
+  if (hitIn) place("labHit", X(c.hit), Y(tg), count(c.hit, unit));
+  geom = { m, iw, N, X, Y, val, cur };
+}
+function hover(e) {
+  if (!geom || !$("hov")) return;
+  const r = $("fig").getBoundingClientRect();
+  const k = Math.max(0, Math.min(geom.N, Math.round((e.clientX - r.left - geom.m.l) / geom.iw * geom.N)));
+  const v = geom.val(k), x = geom.X(k), y = geom.Y(v);
+  $("hovL").setAttribute("x1", x); $("hovL").setAttribute("x2", x);
+  $("hovC").setAttribute("cx", x); $("hovC").setAttribute("cy", y);
+  $("hov").setAttribute("visibility", "visible");
+  const tp = $("tip");
+  tp.textContent = t("periodN", { k: F0.format(k) }) + " · " + moneyStr(v, geom.cur);
+  tp.style.left = Math.max(84, Math.min(r.width - 84, x)) + "px";
+  tp.style.top = Math.max(40, y) + "px";
+  tp.hidden = false;
+}
+function unhover() { $("tip").hidden = true; if ($("hov")) $("hov").setAttribute("visibility", "hidden"); }
+
+function setLang(l) {
+  lang = l === "en" ? "en" : "ar";
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+  document.querySelectorAll("[data-i18n]").forEach(el => { const s = TXT[lang][el.dataset.i18n]; if (typeof s === "string") el.textContent = s; });
+  $("lang-ar").setAttribute("aria-pressed", String(lang === "ar"));
+  $("lang-en").setAttribute("aria-pressed", String(lang === "en"));
+  $("scale").innerHTML = TXT[lang].scale.map((s, i) => '<li><i class="dot d' + (i + 1) + '"></i>' + s + "</li>").join("");
+  fillInst();
+  document.title = t("title");
+  delArmed = 0;
+  store.set(LKEY, lang);
+  render();
+  const q = lang === "ar" ? "؟" : "?";
+  $("helpAll").firstElementChild.textContent = q;
+  $("helpAll").setAttribute("aria-label", t("helpAll"));
+  document.querySelectorAll(".qm").forEach(b => { const lab = b.previousElementSibling; b.textContent = q; b.setAttribute("aria-label", t("helpFor", { x: lab ? lab.textContent.trim() : "" })); });
+}
+function setHint(b, open) { const h = $(b.getAttribute("aria-controls")); if (!h) return; h.hidden = !open; b.setAttribute("aria-expanded", String(open)); }
+function setScale(s) { scale = s; $("sc-lin").setAttribute("aria-pressed", String(s === "lin")); $("sc-log").setAttribute("aria-pressed", String(s === "log")); draw(); }
+function bump(dv) { const v = Math.round(num($("periods").value)) || 0, n = Math.max(0, Math.min(5000, v + dv)); $("periods").value = n || ""; render(); }
+
+function init() {
+  $("currency").innerHTML = CURRENCIES.map(c => '<option value="' + c + '">' + c + "</option>").join("");
+  fillInst();
+  $("brandName").textContent = CONFIG.brandName;
+  $("ownBrand").textContent = CONFIG.brandName;
+  $("ownName").textContent = CONFIG.owner;
+  $("ownWrap").hidden = !CONFIG.owner;
+  if (CONFIG.repoUrl) { $("repoLink").href = CONFIG.repoUrl; $("repoWrap").hidden = false; }
+  if (CONFIG.channelUrl) { $("chanLink").href = CONFIG.channelUrl; $("chanTop").href = CONFIG.channelUrl; $("chanWrap").hidden = false; $("chanTop").hidden = false; }
+  const saved = store.get(IKEY) || {};
+  if (saved.gVal === undefined && saved.gOz > 0) saved.gVal = saved.gOz;
+  const p = { ...CONFIG.defaults, ...saved };
+  let q;
+  try { q = new URLSearchParams(location.search); } catch (e) { q = new URLSearchParams(); }
+  if (INST.some(x => x.k === q.get("inst"))) { p.inst = q.get("inst"); if (instOf(p.inst).v) p.gVal = instOf(p.inst).v; }
+  for (const k of ["capital", "rate", "periods", "target"]) if (q.has(k) && isFinite(num(q.get(k)))) p[k] = num(q.get(k));
+  if (["day", "week", "month", "year"].includes(q.get("period"))) p.ptype = q.get("period");
+  const cur = (q.get("currency") || "").toUpperCase();
+  if (CURRENCIES.includes(cur)) p.currency = cur;
+  if (q.has("tdays")) p.tdays = q.get("tdays") !== "0";
+  writeInputs(p);
+  const lq = q.get("lang");
+  setLang(lq === "en" || lq === "ar" ? lq : store.get(LKEY) || "ar");
+}
+
+/* ====== ملف PDF للخطة: يرسم صفحات A4 على لوحة رسم ويجمعها في ملف، بدون أي مكتبة ====== */
+function pdfFromJpegs(imgs, iw, ih, pw, ph, title) {
+  const enc = new TextEncoder(), parts = [], off = [];
+  let len = 0;
+  const put = x => { const u = typeof x === "string" ? enc.encode(x) : x; parts.push(u); len += u.length; };
+  const hex = s => { let h = "FEFF"; for (let i = 0; i < s.length; i++) h += s.charCodeAt(i).toString(16).padStart(4, "0").toUpperCase(); return "<" + h + ">"; };
+  const obj = (k, s) => { off[k] = len; put(k + " 0 obj\n" + s + "\nendobj\n"); };
+  const n = imgs.length, size = 4 + 3 * n, W = pw.toFixed(2), H = ph.toFixed(2), d = new Date(), z2 = v => String(v).padStart(2, "0");
+  const tz = -d.getTimezoneOffset(), ta = Math.abs(tz);
+  const date = "D:" + d.getFullYear() + z2(d.getMonth() + 1) + z2(d.getDate()) + z2(d.getHours()) + z2(d.getMinutes()) + z2(d.getSeconds()) + (tz >= 0 ? "+" : "-") + z2(Math.floor(ta / 60)) + "'" + z2(ta % 60) + "'";
+  put("%PDF-1.4\n"); put(new Uint8Array([37, 226, 227, 207, 211, 10]));
+  obj(1, "<< /Type /Catalog /Pages 2 0 R >>");
+  obj(2, "<< /Type /Pages /Count " + n + " /Kids [" + imgs.map((_, i) => (4 + 3 * i) + " 0 R").join(" ") + "] >>");
+  obj(3, "<< /Title " + hex(title) + " /Author " + hex(CONFIG.owner ? CONFIG.owner + " - " + CONFIG.brandName : CONFIG.brandName) + " /Creator " + hex(CONFIG.brandName + " Compound Calculator") + " /CreationDate (" + date + ") >>");
+  imgs.forEach((im, i) => {
+    const pg = 4 + 3 * i, cs = "q\n" + W + " 0 0 " + H + " 0 0 cm\n/Im0 Do\nQ\n";
+    obj(pg, "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 " + W + " " + H + "] /Resources << /XObject << /Im0 " + (pg + 2) + " 0 R >> >> /Contents " + (pg + 1) + " 0 R >>");
+    obj(pg + 1, "<< /Length " + cs.length + " >>\nstream\n" + cs + "endstream");
+    off[pg + 2] = len;
+    put((pg + 2) + " 0 obj\n<< /Type /XObject /Subtype /Image /Width " + iw + " /Height " + ih + " /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length " + im.length + " >>\nstream\n");
+    put(im); put("\nendstream\nendobj\n");
+  });
+  const xref = len;
+  let x = "xref\n0 " + size + "\n0000000000 65535 f \n";
+  for (let k = 1; k < size; k++) x += String(off[k]).padStart(10, "0") + " 00000 n \n";
+  put(x + "trailer\n<< /Size " + size + " /Root 1 0 R /Info 3 0 R >>\nstartxref\n" + xref + "\n%%EOF\n");
+  const out = new Uint8Array(len);
+  let o = 0;
+  for (const u of parts) { out.set(u, o); o += u.length; }
+  return out;
+}
+function buildPdf(pl) {
+  const S = 2.4, PW = 595.28, PH = 841.89, M = 40, CW = PW - 2 * M, RTL = lang === "ar";
+  const FONT = '"IBM Plex Sans Arabic", system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif';
+  const K = { ink: "#16130e", muted: "#6b6457", line: "#e6e0d4", gold: "#b8892b", goldInk: "#86610f", goldSoft: "#f5ecd4", panel: "#f8f6f1", up: "#0d7a57", upSoft: "#e1f2ea", down: "#b42318", downSoft: "#fbe8e6", warn: "#a85304", warnSoft: "#fcefdd" };
+  const PILL = { "v-up": [K.upSoft, K.up], "v-gold": [K.goldSoft, K.goldInk], "v-warn": [K.warnSoft, K.warn], "v-down": [K.downSoft, K.down], "v-hot": [K.down, "#fff"], "v-mute": [K.line, K.muted] };
+  const cv = document.createElement("canvas");
+  cv.width = Math.round(PW * S); cv.height = Math.round(PH * S); cv.dir = RTL ? "rtl" : "ltr";
+  const g = cv.getContext("2d");
+  const clean = s => String(s).replace(/[⁦-⁩]/g, "");
+  const X = d => RTL ? PW - M - d : M + d;
+  const spanX = (a, b) => RTL ? PW - M - b : M + a;
+  const TOP = M + 50, BOT = PH - M - 26, imgs = [];
+  let draw = false, y = 0, page = 0, total = 0;
+  const font = (w, sz) => { g.font = w + " " + sz + "px " + FONT; };
+  function txt(s, x, yy, o) {
+    o = o || {};
+    if (!draw) return;
+    s = clean(s);
+    font(o.w || 400, o.sz || 10.5);
+    g.fillStyle = o.c || K.ink;
+    g.direction = o.dir || (/[֐-ࣿ]/.test(s) ? "rtl" : "ltr");
+    const a = o.a || "start";
+    g.textAlign = a === "center" ? "center" : ((a === "start") === RTL ? "right" : "left");
+    g.fillText(s, x, yy);
+  }
+  function rr(x, yy, w, h, r) { g.beginPath(); g.moveTo(x + r, yy); g.arcTo(x + w, yy, x + w, yy + h, r); g.arcTo(x + w, yy + h, x, yy + h, r); g.arcTo(x, yy + h, x, yy, r); g.arcTo(x, yy, x + w, yy, r); g.closePath(); }
+  function hline(yy) { if (!draw) return; g.strokeStyle = K.line; g.lineWidth = 0.6; g.beginPath(); g.moveTo(M, yy); g.lineTo(PW - M, yy); g.stroke(); }
+  function logo(x, yy, s) {
+    g.save(); g.translate(x, yy); g.scale(s / 40, s / 40);
+    rr(1, 1, 38, 38, 11); g.fillStyle = K.panel; g.fill(); g.lineWidth = 1.5; g.strokeStyle = K.gold; g.stroke();
+    g.beginPath(); g.moveTo(8, 30); g.bezierCurveTo(17, 29.5, 25, 25, 31.5, 11); g.lineTo(31.5, 31); g.lineTo(8, 31); g.closePath(); g.globalAlpha = 0.22; g.fillStyle = K.gold; g.fill(); g.globalAlpha = 1;
+    g.beginPath(); g.moveTo(8, 30); g.bezierCurveTo(17, 29.5, 25, 25, 31.5, 11); g.lineWidth = 3; g.lineCap = "round"; g.strokeStyle = K.gold; g.stroke();
+    g.beginPath(); g.arc(31.5, 11, 3.4, 0, Math.PI * 2); g.fillStyle = K.up; g.fill();
+    g.restore();
+  }
+  function begin() {
+    page++; y = TOP;
+    if (!draw) return;
+    g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = "#fff"; g.fillRect(0, 0, cv.width, cv.height);
+    g.setTransform(S, 0, 0, S, 0, 0); g.textBaseline = "alphabetic";
+    logo(RTL ? PW - M - 30 : M, M - 6, 30);
+    txt(CONFIG.brandName, X(38), M + 8, { w: 700, sz: 13, dir: "ltr" });
+    txt(t("tag"), X(38), M + 21, { c: K.muted, sz: 8.5 });
+    txt(t("pdfTitle"), X(CW), M + 8, { a: "end", w: 600, sz: 9.5 });
+    txt(t("pdfIssued", { d: fmtDate(today()) }), X(CW), M + 21, { a: "end", c: K.muted, sz: 8.5 });
+    g.fillStyle = K.gold; g.fillRect(M, M + 32, CW, 1.4);
+  }
+  function end() {
+    if (!draw) return;
+    hline(PH - M - 14);
+    txt(CONFIG.brandName + (CONFIG.owner ? " · " + CONFIG.owner : ""), X(0), PH - M, { c: K.muted, sz: 8, dir: "ltr" });
+    txt(t("pdfPage", { k: F0.format(page), n: F0.format(total) }), X(CW), PH - M, { a: "end", c: K.muted, sz: 8 });
+    if (SITE) txt(SITE, PW / 2, PH - M, { a: "center", c: K.muted, sz: 8, dir: "ltr" });
+    const u = cv.toDataURL("image/jpeg", 0.9), b = atob(u.slice(u.indexOf(",") + 1)), a = new Uint8Array(b.length);
+    for (let i = 0; i < b.length; i++) a[i] = b.charCodeAt(i);
+    imgs.push(a);
+  }
+  const need = h => { if (y + h > BOT) { end(); begin(); } };
+  function title(s) { need(36); y += 26; txt(s, X(0), y, { w: 700, sz: 19 }); y += 4; }
+  function section(s) { need(36); y += 26; txt(s, X(0), y, { w: 700, sz: 12, c: K.goldInk }); y += 4; }
+  function row(label, value, o) {
+    o = o || {};
+    need(21); y += 21;
+    txt(label, X(0), y - 6.5, { c: K.muted, sz: 10.5 });
+    txt(value, X(CW), y - 6.5, { a: "end", w: 600, sz: 11, c: o.c, dir: o.dir });
+    hline(y);
+  }
+  function wrap(s, sz, w) {
+    const lines = [];
+    font(w || 400, sz);
+    let cur = "";
+    for (const wd of clean(s).split(/\s+/)) { const tt = cur ? cur + " " + wd : wd; if (cur && g.measureText(tt).width > CW) { lines.push(cur); cur = wd; } else cur = tt; }
+    if (cur) lines.push(cur);
+    return lines;
+  }
+  const paraH = (s, sz, w) => 3 + wrap(s, sz, w).length * sz * 1.7;
+  function para(s, o) {
+    o = o || {};
+    const sz = o.sz || 10, lh = sz * 1.7;
+    y += 3;
+    for (const ln of wrap(s, sz, o.w)) { need(lh); y += lh; txt(ln, X(0), y - lh * 0.3, { w: o.w, sz, c: o.c }); }
+  }
+  function bigBox(label, value) {
+    need(70); y += 8;
+    if (draw) { rr(M, y, CW, 58, 10); g.fillStyle = K.goldSoft; g.fill(); }
+    txt(label, X(14), y + 19, { c: K.muted, sz: 10 });
+    txt(value, X(14), y + 46, { w: 700, sz: 22, c: K.up, dir: "ltr" });
+    y += 58;
+  }
+  function pillRow(label, value, cls, idx) {
+    need(26); y += 26;
+    txt(label, X(0), y - 8, { c: K.muted, sz: 10.5 });
+    if (draw) {
+      font(700, 10.5);
+      const w = g.measureText(clean(value)).width + 20, [bg, fg] = PILL[cls] || PILL["v-mute"], px = RTL ? M : PW - M - w;
+      rr(px, y - 21, w, 18, 9); g.fillStyle = bg; g.fill();
+      txt(value, px + w / 2, y - 8, { a: "center", w: 700, sz: 10.5, c: fg });
+      const cols = [K.up, K.up, K.gold, K.warn, K.down, K.down];
+      for (let i = 0; i < 6; i++) {
+        const sx = RTL ? M + w + 14 + (5 - i) * 24 : PW - M - w - 34 - (5 - i) * 24;
+        g.globalAlpha = i <= idx ? 1 : 0.2; g.fillStyle = cols[i]; rr(sx, y - 15, 20, 6, 3); g.fill();
+      }
+      g.globalAlpha = 1;
+    }
+    hline(y);
+  }
+  const COLS = [34, 92, 100, 115, 120, 54];
+  const colX = i => COLS.slice(0, i).reduce((a, b) => a + b, 0);
+  function tHead() {
+    need(24); y += 22;
+    if (draw) { g.fillStyle = K.panel; g.fillRect(M, y - 15, CW, 20); }
+    ["#", t("c_d"), t("c_p"), t("c_tgt"), t("c_actual"), "✓"].forEach((h, i) => txt(h, X(colX(i) + COLS[i] / 2), y - 1.5, { a: "center", w: 600, sz: 9, c: K.muted }));
+    y += 3;
+  }
+  function tRow(k, date, prof, bal, hit, alt) {
+    if (y + 19 > BOT) { end(); begin(); tHead(); }
+    y += 19;
+    if (draw) {
+      if (hit || alt) { g.fillStyle = hit ? K.goldSoft : "#fbfaf6"; g.fillRect(M, y - 14, CW, 19); }
+      g.strokeStyle = K.line; g.lineWidth = 0.7;
+      rr(spanX(colX(4) + 8, colX(5) - 8), y - 12, COLS[4] - 16, 14, 3); g.stroke();
+      const cx = X(colX(5) + COLS[5] / 2);
+      rr(cx - 5.5, y - 10.5, 11, 11, 2); g.stroke();
+    }
+    [F0.format(k), date, prof, bal].forEach((v, i) => txt(v, X(colX(i) + COLS[i] / 2), y - 1.5, { a: "center", sz: 9.5, w: hit ? 700 : 400 }));
+  }
+  function content() {
+    const s = parseDate(pl.start) || today(), td = today(), r = pl.rate / 100, N = pl.periods, C = pl.capital, cur = pl.currency;
+    const unit = unitOf(pl.ptype, pl.tdays), fin = C * Math.pow(1 + r, N), ym = Math.pow(1 + r, ppyOf(pl)), tg = pl.target > 0 ? pl.target : 0;
+    const hit = !tg ? null : tg <= C ? 0 : r > 0 ? Math.ceil(Math.log(tg / C) / Math.log1p(r) - 1e-9) : Infinity;
+    begin();
+    title(t("pdfTitle"));
+    section(t("pdfDetails"));
+    row(t("capital"), moneyStr(C, cur));
+    row(t("rate"), nice(pl.rate) + "% " + t("per_" + pl.ptype));
+    row(t("periods"), count(N, unit));
+    row(t("start"), fmtDate(s));
+    row(t("pdfEnd"), fmtDate(periodEnd(s, N, pl.ptype, pl.tdays)));
+    if (tg) row(t("target"), moneyStr(tg, cur));
+    section(t("pdfResult"));
+    bigBox(t("pdfFinal"), moneyStr(fin, cur));
+    row(t("net"), moneyStr(fin - C, cur));
+    row(t("total"), pct(fin / C - 1));
+    if (tg) {
+      row(t("need"), hit === 0 ? t("reached") : pct(Math.pow(tg / C, 1 / N) - 1) + " " + t("per_" + pl.ptype));
+      para(hit === 0 ? t("goalAlready") : !isFinite(hit) ? t("goalNever") : t("pdfGoal", { n: count(hit, unit), d: fmtDate(periodEnd(s, hit, pl.ptype, pl.tdays)) }), { w: 600, sz: 10.5, c: K.goldInk });
+    }
+    section(t("reality"));
+    const v = r < 0 ? "loss" : r === 0 ? "flat" : ORDER[LIMITS.findIndex(x => ym <= x)];
+    pillRow(t("pdfVerdict"), t("v_" + v), VCLS[v], ORDER.indexOf(v));
+    row(t("yearEq"), ym < 2 ? (ym >= 1 ? "+" : "") + pct(ym - 1) : mult(ym));
+    row(t("thousand"), moneyStr(1000 * ym, cur));
+    if (pl.risk > 0) {
+      row(t("riskLbl"), nice(pl.risk) + "%");
+      if (r > 0) { const q = r / (pl.risk / 100); row(t("needR", { per: t("per_" + pl.ptype) }), t("needRVal", { x: (q >= 100 ? F0 : F2).format(q) })); }
+    }
+    para(t("d_" + v), { sz: 10 });
+    const it = instOf(pl.inst), gv = pl.gVal > 0 ? pl.gVal : 0;
+    if (r > 0 && gv && pl.gMove > 0 && pl.gStop > 0) {
+      const m = lotMath(C, r, fin, gv, pl.gMove, pl.gStop);
+      section(t("pdfLots", { i: t("i_" + it.k) + (it.s ? " · " + it.s : "") }));
+      row(t("lot1"), lotTxt(m.l1));
+      row(t("lotN"), lotTxt(m.lN));
+      row(t("risk1"), pct(m.rk) + "  ·  " + moneyStr(m.loss, cur), { c: m.rk > 0.05 ? K.down : m.rk > 0.02 ? K.warn : K.up });
+      row(t("wipe"), unitAmt(m.wipe, it.u));
+      para(t("pdfMove", { m: nice(pl.gMove), s: nice(pl.gStop), u: t("u_" + it.u), v: nice(gv), u1: t("u1_" + it.u) }), { sz: 9.5, c: K.muted });
+    }
+    const fineLater = y + paraH(t("fine"), 9) > BOT;
+    if (!fineLater) para(t("fine"), { sz: 9, c: K.muted });
+    end(); begin();
+    title(t("pdfProgress"));
+    const done = td > s ? countDone(s, td, pl.ptype, pl.tdays, N) : 0, over = done >= N, val = k => C * Math.pow(1 + r, k);
+    para(td < s ? t("planWait", { d: fmtDate(s) }) : over ? t("planDone") : t("planNow", { k: F0.format(done + 1), n: F0.format(N), d: fmtDate(periodEnd(s, done + 1, pl.ptype, pl.tdays)) }), { w: 600, sz: 10.5 });
+    const should = val(Math.min(done, N));
+    row(t("shouldNow"), moneyStr(should, cur));
+    row(t("endTarget"), moneyStr(val(over ? N : done + 1), cur));
+    if (pl.actual > 0) {
+      const df = pl.actual - should, rel = df / should, even = Math.abs(rel) < 0.0005;
+      row(t("actual"), moneyStr(pl.actual, cur));
+      para(even ? t("even") : t(df > 0 ? "ahead" : "behind", { x: moneyStr(Math.abs(df), cur), p: pct(Math.abs(rel)) }), { w: 600, sz: 10.5, c: even ? K.ink : df > 0 ? K.up : K.down });
+    }
+    if (fineLater) para(t("fine"), { sz: 9, c: K.muted });
+    section(t("pdfSched"));
+    para(t("pdfSchedNote", { cur }), { sz: 9.5, c: K.muted });
+    const CAP = 400, rows = Math.min(N, CAP);
+    if (N > CAP) para(t("pdfCap", { n: F0.format(CAP) }), { sz: 9.5, c: K.muted });
+    y += 4;
+    tHead();
+    for (let k = 1; k <= rows; k++) tRow(k, ymd(periodEnd(s, k, pl.ptype, pl.tdays)), moneyTxt(val(k) - val(k - 1)), moneyTxt(val(k)), k === hit, k % 2 === 0);
+    end();
+  }
+  content(); total = page;
+  draw = true; page = 0; content();
+  return pdfFromJpegs(imgs, cv.width, cv.height, PW, PH, t("pdfTitle"));
+}
+const dlP = (() => { try { return window.claude && typeof window.claude.use === "function" ? window.claude.use("downloads") : null; } catch (e) { return null; } })();
+function pdfMsg(s, bad) { const m = $("pdfMsg"); m.textContent = s || ""; m.hidden = !s; m.classList.toggle("bad", !!bad); }
+function downloadBlob(blob, name) {
+  const url = URL.createObjectURL(blob), a = document.createElement("a");
+  a.href = url; a.download = name; a.rel = "noopener";
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 60000);
+  pdfMsg(t("pdfDone", { f: name }) + " " + t("pdfTip"));
+}
+async function savePdf() {
+  const pl = store.get(PKEY);
+  if (!pl) return;
+  let bytes;
+  try { bytes = buildPdf(pl); } catch (e) { pdfMsg(t("pdfFail"), true); return; }
+  const name = "AM-Trading-plan-" + ymd(today()) + ".pdf", blob = new Blob([bytes], { type: "application/pdf" });
+  const ns = dlP ? await dlP.catch(() => null) : null;
+  if (ns) {
+    try { await ns.save({ filename: name, data: blob }); pdfMsg(t("pdfDone", { f: name })); }
+    catch (e) { const c = e && e.code; pdfMsg(c === "declined" ? "" : c === "rate_limited" ? t("pdfBusy") : t("pdfHost"), c !== "declined"); }
+    return;
+  }
+  let file = null;
+  try { file = new File([blob], name, { type: "application/pdf" }); } catch (e) {}
+  const isIOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  if (file && isIOS && navigator.canShare && navigator.canShare({ files: [file] })) {
+    try { await navigator.share({ files: [file], title: t("pdfTitle") }); pdfMsg(t("pdfShared")); }
+    catch (e) { if (!e || e.name !== "AbortError") downloadBlob(blob, name); }
+    return;
+  }
+  downloadBlob(blob, name);
+}
+function askPdf() { const d = $("pdfAsk"); if (d && typeof d.showModal === "function") { try { d.showModal(); $("askPdf").focus(); } catch (e) {} } }
+
+const schedule = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(render); };
+for (const id of ["capital", "rate", "periods", "target", "risk", "gVal", "gMove", "gStop"]) $(id).addEventListener("input", schedule);
+for (const id of ["currency", "ptype", "tdays"]) $(id).addEventListener("change", schedule);
+$("inst").addEventListener("change", () => { const it = instOf($("inst").value); if (it.v) $("gVal").value = it.v; render(); });
+document.addEventListener("click", e => { const b = e.target.closest && e.target.closest(".qm"); if (b) setHint(b, b.getAttribute("aria-expanded") !== "true"); });
+$("helpAll").addEventListener("click", () => {
+  const on = $("helpAll").getAttribute("aria-pressed") !== "true";
+  $("helpAll").setAttribute("aria-pressed", String(on));
+  document.querySelectorAll(".qm").forEach(b => setHint(b, on));
+  document.querySelectorAll("details.brief").forEach(d => { d.open = on; });
+});
+$("askStay").addEventListener("click", () => $("pdfAsk").close());
+$("askPdf").addEventListener("click", () => { $("pdfAsk").close(); savePdf(); });
+$("planPdf").addEventListener("click", () => savePdf());
+$("pMinus").addEventListener("click", () => bump(-1));
+$("pPlus").addEventListener("click", () => bump(1));
+$("reset").addEventListener("click", () => { writeInputs(CONFIG.defaults); render(); });
+$("lang-ar").addEventListener("click", () => setLang("ar"));
+$("lang-en").addEventListener("click", () => setLang("en"));
+$("sc-lin").addEventListener("click", () => setScale("lin"));
+$("sc-log").addEventListener("click", () => setScale("log"));
+$("schedBox").addEventListener("toggle", () => renderTable(true));
+$("more").addEventListener("click", () => renderTable(false));
+$("planSave").addEventListener("click", () => {
+  if (!last) return;
+  const st = parseDate($("planStart").value) ? $("planStart").value : ymd(today());
+  store.set(PKEY, planOf(last.p, { start: st, actual: null }));
+  render();
+  askPdf();
+});
+$("planReplace").addEventListener("click", () => {
+  const pl = store.get(PKEY);
+  if (!pl || !last) return;
+  store.set(PKEY, planOf(last.p, { start: pl.start, actual: pl.actual > 0 ? pl.actual : null }));
+  render();
+});
+$("planLoad").addEventListener("click", () => {
+  const pl = store.get(PKEY);
+  if (!pl) return;
+  const q = readInputs();
+  for (const [k, v] of Object.entries(pl)) if (v !== null && v !== undefined) q[k] = v;
+  writeInputs(q);
+  render();
+  $("cRes").scrollIntoView({ block: "start" });
+});
+$("planDel").addEventListener("click", () => {
+  if (Date.now() - delArmed < 4000) { store.del(PKEY); delArmed = 0; $("planDel").textContent = t("del"); render(); return; }
+  delArmed = Date.now();
+  $("planDel").textContent = t("delSure");
+  setTimeout(() => { if (delArmed && Date.now() - delArmed >= 3900) { delArmed = 0; $("planDel").textContent = t("del"); } }, 4000);
+});
+$("planStart2").addEventListener("change", () => {
+  const pl = store.get(PKEY);
+  if (!pl || !parseDate($("planStart2").value)) return;
+  pl.start = $("planStart2").value;
+  store.set(PKEY, pl);
+  renderPlan(readInputs());
+});
+$("planActual").addEventListener("input", () => {
+  const pl = store.get(PKEY);
+  if (!pl) return;
+  const v = num($("planActual").value);
+  pl.actual = v > 0 ? v : null;
+  store.set(PKEY, pl);
+  renderPlan(readInputs());
+});
+for (const ev of ["pointermove", "pointerdown"]) $("fig").addEventListener(ev, hover);
+for (const ev of ["pointerleave", "pointercancel"]) $("fig").addEventListener(ev, unhover);
+$("peek").addEventListener("click", () => $("cRes").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }));
+if ("ResizeObserver" in window) { const ro = new ResizeObserver(() => draw()); ro.observe($("fig")); }
+if ("IntersectionObserver" in window) { const io = new IntersectionObserver(es => { $("peek").hidden = es[0].isIntersecting || !last; }); io.observe($("final")); }
+try { if (document.fonts && document.fonts.load) for (const w of [400, 600, 700]) document.fonts.load(w + ' 12px "IBM Plex Sans Arabic"', "خطتي 123").catch(() => {}); } catch (e) {}
+init();
+}
+</script>
+
+</body>
+</html>
