@@ -248,7 +248,7 @@ tr.hit td{background:var(--gold-soft);font-weight:700}
       <div class="card-h"><h2 id="realH" data-i18n="reality">ميزان الواقعية</h2><span class="badge" id="badge"></span></div>
       <details class="brief"><summary data-i18n="briefQ">شو هذا القسم؟</summary><p data-i18n="b_real"></p></details>
       <div class="meter" id="meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
-      <div class="ends" aria-hidden="true"><span data-i18n="calmEnd">متحفظ</span><span data-i18n="gambleEnd">مقامرة</span></div>
+      <div class="ends" aria-hidden="true"><span data-i18n="calmEnd">متحفظ</span><span data-i18n="gambleEnd">عالي المخاطر جدًا</span></div>
       <dl class="facts">
         <div><dt><span data-i18n="yearEq">يعادل في السنة</span><button type="button" class="qm" aria-controls="h-yearEq" aria-expanded="false">؟</button></dt><dd id="yearEq">—</dd><dd class="hint" id="h-yearEq" data-i18n="h_yearEq" hidden></dd></div>
         <div><dt><span data-i18n="thousand">كل 1,000 تصير بعد سنة</span><button type="button" class="qm" aria-controls="h-thousand" aria-expanded="false">؟</button></dt><dd id="thousand">—</dd><dd class="hint" id="h-thousand" data-i18n="h_thousand" hidden></dd></div>
@@ -402,9 +402,9 @@ const TXT = {
     goalNever: "بهذا العائد ما توصل للهدف.", goalNone: "اكتب رصيدًا مستهدفًا ويطلع لك متى توصل.",
     growth: "نمو الرصيد", lin: "خطي", log: "لوغاريتمي", tgtLbl: "الهدف", tgtOff: "الهدف أعلى من حدود الرسم",
     periodN: "الفترة {k}", chartAria: "نمو الرصيد من {a} إلى {b} خلال {n}",
-    reality: "ميزان الواقعية", calmEnd: "متحفظ", gambleEnd: "مقامرة", yearEq: "يعادل في السنة", thousand: "كل 1,000 تصير بعد سنة",
+    reality: "ميزان الواقعية", calmEnd: "متحفظ", gambleEnd: "عالي المخاطر جدًا", yearEq: "يعادل في السنة", thousand: "كل 1,000 تصير بعد سنة",
     needR: "الربح الصافي المطلوب {per}", needRVal: "{x} × مخاطرة الصفقة", riskLbl: "مخاطرتك لكل صفقة %",
-    v_calm: "متحفظ", v_strong: "قوي", v_rare: "استثنائي", v_high: "خطر عالي", v_severe: "خطر شديد", v_gamble: "مقامرة", v_loss: "خسارة", v_flat: "بدون نمو",
+    v_calm: "متحفظ", v_strong: "قوي", v_rare: "استثنائي", v_high: "خطر عالي", v_severe: "خطر شديد", v_gamble: "عالي المخاطر جدًا", v_loss: "خسارة", v_flat: "بدون نمو",
     d_calm: "نمو هادئ لا يحتاج مخاطرة كبيرة في كل صفقة.",
     d_strong: "عائد قوي. الاستمرار عليه سنوات يحتاج انضباطًا وأفضلية حقيقية.",
     d_rare: "عائد استثنائي يقارب مضاعفة الحساب في السنة. قليل من يحافظ عليه سنوات.",
@@ -413,7 +413,7 @@ const TXT = {
     d_gamble: "يعني إن الحساب يكبر أكثر من 100 ضعف في السنة. الخطة المبنية عليه تحتاج مخاطرة قد تمسح الحساب كله.",
     d_loss: "العائد سالب، والرصيد ينقص كل فترة.", d_flat: "بدون عائد يبقى الرصيد كما هو.",
     how: "كيف نقيّم؟",
-    scale: ["متحفظ: حتى +10% في السنة", "قوي: حتى +30%", "استثنائي: حتى ضعف الحساب", "خطر عالي: حتى 10 أضعاف", "خطر شديد: حتى 100 ضعف", "مقامرة: أكثر من 100 ضعف في السنة"],
+    scale: ["متحفظ: حتى +10% في السنة", "قوي: حتى +30%", "استثنائي: حتى ضعف الحساب", "خطر عالي: حتى 10 أضعاف", "خطر شديد: حتى 100 ضعف", "عالي المخاطر جدًا: أكثر من 100 ضعف في السنة"],
     yearBasis: "السنة هنا {n}.",
     plan: "خطتي", del: "حذف الخطة", delSure: "اضغط مرة ثانية للحذف",
     planEmpty: "احفظ الأرقام الحالية كخطة، وتابع كل يوم وين المفروض يكون رصيدك.", start: "تاريخ البداية", save: "احفظ كخطتي",
@@ -450,9 +450,9 @@ const TXT = {
     goalNever: "At this return you never reach the target.", goalNone: "Enter a target balance to see when you reach it.",
     growth: "Balance growth", lin: "Linear", log: "Log", tgtLbl: "Target", tgtOff: "Target is above the chart",
     periodN: "Period {k}", chartAria: "Balance growth from {a} to {b} over {n}",
-    reality: "Reality check", calmEnd: "Conservative", gambleEnd: "Gamble", yearEq: "Equivalent per year", thousand: "Every 1,000 after a year",
+    reality: "Reality check", calmEnd: "Conservative", gambleEnd: "Extremely high risk", yearEq: "Equivalent per year", thousand: "Every 1,000 after a year",
     needR: "Net profit needed {per}", needRVal: "{x} × the risk per trade", riskLbl: "Your risk per trade %",
-    v_calm: "Conservative", v_strong: "Strong", v_rare: "Exceptional", v_high: "High risk", v_severe: "Severe risk", v_gamble: "Gamble", v_loss: "Loss", v_flat: "No growth",
+    v_calm: "Conservative", v_strong: "Strong", v_rare: "Exceptional", v_high: "High risk", v_severe: "Severe risk", v_gamble: "Extremely high risk", v_loss: "Loss", v_flat: "No growth",
     d_calm: "Steady growth that does not need large risk on each trade.",
     d_strong: "A strong return. Keeping it up for years takes discipline and a real edge.",
     d_rare: "An exceptional return, close to doubling the account each year. Few people sustain it for years.",
@@ -461,7 +461,7 @@ const TXT = {
     d_gamble: "The account would grow more than 100-fold a year. A plan built on it needs risk that can wipe out the whole account.",
     d_loss: "The return is negative, so the balance shrinks every period.", d_flat: "With no return the balance stays the same.",
     how: "How we rate it",
-    scale: ["Conservative: up to +10% a year", "Strong: up to +30%", "Exceptional: up to doubling the account", "High risk: up to 10×", "Severe risk: up to 100×", "Gamble: more than 100× a year"],
+    scale: ["Conservative: up to +10% a year", "Strong: up to +30%", "Exceptional: up to doubling the account", "High risk: up to 10×", "Severe risk: up to 100×", "Extremely high risk: more than 100× a year"],
     yearBasis: "A year here is {n}.",
     plan: "My plan", del: "Delete plan", delSure: "Tap again to delete",
     planEmpty: "Save the current numbers as a plan and check each day where your balance should be.", start: "Start date", save: "Save as my plan",
@@ -492,7 +492,7 @@ Object.assign(TXT.ar, {
   helpAll: "الشرح", helpFor: "شرح: {x}", briefQ: "شو هذا القسم؟",
   b_inputs: "هني تكتب أرقامك: رأس مالك، وكم نسبة الربح اللي تباها كل فترة، وكم فترة. ما يبالك تضغط أي زر، النتيجة تتغير بروحها أول ما تكتب. الخانات اللازمة بس رأس المال وعدد الفترات، والباقي على كيفك. وزر «تصفير» يرجّع كل شي صفر.",
   b_result: "هني تشوف وين بيوصل حسابك لو مشيت على نفس النسبة كل فترة. الرقم الكبير رصيدك في آخر المدة، وتحته المعادلة اللي انحسب منها، وتحتها ربحك ونسبتك وكم يبالك عشان توصل هدفك. والرسم يوريك كيف يكبر الحساب فترة بفترة. وترا الحساب نظري، يعني يفترض إن ما في ولا يوم خسارة.",
-  b_real: "النسبة اليومية تخدع: 5% في اليوم تبين شوية، بس لو كملت عليها سنة الحساب يكبر أكثر من 200 ألف ضعف. الميزان ياخذ نسبتك ويحسب وين بتوصل لو كملت عليها سنة كاملة، وعقب يعطيها درجة من «متحفظ» لين «مقامرة»، والشريط الملون نفس الدرجات من الأخضر لين الأحمر. الميزان ما يقولك بتربح أو بتخسر، بس يقيس شكثر هدفك صعب.",
+  b_real: "النسبة اليومية تخدع: 5% في اليوم تبين شوية، بس لو كملت عليها سنة الحساب يكبر أكثر من 200 ألف ضعف. الميزان ياخذ نسبتك ويحسب وين بتوصل لو كملت عليها سنة كاملة، وعقب يعطيها درجة من «متحفظ» لين «عالي المخاطر جدًا»، والشريط الملون نفس الدرجات من الأخضر لين الأحمر. الميزان ما يقولك بتربح أو بتخسر، بس يقيس شكثر هدفك صعب.",
   b_plan: "لو عجبتك الأرقام، احفظها كخطة وتابعها يوم بيوم. الحاسبة تقولك وين المفروض يكون رصيدك اليوم وتقارنه برصيدك الحقيقي، وتقدر تحفظ الخطة ملف PDF تطبعه أو تحتفظ فيه. الخطة تنحفظ في جهازك بس، وما حد غيرك يشوفها.",
   b_gold: "هالقسم يحوّل نسبتك لشي تنفذه في المنصة: كم لوت تدخل. اختار الأداة اللي تتداولها، ذهب أو فضة أو نفط أو فوركس أو كريبتو أو مؤشرات، واكتب كم تطلع صافي من حركة السعر وكم الستوب. الأرقام هني حركة سعر مو فلوس في حسابك: الذهب والكريبتو بالدولار، والفوركس والمؤشرات بالنقاط. مثلًا كل 0.01 لوت ذهب يربحك أو يخسرك دولار واحد مع كل دولار يتحركه الذهب.",
   b_sched: "الجدول يوريك خطتك فترة بفترة: رقم الفترة، وتاريخها، وكم المفروض تربح فيها، ورصيدك في آخرها. الصف الذهبي هو اليوم اللي توصل فيه هدفك، والتواريخ تبدا من اليوم.",
@@ -541,7 +541,7 @@ Object.assign(TXT.en, {
   helpAll: "Guide", helpFor: "Explain: {x}", briefQ: "What is this?",
   b_inputs: "Enter your numbers here: your capital, the return you aim for each period, and how many periods. There is no button to press; results update as you type. Only capital and number of periods are required. Clear sets everything back to zero.",
   b_result: "This shows where your balance ends up if you earn the same return every period. The big number is your final balance, with the formula under it, then your profit, total return and what you need to reach your target. The chart shows the growth period by period. It is theoretical: it assumes no losing periods.",
-  b_real: "Daily percentages are deceptive: 5% a day sounds small, yet kept up for a year it multiplies an account more than 200,000 times. The reality check works out where a full year at your rate leads and rates it from Conservative to Gamble; the colored bar shows the same levels from green to red. It does not predict profit or loss; it measures how demanding your target is.",
+  b_real: "Daily percentages are deceptive: 5% a day sounds small, yet kept up for a year it multiplies an account more than 200,000 times. The reality check works out where a full year at your rate leads and rates it from Conservative to Extremely high risk; the colored bar shows the same levels from green to red. It does not predict profit or loss; it measures how demanding your target is.",
   b_plan: "If you like the numbers, save them as a plan and follow it day by day. The calculator shows where your balance should be today, compares it with your real balance, and can save the plan as a PDF to print or keep. The plan stays on this device only; nobody else can see it.",
   b_gold: "This turns your rate into an order size on your platform. Pick what you trade, whether gold, silver, oil, forex, crypto or indices, then enter how much of the price move you capture net and your stop. These are price moves, not money in your account: gold and crypto in dollars, forex and indices in points. For example, every 0.01 lot of gold makes or loses one dollar for each dollar gold moves.",
   b_sched: "The table lays out your plan period by period: the period number, its date, the profit due in it and your balance at its end. The gold row is when you reach your target. Dates start today.",
