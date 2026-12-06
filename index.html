@@ -339,7 +339,7 @@ tr.hit td{background:var(--gold-soft);font-weight:700}
     <summary data-i18n="sched">الجدول فترة بفترة</summary>
     <div class="in">
       <p class="brief-p" data-i18n="b_sched"></p>
-      <div class="scroll"><table><thead><tr><th>#</th><th data-i18n="c_d">التاريخ</th><th id="thP">الربح</th><th id="thB">الرصيد</th></tr></thead><tbody id="tbody"></tbody></table></div>
+      <div class="scroll"><table><thead><tr><th>#</th><th data-i18n="c_d">التاريخ</th><th id="thP">الربح</th><th data-i18n="c_l">اللوت</th><th id="thB">الرصيد</th></tr></thead><tbody id="tbody"></tbody></table></div>
       <button type="button" class="btn ghost" id="more" hidden data-i18n="more">اعرض 100 فترة إضافية</button>
     </div>
   </details>
@@ -431,7 +431,7 @@ const TXT = {
     profitOf: "ربح {x}", riskS: "خسارة {x} لو ضرب الستوب", wipeS: "على لوت أول فترة",
     gNote: "اللوت = ربح الفترة ÷ (الحركة الصافية × ربح اللوت لكل وحدة حركة)، مقرّبًا للأعلى. القيم الجاهزة هي الشائعة عند أغلب الوسطاء وتختلف من منصة لمنصة، فتأكد من مواصفات الرمز في منصتك.",
     gUsd: "حساب اللوت بالدولار، فحوّل رأس المال للدولار ليطلع اللوت دقيقًا.",
-    sched: "الجدول فترة بفترة", schedNote: "التواريخ تبدأ من اليوم.", c_d: "التاريخ", c_p: "الربح", c_b: "الرصيد", more: "اعرض 100 فترة إضافية",
+    sched: "الجدول فترة بفترة", schedNote: "التواريخ تبدأ من اليوم.", c_d: "التاريخ", c_p: "الربح", c_l: "اللوت", c_b: "الرصيد", more: "اعرض 100 فترة إضافية",
     fine: "الحساب نظري: نفس العائد في كل فترة، بدون خسائر ولا تكاليف ولا سحب. للتعليم فقط، وليس نصيحة مالية.",
     oss: "الكود مفتوح المصدر برخصة", code: "الكود المصدري", peek: "الرصيد المتوقع",
     tm: "الاسم والشعار ملك AM Trading وما تشملهم الرخصة، وأي نسخة من الكود لازم تحتفظ باسم صاحبه.",
@@ -479,7 +479,7 @@ const TXT = {
     profitOf: "profit {x}", riskS: "loses {x} if the stop is hit", wipeS: "on the first-period lot",
     gNote: "Lot = period profit ÷ (net move × lot profit per unit of movement), rounded up. The preset values are the common ones at most brokers and vary between platforms, so check the symbol specification on yours.",
     gUsd: "Lot sizing is in dollars, so convert your capital to dollars for an exact lot.",
-    sched: "Period-by-period table", schedNote: "Dates start today.", c_d: "Date", c_p: "Profit", c_b: "Balance", more: "Show 100 more periods",
+    sched: "Period-by-period table", schedNote: "Dates start today.", c_d: "Date", c_p: "Profit", c_l: "Lot", c_b: "Balance", more: "Show 100 more periods",
     fine: "Theoretical math: the same return every period, with no losses, costs or withdrawals. For education only, not financial advice.",
     oss: "Open source under the", code: "Source code", peek: "Projected balance",
     tm: "The AM Trading name and logo are not covered by the license, and every copy of the code must keep its author's notice.",
@@ -495,7 +495,7 @@ Object.assign(TXT.ar, {
   b_real: "النسبة اليومية تخدع: 5% في اليوم تبين شوية، بس لو كملت عليها سنة الحساب يكبر أكثر من 200 ألف ضعف. الميزان ياخذ نسبتك ويحسب وين بتوصل لو كملت عليها سنة كاملة، وعقب يعطيها درجة من «متحفظ» لين «عالي المخاطر جدًا»، والشريط الملون نفس الدرجات من الأخضر لين الأحمر. الميزان ما يقولك بتربح أو بتخسر، بس يقيس شكثر هدفك صعب.",
   b_plan: "لو عجبتك الأرقام، احفظها كخطة وتابعها يوم بيوم. الحاسبة تقولك وين المفروض يكون رصيدك اليوم وتقارنه برصيدك الحقيقي، وتقدر تحفظ الخطة ملف PDF تطبعه أو تحتفظ فيه. الخطة تنحفظ في جهازك بس، وما حد غيرك يشوفها.",
   b_gold: "هالقسم يحوّل نسبتك لشي تنفذه في المنصة: كم لوت تدخل. اختار الأداة اللي تتداولها، ذهب أو فضة أو نفط أو فوركس أو كريبتو أو مؤشرات، واكتب كم تطلع صافي من حركة السعر وكم الستوب. الأرقام هني حركة سعر مو فلوس في حسابك: الذهب والكريبتو بالدولار، والفوركس والمؤشرات بالنقاط. مثلًا كل 0.01 لوت ذهب يربحك أو يخسرك دولار واحد مع كل دولار يتحركه الذهب.",
-  b_sched: "الجدول يوريك خطتك فترة بفترة: رقم الفترة، وتاريخها، وكم المفروض تربح فيها، ورصيدك في آخرها. الصف الذهبي هو اليوم اللي توصل فيه هدفك، والتواريخ تبدا من اليوم.",
+  b_sched: "الجدول يوريك خطتك فترة بفترة: رقم الفترة، وتاريخها، وكم المفروض تربح فيها، وكم لوت تفتح فيها، ورصيدك في آخرها. الصف الذهبي هو اليوم اللي توصل فيه هدفك، والتواريخ تبدا من اليوم. عمود اللوت يكبر وحده كل فترة مع كبر رأس مالك، نفس حساب قسم «ترجمها للوت» فوق، وما يطلع إلا بعد ما تعبي الحركة الصافية وربح اللوت في ذاك القسم.",
   h_capital: "المبلغ اللي بتبدا فيه. مثلًا لو حسابك 1,000 دولار، اكتب 1000.",
   h_currency: "تغيّر اسم العملة اللي يطلع جنب الأرقام بس، وما تحوّل الأسعار.",
   h_rate: "كم نسبة تبا يزيد حسابك كل فترة، صافي بعد الخسارات. لو نوع الفترة «يوم» يعني كل يوم، ولو «أسبوع» يعني كل أسبوع.",
@@ -533,7 +533,7 @@ Object.assign(TXT.ar, {
   pdfResult: "النتيجة المتوقعة", pdfFinal: "الرصيد المتوقع في نهاية الخطة", pdfGoal: "توصل للهدف نظريًا بعد {n}، تقريبًا في {d}.",
   pdfVerdict: "التقييم", pdfLots: "ترجمها للوت: {i}", pdfMove: "على حركة صافية {m} وستوب {s} {u}، وربح اللوت {v} دولار لكل {u1}.",
   pdfProgress: "وين وصلت اليوم", pdfSched: "الجدول فترة بفترة",
-  pdfSchedNote: "المبالغ بعملة {cur}. اكتب رصيدك الفعلي في آخر كل فترة، وعلّم ✓ لما تخلصها.",
+  pdfSchedNote: "المبالغ بعملة {cur}. عمود اللوت يوريك كم تفتح في تلك الفترة لو عبيت قسم ترجمها للوت. اكتب رصيدك الفعلي في آخر كل فترة، وعلّم ✓ لما تخلصها.",
   pdfCap: "الجدول يعرض أول {n} فترة، والباقي تلقاه في الموقع.", pdfPage: "صفحة {k} من {n}",
   c_actual: "رصيدي الفعلي", c_tgt: "الرصيد المستهدف"
 });
@@ -544,7 +544,7 @@ Object.assign(TXT.en, {
   b_real: "Daily percentages are deceptive: 5% a day sounds small, yet kept up for a year it multiplies an account more than 200,000 times. The reality check works out where a full year at your rate leads and rates it from Conservative to Extremely high risk; the colored bar shows the same levels from green to red. It does not predict profit or loss; it measures how demanding your target is.",
   b_plan: "If you like the numbers, save them as a plan and follow it day by day. The calculator shows where your balance should be today, compares it with your real balance, and can save the plan as a PDF to print or keep. The plan stays on this device only; nobody else can see it.",
   b_gold: "This turns your rate into an order size on your platform. Pick what you trade, whether gold, silver, oil, forex, crypto or indices, then enter how much of the price move you capture net and your stop. These are price moves, not money in your account: gold and crypto in dollars, forex and indices in points. For example, every 0.01 lot of gold makes or loses one dollar for each dollar gold moves.",
-  b_sched: "The table lays out your plan period by period: the period number, its date, the profit due in it and your balance at its end. The gold row is when you reach your target. Dates start today.",
+  b_sched: "The table lays out your plan period by period: the period number, its date, the profit due in it, the lot size to open, and your balance at its end. The gold row is when you reach your target. Dates start today. The lot column grows on its own each period as your capital grows, using the same math as the Translate it to lots section above, and only appears once you fill in the net move and lot profit there.",
   h_capital: "The amount you start with. If your account is 1,000 dollars, enter 1000.",
   h_currency: "Only changes the currency label next to amounts; it does not convert prices.",
   h_rate: "How much you want your account to grow each period, net of losses. With Day it means per day; with Week, per week.",
@@ -582,7 +582,7 @@ Object.assign(TXT.en, {
   pdfResult: "Projected result", pdfFinal: "Projected balance at the end of the plan", pdfGoal: "In theory you reach the target after {n}, around {d}.",
   pdfVerdict: "Rating", pdfLots: "Translate it to lots: {i}", pdfMove: "Based on a net move of {m} and a stop of {s} {u}, with {v} dollars per lot for each {u1}.",
   pdfProgress: "Where you are today", pdfSched: "Period-by-period table",
-  pdfSchedNote: "Amounts in {cur}. Write your actual balance at the end of each period and tick ✓ when it is done.",
+  pdfSchedNote: "Amounts in {cur}. The lot column shows the size to open that period, once you fill in the Translate it to lots section. Write your actual balance at the end of each period and tick ✓ when it is done.",
   pdfCap: "The table shows the first {n} periods; the rest are on the site.", pdfPage: "Page {k} of {n}",
   c_actual: "My actual balance", c_tgt: "Target balance"
 });
@@ -780,9 +780,9 @@ function renderReality(p, c) {
 }
 
 /* حساب اللوت لأي أداة: ربح الفترة ÷ (الحركة × ربح اللوت لكل وحدة حركة)، مقرّبًا للأعلى لأقرب 0.01 */
+function lotOf(profit, val, move) { const v = Math.round(profit / (move * val) * 1e8) / 1e8; return Math.max(0.01, Math.ceil(v * 100 - 1e-7) / 100); }
 function lotMath(capital, r, fin, val, move, stop) {
-  const lot = x => { const v = Math.round(x / (move * val) * 1e8) / 1e8; return Math.max(0.01, Math.ceil(v * 100 - 1e-7) / 100); };
-  const p1 = capital * r, pN = fin * r / (1 + r), l1 = lot(p1), lN = lot(pN), loss = l1 * val * stop;
+  const p1 = capital * r, pN = fin * r / (1 + r), l1 = lotOf(p1, val, move), lN = lotOf(pN, val, move), loss = l1 * val * stop;
   return { p1, pN, l1, lN, loss, rk: loss / capital, wipe: capital / (l1 * val) };
 }
 const unitAmt = (x, u) => lang === "en" && u === "usd" ? iso("$" + F2.format(x)) : iso((x >= 100 ? F0 : F2).format(x)) + " " + t("u_" + u);
@@ -856,11 +856,12 @@ function renderTable(reset) {
     $("thP").textContent = t("c_p") + " (" + p.currency + ")";
     $("thB").textContent = t("c_b") + " (" + p.currency + ")";
   }
-  const s = today(), upto = Math.min(p.periods, shown + 100);
+  const s = today(), upto = Math.min(p.periods, shown + 100), lotReady = c.r > 0 && p.gMove > 0 && p.gVal > 0;
   let h = "";
   for (let k = shown + 1; k <= upto; k++) {
-    const b = p.capital * Math.pow(1 + c.r, k), a = p.capital * Math.pow(1 + c.r, k - 1);
-    h += "<tr" + (k === c.hit ? ' class="hit"' : "") + "><td>" + k + "</td><td>" + ymd(periodEnd(s, k, p.ptype, p.tdays)) + "</td><td>" + moneyTxt(b - a) + "</td><td>" + moneyTxt(b) + "</td></tr>";
+    const b = p.capital * Math.pow(1 + c.r, k), a = p.capital * Math.pow(1 + c.r, k - 1), prof = b - a;
+    const lotCell = lotReady ? iso(lotTxt(lotOf(prof, p.gVal, p.gMove))) : "—";
+    h += "<tr" + (k === c.hit ? ' class="hit"' : "") + "><td>" + k + "</td><td>" + ymd(periodEnd(s, k, p.ptype, p.tdays)) + "</td><td>" + moneyTxt(prof) + "</td><td>" + lotCell + "</td><td>" + moneyTxt(b) + "</td></tr>";
   }
   tb.insertAdjacentHTML("beforeend", h);
   shown = upto;
@@ -1126,25 +1127,25 @@ function buildPdf(pl) {
     }
     hline(y);
   }
-  const COLS = [34, 92, 100, 115, 120, 54];
+  const COLS = [28, 80, 90, 62, 100, 110, 45];
   const colX = i => COLS.slice(0, i).reduce((a, b) => a + b, 0);
   function tHead() {
     need(24); y += 22;
     if (draw) { g.fillStyle = K.panel; g.fillRect(M, y - 15, CW, 20); }
-    ["#", t("c_d"), t("c_p"), t("c_tgt"), t("c_actual"), "✓"].forEach((h, i) => txt(h, X(colX(i) + COLS[i] / 2), y - 1.5, { a: "center", w: 600, sz: 9, c: K.muted }));
+    ["#", t("c_d"), t("c_p"), t("c_l"), t("c_tgt"), t("c_actual"), "✓"].forEach((h, i) => txt(h, X(colX(i) + COLS[i] / 2), y - 1.5, { a: "center", w: 600, sz: 9, c: K.muted }));
     y += 3;
   }
-  function tRow(k, date, prof, bal, hit, alt) {
+  function tRow(k, date, prof, lotV, bal, hit, alt) {
     if (y + 19 > BOT) { end(); begin(); tHead(); }
     y += 19;
     if (draw) {
       if (hit || alt) { g.fillStyle = hit ? K.goldSoft : "#fbfaf6"; g.fillRect(M, y - 14, CW, 19); }
       g.strokeStyle = K.line; g.lineWidth = 0.7;
-      rr(spanX(colX(4) + 8, colX(5) - 8), y - 12, COLS[4] - 16, 14, 3); g.stroke();
-      const cx = X(colX(5) + COLS[5] / 2);
+      rr(spanX(colX(5) + 8, colX(6) - 8), y - 12, COLS[5] - 16, 14, 3); g.stroke();
+      const cx = X(colX(6) + COLS[6] / 2);
       rr(cx - 5.5, y - 10.5, 11, 11, 2); g.stroke();
     }
-    [F0.format(k), date, prof, bal].forEach((v, i) => txt(v, X(colX(i) + COLS[i] / 2), y - 1.5, { a: "center", sz: 9.5, w: hit ? 700 : 400 }));
+    [F0.format(k), date, prof, lotV, bal].forEach((v, i) => txt(v, X(colX(i) + COLS[i] / 2), y - 1.5, { a: "center", sz: 9.5, w: hit ? 700 : 400 }));
   }
   function content() {
     const s = parseDate(pl.start) || today(), td = today(), r = pl.rate / 100, N = pl.periods, C = pl.capital, cur = pl.currency;
@@ -1208,7 +1209,11 @@ function buildPdf(pl) {
     if (N > CAP) para(t("pdfCap", { n: F0.format(CAP) }), { sz: 9.5, c: K.muted });
     y += 4;
     tHead();
-    for (let k = 1; k <= rows; k++) tRow(k, ymd(periodEnd(s, k, pl.ptype, pl.tdays)), moneyTxt(val(k) - val(k - 1)), moneyTxt(val(k)), k === hit, k % 2 === 0);
+    const lotReady = r > 0 && gv > 0 && pl.gMove > 0;
+    for (let k = 1; k <= rows; k++) {
+      const prof = val(k) - val(k - 1);
+      tRow(k, ymd(periodEnd(s, k, pl.ptype, pl.tdays)), moneyTxt(prof), lotReady ? lotTxt(lotOf(prof, gv, pl.gMove)) : "—", moneyTxt(val(k)), k === hit, k % 2 === 0);
+    }
     end();
   }
   content(); total = page;
