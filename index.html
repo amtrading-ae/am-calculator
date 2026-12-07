@@ -173,9 +173,41 @@ details.sub ul{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:4px}
 .sum{margin:0;font-weight:600}
 .bar{height:10px;border-radius:5px;background:var(--line);overflow:hidden;margin-top:12px}
 .bar i{display:block;height:100%;width:0;background:var(--gold);border-radius:5px}
-.diff{margin:10px 0 0;font-weight:700}
+.today{border:1px solid var(--line);border-radius:16px;background:var(--bg);padding:14px 16px;margin-top:6px}
+.today-h{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 12px}
+.today-h .lr{margin:0}
+.today-h h3{font-size:17px;line-height:1.3;margin:0;font-weight:700}
+.chip{font-size:13px;font-weight:600;color:var(--gold-ink);background:var(--gold-soft);border-radius:999px;padding:3px 11px;white-space:nowrap}
+#h-today{margin:10px 0 0}
+.today .facts>div:last-child{border-bottom:0}
+.today #planActual{width:170px;font-size:18px;min-height:44px}
+.verdict{--vc:var(--ink);--vs:var(--panel);--vl:var(--line);margin-top:10px;border:1px solid var(--vl);background:var(--vs);border-radius:14px;padding:14px}
+.verdict[data-k=ahead],.verdict[data-k=done]{--vc:var(--gold-ink);--vs:var(--gold-soft);--vl:color-mix(in srgb,var(--gold) 45%,transparent)}
+.verdict[data-k=on]{--vc:var(--up);--vs:var(--up-soft);--vl:color-mix(in srgb,var(--up) 40%,transparent)}
+.verdict[data-k=behind],.verdict[data-k=end]{--vc:var(--warn);--vs:var(--warn-soft);--vl:color-mix(in srgb,var(--warn) 40%,transparent)}
+.verdict[data-k=below]{--vc:var(--down);--vs:var(--down-soft);--vl:color-mix(in srgb,var(--down) 40%,transparent)}
+.v-head{display:flex;align-items:flex-start;gap:12px}
+.v-ico{flex:none;width:38px;height:38px;border-radius:50%;background:var(--vc);color:var(--bg);display:grid;place-items:center}
+.v-ico svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.v-title{display:block;font-size:19px;line-height:1.3;color:var(--vc)}
+.v-sub{display:block;margin-top:2px;font-size:14.5px;line-height:1.6;white-space:pre-line}
+.v-chg{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;margin:12px 0 0;padding-top:10px;border-top:1px solid var(--vl);font-size:14px;color:var(--muted)}
+.v-chg b{font-size:16px}
+.v-opts{display:grid;gap:8px;margin-top:12px}
+.v-opt{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.v-opt b{display:block;font-size:15px;margin-bottom:2px}
+.v-opt p{margin:0;font-size:14px;line-height:1.7}
+.log{margin-top:14px}
+.logw{max-height:280px;overflow:auto;margin-top:8px}
+.logw th,.logw td{padding:8px 6px;vertical-align:middle}
+.logw td small{display:block;font-size:12.5px;font-weight:600;margin-top:1px}
+.pill{display:inline-block;font-size:12.5px;font-weight:700;padding:2px 9px;border-radius:999px;background:var(--line);color:var(--muted)}
+.pill[data-k=ahead],.pill[data-k=done]{background:var(--gold-soft);color:var(--gold-ink)}
+.pill[data-k=on]{background:var(--up-soft);color:var(--up)}
+.pill[data-k=behind],.pill[data-k=end]{background:var(--warn-soft);color:var(--warn)}
+.pill[data-k=below]{background:var(--down-soft);color:var(--down)}
 .good{color:var(--up)}.warn{color:var(--warn)}.bad{color:var(--down)}
-.mis{margin-top:14px;padding:12px;border-radius:14px;background:var(--gold-soft)}
+.mis{grid-column:1/-1;margin-top:14px;padding:12px;border-radius:14px;background:var(--gold-soft)}
 .mis p{margin:0 0 10px;font-weight:600}
 .btns{display:flex;flex-wrap:wrap;gap:8px}
 .sec{margin-top:16px}
@@ -301,14 +333,25 @@ tr.hit td{background:var(--gold-soft);font-weight:700}
         <div class="btns pdfrow"><button type="button" class="btn" id="planPdf" data-i18n="pdfBtn">حفظ خطتي PDF</button></div>
         <p class="muted" id="pdfMsg" role="status" hidden></p>
       </div>
-      <div>
+      <section class="today" id="today" aria-labelledby="todayH">
+        <div class="today-h">
+          <div class="lr"><h3 id="todayH" data-i18n="todayH">متابعة اليوم</h3><button type="button" class="qm" aria-controls="h-today" aria-expanded="false">؟</button></div>
+          <span class="chip" id="todayDate"></span>
+        </div>
+        <p class="hint" id="h-today" data-i18n="h_today" hidden></p>
         <dl class="facts">
+          <div><dt><span data-i18n="capital">رأس المال</span></dt><dd id="planCap">—</dd></div>
           <div><dt><span data-i18n="shouldNow">المفروض رصيدك الحين</span><button type="button" class="qm" aria-controls="h-should" aria-expanded="false">؟</button></dt><dd id="planShould">—</dd><dd class="hint" id="h-should" data-i18n="h_should" hidden></dd></div>
-          <div><dt><span data-i18n="endTarget">هدف نهاية الفترة</span><button type="button" class="qm" aria-controls="h-end" aria-expanded="false">؟</button></dt><dd id="planEnd">—</dd><dd class="hint" id="h-end" data-i18n="h_end" hidden></dd></div>
-          <div><dt><label for="planActual" data-i18n="actual">رصيدك الفعلي</label><button type="button" class="qm" aria-controls="h-actual" aria-expanded="false">؟</button></dt><dd><input id="planActual" class="num mini wide" dir="ltr" inputmode="decimal" autocomplete="off" placeholder="0"></dd><dd class="hint" id="h-actual" data-i18n="h_actual" hidden></dd></div>
+          <div><dt><span id="planEndL">هدف اليوم</span><button type="button" class="qm" aria-controls="h-end" aria-expanded="false">؟</button></dt><dd id="planEnd">—</dd><dd class="hint" id="h-end" data-i18n="h_end" hidden></dd></div>
+          <div><dt><label for="planActual" data-i18n="actual">رصيدك اليوم</label><button type="button" class="qm" aria-controls="h-actual" aria-expanded="false">؟</button></dt><dd><input id="planActual" class="num mini wide" dir="ltr" inputmode="decimal" autocomplete="off" placeholder="0"></dd><dd class="hint" id="h-actual" data-i18n="h_actual" hidden></dd></div>
         </dl>
-        <p class="diff" id="planDiff"></p>
-      </div>
+        <div class="verdict" id="verdict" aria-live="polite" hidden>
+          <div class="v-head"><span class="v-ico" aria-hidden="true"><svg viewBox="0 0 24 24" id="vIco"></svg></span><div><b class="v-title" id="vTitle"></b><span class="v-sub" id="vSub"></span></div></div>
+          <p class="v-chg" id="vChg"></p>
+          <div class="v-opts" id="vOpts"></div>
+        </div>
+        <details class="sub log" id="logBox" hidden><summary id="logSum"></summary><div class="logw"><table><thead><tr><th data-i18n="c_d">التاريخ</th><th data-i18n="c_b">الرصيد</th><th data-i18n="c_st">الحالة</th></tr></thead><tbody id="logBody"></tbody></table></div></details>
+      </section>
       <div class="mis" id="planMis" hidden>
         <p data-i18n="mis">الأرقام في الحاسبة تختلف عن خطتك المحفوظة.</p>
         <div class="btns"><button type="button" class="btn" id="planReplace" data-i18n="replace">استبدل الخطة بهذه الأرقام</button><button type="button" class="btn ghost" id="planLoad" data-i18n="load">اعرض خطتي</button></div>
@@ -416,11 +459,29 @@ const TXT = {
     scale: ["متحفظ: حتى +10% في السنة", "قوي: حتى +30%", "استثنائي: حتى ضعف الحساب", "خطر عالي: حتى 10 أضعاف", "خطر شديد: حتى 100 ضعف", "عالي المخاطر جدًا: أكثر من 100 ضعف في السنة"],
     yearBasis: "السنة هنا {n}.",
     plan: "خطتي", del: "حذف الخطة", delSure: "اضغط مرة ثانية للحذف",
-    planEmpty: "احفظ الأرقام الحالية كخطة، وتابع كل يوم وين المفروض يكون رصيدك.", start: "تاريخ البداية", save: "احفظ كخطتي",
+    planEmpty: "احفظ الأرقام الحالية كخطة، وكل يوم اكتب رصيدك والحاسبة تقولك إذا إنت ملتزم أو متقدم أو متأخر.", start: "تاريخ البداية", save: "احفظ كخطتي",
     planSum: "رأس المال {c} · {r} {per} · {n} · بدأت {d}", planNow: "الفترة {k} من {n}، تنتهي {d}", todayW: "اليوم",
     planWait: "الخطة تبدأ {d}.", planDone: "انتهت مدة الخطة.",
-    shouldNow: "المفروض رصيدك الحين", endTarget: "هدف نهاية الفترة", actual: "رصيدك الفعلي",
-    ahead: "متقدم على الخطة بـ {x} ({p})", behind: "متأخر عن الخطة بـ {x} ({p})", even: "مطابق للخطة.",
+    shouldNow: "المفروض رصيدك الحين", actual: "رصيدك اليوم",
+    todayH: "متابعة اليوم", c_st: "الحالة", logSum: "سجل الأيام ({n})", ciChg: "عن رأس المال", ciChgL: "التغيير عن رأس المال",
+    tg_day: "هدف اليوم", tg_next: "هدف يوم التداول الجاي", tg_week: "هدف هالأسبوع", tg_month: "هدف هالشهر", tg_year: "هدف هالسنة", tg_plan: "هدف الخطة", tg_first: "هدف أول فترة",
+    ciT_ahead: "تجاوزت الخطة", ciT_on: "ملتزم بالخطة", ciT_track: "ماشي على الخطة", ciT_behind: "متأخر عن الخطة", ciT_below: "رصيدك تحت رأس المال", ciT_done: "حققت هدف الخطة", ciT_end: "انتهت مدة الخطة", ciT_wait: "الخطة ما بدت للحين",
+    ciS_ahead: "تجاوز", ciS_on: "ملتزم", ciS_track: "ماشي", ciS_behind: "متأخر", ciS_below: "تحت رأس المال", ciS_done: "حقق الهدف", ciS_end: "انتهت", ciS_wait: "قبل البداية",
+    ciSub_ahead: "فوق {tgt} بـ {x}", ciLead: "سابق خطتك بـ {n}", ciSub_on: "رصيدك وصل {tgt}", ciSub_track: "باقي لك {x} توصل {tgt}",
+    ciSub_behind: "أقل من المفروض بـ {x}", ciLag: "متأخر بـ {n}", ciSub_below: "أقل من رأس مالك بـ {x}",
+    ciSub_done: "رصيدك {x}، وهدف الخطة كان {b}", ciSub_end: "باقي لك {x} توصل هدف الخطة", ciSub_wait: "تبدأ {d}، وتقدر تتابع رصيدك من ذاك اليوم.",
+    tipStopH: "تقدر توقف تداول اليوم وترتاح", tipStopP: "حققت {tgt} وزيادة. سكّر المنصة وخل الربح في حسابك، وارجع للخطة في الفترة الجاية.",
+    tipLessH: "أو تكمل بلوت أقل", tipLessP: "لو بتكمل، ادخل بنص اللوت ({l}) وحط الستوب على سعر الدخول أول ما تمشي الصفقة. ولو نزل رصيدك لـ {b} وقف على طول.",
+    tipLessP0: "لو بتكمل، ادخل بنص لوتك المعتاد وحط الستوب على سعر الدخول أول ما تمشي الصفقة. ولو نزل رصيدك لـ {b} وقف على طول.",
+    tipOnH: "هدفك تحقق", tipOnP: "الأفضل توقف هني وترتاح. وفي الفترة الجاية ادخل بلوت الجدول ({l}).", tipOnP0: "الأفضل توقف هني وترتاح، وكمل الفترة الجاية على نفس الخطة.",
+    tipTrackH: "كمل بهدوء", tipTrackP: "ادخل بلوت الجدول ({l}) ولا تزيده، وأول ما يوصل رصيدك {b} وقف.", tipTrackP0: "كمل بنفس لوتك ولا تزيده، وأول ما يوصل رصيدك {b} وقف.",
+    tipBehindH: "لا تطارد الخسارة", tipBehindP: "لا تزيد اللوت عشان تعوّض، هذا أسرع طريق لخسارة الحساب. كمل بلوت الجدول ({l}) أو أقل.",
+    tipBehindP0: "لا تزيد اللوت عشان تعوّض، هذا أسرع طريق لخسارة الحساب. كمل بنفس لوتك أو أقل.",
+    tipReplanH: "عدّل خطتك", tipReplanP: "لو التأخير يكبر يوم عن يوم، احذف الخطة واحفظ وحدة جديدة تبدأ من رصيدك الحالي وبنسبة أقل.",
+    tipBelowH: "وقف التداول اليوم", tipBelowP: "سكّر المنصة اليوم، وراجع صفقاتك وشوف وين الغلط قبل لا تكمل.",
+    tipBelow2H: "لا تزيد اللوت", tipBelow2P: "زيادة اللوت عشان ترجع الخسارة بسرعة هي اللي تمسح الحسابات. لما ترجع، ادخل بلوت الجدول أو أقل.",
+    tipDoneH: "مبروك", tipDoneP: "خلصت خطتك ووصلت هدفها. لو تبا تكمل، احذف الخطة واحفظ وحدة جديدة تبدأ من رصيدك الحالي.",
+    tipEndH: "ابدأ خطة جديدة", tipEndP: "احذف الخطة واحفظ وحدة جديدة تبدأ من رصيدك الحالي، وخل نسبتها واقعية في ميزان الواقعية.",
     mis: "الأرقام في الحاسبة تختلف عن خطتك المحفوظة.", replace: "استبدل الخطة بهذه الأرقام", load: "اعرض خطتي",
     goldH: "ترجمها للوت: كم لوت تحتاج؟", inst: "الأداة", gMoveL: "الحركة الصافية ({u})", gStopL: "الستوب ({u})", gValL: "ربح اللوت لكل {u1} ($)",
     ig_com: "سلع", ig_fx: "فوركس", ig_cry: "كريبتو", ig_idx: "مؤشرات", ig_oth: "غيرها",
@@ -464,11 +525,29 @@ const TXT = {
     scale: ["Conservative: up to +10% a year", "Strong: up to +30%", "Exceptional: up to doubling the account", "High risk: up to 10×", "Severe risk: up to 100×", "Extremely high risk: more than 100× a year"],
     yearBasis: "A year here is {n}.",
     plan: "My plan", del: "Delete plan", delSure: "Tap again to delete",
-    planEmpty: "Save the current numbers as a plan and check each day where your balance should be.", start: "Start date", save: "Save as my plan",
+    planEmpty: "Save the current numbers as a plan, then enter your balance each day to see whether you are on plan, ahead or behind.", start: "Start date", save: "Save as my plan",
     planSum: "Capital {c} · {r} {per} · {n} · started {d}", planNow: "Period {k} of {n}, ends {d}", todayW: "today",
     planWait: "The plan starts {d}.", planDone: "The plan period is over.",
-    shouldNow: "Where your balance should be now", endTarget: "Target at the end of this period", actual: "Your actual balance",
-    ahead: "Ahead of plan by {x} ({p})", behind: "Behind plan by {x} ({p})", even: "Right on plan.",
+    shouldNow: "Where your balance should be now", actual: "Your balance today",
+    todayH: "Today's check-in", c_st: "Status", logSum: "Daily log ({n})", ciChg: "vs your starting capital", ciChgL: "Change vs starting capital",
+    tg_day: "today's target", tg_next: "the next trading day's target", tg_week: "this week's target", tg_month: "this month's target", tg_year: "this year's target", tg_plan: "the plan's target", tg_first: "the first period's target",
+    ciT_ahead: "Ahead of plan", ciT_on: "On plan", ciT_track: "On track", ciT_behind: "Behind plan", ciT_below: "Below your capital", ciT_done: "Plan goal reached", ciT_end: "The plan period is over", ciT_wait: "The plan hasn't started yet",
+    ciS_ahead: "Ahead", ciS_on: "On plan", ciS_track: "On track", ciS_behind: "Behind", ciS_below: "Below capital", ciS_done: "Goal reached", ciS_end: "Ended", ciS_wait: "Before start",
+    ciSub_ahead: "{x} above {tgt}", ciLead: "{n} ahead of your plan", ciSub_on: "Your balance has reached {tgt}", ciSub_track: "{x} left to reach {tgt}",
+    ciSub_behind: "{x} below where you should be", ciLag: "{n} behind", ciSub_below: "{x} below your starting capital",
+    ciSub_done: "Your balance is {x}; the plan's target was {b}", ciSub_end: "{x} left to reach the plan's target", ciSub_wait: "It starts {d}; you can check in from that day.",
+    tipStopH: "You can stop for today and rest", tipStopP: "You have passed {tgt}. Close the platform, keep the profit in your account, and pick the plan up again next period.",
+    tipLessH: "Or keep going with a smaller lot", tipLessP: "If you continue, trade half the lot ({l}) and move your stop to entry as soon as the trade moves your way. If your balance falls back to {b}, stop right away.",
+    tipLessP0: "If you continue, trade half your usual lot and move your stop to entry as soon as the trade moves your way. If your balance falls back to {b}, stop right away.",
+    tipOnH: "Target reached", tipOnP: "Best to stop here and rest. Next period, trade the table's lot ({l}).", tipOnP0: "Best to stop here and rest, and continue next period on the same plan.",
+    tipTrackH: "Keep going calmly", tipTrackP: "Trade the table's lot ({l}) without raising it, and stop as soon as your balance reaches {b}.", tipTrackP0: "Keep your usual lot without raising it, and stop as soon as your balance reaches {b}.",
+    tipBehindH: "Don't chase losses", tipBehindP: "Don't raise the lot to catch up; that is the fastest way to lose an account. Keep to the table's lot ({l}) or smaller.",
+    tipBehindP0: "Don't raise the lot to catch up; that is the fastest way to lose an account. Keep your usual lot or smaller.",
+    tipReplanH: "Adjust your plan", tipReplanP: "If the gap keeps growing, delete the plan and save a new one that starts from your current balance at a lower rate.",
+    tipBelowH: "Stop trading for today", tipBelowP: "Close the platform today, and review your trades to find what went wrong before you continue.",
+    tipBelow2H: "Don't raise the lot", tipBelow2P: "Raising the lot to win back losses quickly is what wipes out accounts. When you return, trade the table's lot or smaller.",
+    tipDoneH: "Well done", tipDoneP: "You finished your plan and reached its goal. To keep going, delete the plan and save a new one that starts from your current balance.",
+    tipEndH: "Start a new plan", tipEndP: "Delete the plan and save a new one that starts from your current balance, at a rate the reality check rates as realistic.",
     mis: "The numbers in the calculator differ from your saved plan.", replace: "Replace the plan with these numbers", load: "Show my plan",
     goldH: "Translate it to lots: what size do you need?", inst: "Instrument", gMoveL: "Net move ({u})", gStopL: "Stop ({u})", gValL: "Lot profit per {u1} ($)",
     ig_com: "Commodities", ig_fx: "Forex", ig_cry: "Crypto", ig_idx: "Indices", ig_oth: "Other",
@@ -493,7 +572,7 @@ Object.assign(TXT.ar, {
   b_inputs: "هني تكتب أرقامك: رأس مالك، وكم نسبة الربح اللي تباها كل فترة، وكم فترة. ما يبالك تضغط أي زر، النتيجة تتغير بروحها أول ما تكتب. الخانات اللازمة بس رأس المال وعدد الفترات، والباقي على كيفك. وزر «تصفير» يرجّع كل شي صفر.",
   b_result: "هني تشوف وين بيوصل حسابك لو مشيت على نفس النسبة كل فترة. الرقم الكبير رصيدك في آخر المدة، وتحته المعادلة اللي انحسب منها، وتحتها ربحك ونسبتك وكم يبالك عشان توصل هدفك. والرسم يوريك كيف يكبر الحساب فترة بفترة. وترا الحساب نظري، يعني يفترض إن ما في ولا يوم خسارة.",
   b_real: "النسبة اليومية تخدع: 5% في اليوم تبين شوية، بس لو كملت عليها سنة الحساب يكبر أكثر من 200 ألف ضعف. الميزان ياخذ نسبتك ويحسب وين بتوصل لو كملت عليها سنة كاملة، وعقب يعطيها درجة من «متحفظ» لين «عالي المخاطر جدًا»، والشريط الملون نفس الدرجات من الأخضر لين الأحمر. الميزان ما يقولك بتربح أو بتخسر، بس يقيس شكثر هدفك صعب.",
-  b_plan: "لو عجبتك الأرقام، احفظها كخطة وتابعها يوم بيوم. الحاسبة تقولك وين المفروض يكون رصيدك اليوم وتقارنه برصيدك الحقيقي، وتقدر تحفظ الخطة ملف PDF تطبعه أو تحتفظ فيه. الخطة تنحفظ في جهازك بس، وما حد غيرك يشوفها.",
+  b_plan: "لو عجبتك الأرقام، احفظها كخطة وتابعها يوم بيوم. في «متابعة اليوم» تكتب رصيدك، والحاسبة تقارنه بهدف اليوم وتقولك إذا إنت ملتزم أو متقدم أو متأخر، وتنصحك شو الأفضل: توقف وترتاح، أو تكمل بلوت أقل، أو ما تزيد اللوت. وكل رصيد تكتبه ينحفظ في سجل الأيام وينكتب في ملف PDF. الخطة تنحفظ في جهازك بس، وما حد غيرك يشوفها.",
   b_gold: "هالقسم يحوّل نسبتك لشي تنفذه في المنصة: كم لوت تدخل. اختار الأداة اللي تتداولها، ذهب أو فضة أو نفط أو فوركس أو كريبتو أو مؤشرات، واكتب كم تطلع صافي من حركة السعر وكم الستوب. الأرقام هني حركة سعر مو فلوس في حسابك: الذهب والكريبتو بالدولار، والفوركس والمؤشرات بالنقاط. مثلًا كل 0.01 لوت ذهب يربحك أو يخسرك دولار واحد مع كل دولار يتحركه الذهب.",
   b_sched: "الجدول يوريك خطتك فترة بفترة: رقم الفترة، وتاريخها، وكم المفروض تربح فيها، وكم لوت تفتح فيها، ورصيدك في آخرها. الصف الذهبي هو اليوم اللي توصل فيه هدفك، والتواريخ تبدا من اليوم. عمود اللوت يكبر وحده كل فترة مع كبر رأس مالك، نفس حساب قسم «ترجمها للوت» فوق، وما يطلع إلا بعد ما تعبي الحركة الصافية وربح اللوت في ذاك القسم.",
   h_capital: "المبلغ اللي بتبدا فيه. مثلًا لو حسابك 1,000 دولار، اكتب 1000.",
@@ -514,8 +593,9 @@ Object.assign(TXT.ar, {
   h_risk: "كم تخسر من حسابك لو صفقة وحدة ضربت الستوب. أغلب المحترفين يخلونها بين نص بالمية و1%.",
   h_start: "اليوم اللي بتبدا فيه الخطة، ومنه تنحسب كل التواريخ.",
   h_should: "الرصيد اللي المفروض توصله بعد الفترات اللي خلصت.",
-  h_end: "الرصيد اللي لازم توصله في آخر الفترة اللي إنت فيها الحين.",
-  h_actual: "اكتب رصيدك الحقيقي، والحاسبة تقولك إذا إنت متقدم أو متأخر عن خطتك.",
+  h_end: "الرصيد اللي لازم توصله في آخر الفترة اللي إنت فيها الحين. في الخطة اليومية هذا هدف اليوم.",
+  h_actual: "اكتب رصيد حسابك الحين. لو وصلت الهدف أو تعديته، الحاسبة تنصحك توقف أو تخفف اللوت، ولو تأخرت تذكرك ما تزيد اللوت.",
+  h_today: "كل يوم اكتب رصيدك هني، والحاسبة تقارنه بخطتك وتقولك وين إنت: ملتزم، متقدم، أو متأخر، وشو الأفضل تسوي. وكل رصيد تكتبه ينحفظ في سجل الأيام تحت.",
   h_inst: "اختار الأداة اللي تتداولها، والحاسبة تعبّي لك ربح اللوت وتغيّر وحدة الحركة: دولار للذهب والفضة والنفط والكريبتو، ونقطة للفوركس والمؤشرات.",
   h_gVal: "كم يربحك أو يخسرك لوت واحد مع كل دولار أو نقطة حركة. يتعبّى بروحه: الذهب 100، والفوركس 10، والناسداك 1. لو مواصفات منصتك غير، عدّله.",
   h_gMove: "كم تطلع صافي من حركة السعر في الفترة بعد خسارتك، بنفس وحدة الأداة. مثلًا ربحت 20 وخسرت 5، يعني صافيك 15.",
@@ -533,7 +613,7 @@ Object.assign(TXT.ar, {
   pdfResult: "النتيجة المتوقعة", pdfFinal: "الرصيد المتوقع في نهاية الخطة", pdfGoal: "توصل للهدف نظريًا بعد {n}، تقريبًا في {d}.",
   pdfVerdict: "التقييم", pdfLots: "ترجمها للوت: {i}", pdfMove: "على حركة صافية {m} وستوب {s} {u}، وربح اللوت {v} دولار لكل {u1}.",
   pdfProgress: "وين وصلت اليوم", pdfSched: "الجدول فترة بفترة",
-  pdfSchedNote: "المبالغ بعملة {cur}. عمود اللوت يوريك كم تفتح في تلك الفترة لو عبيت قسم ترجمها للوت. اكتب رصيدك الفعلي في آخر كل فترة، وعلّم ✓ لما تخلصها.",
+  pdfSchedNote: "المبالغ بعملة {cur}. عمود اللوت يوريك كم تفتح في تلك الفترة لو عبيت قسم ترجمها للوت. الأرصدة اللي سجلتها في متابعة اليوم تنكتب بروحها، وكمل الباقي بإيدك وعلّم ✓ لما تخلص كل فترة.",
   pdfCap: "الجدول يعرض أول {n} فترة، والباقي تلقاه في الموقع.", pdfPage: "صفحة {k} من {n}",
   c_actual: "رصيدي الفعلي", c_tgt: "الرصيد المستهدف"
 });
@@ -542,7 +622,7 @@ Object.assign(TXT.en, {
   b_inputs: "Enter your numbers here: your capital, the return you aim for each period, and how many periods. There is no button to press; results update as you type. Only capital and number of periods are required. Clear sets everything back to zero.",
   b_result: "This shows where your balance ends up if you earn the same return every period. The big number is your final balance, with the formula under it, then your profit, total return and what you need to reach your target. The chart shows the growth period by period. It is theoretical: it assumes no losing periods.",
   b_real: "Daily percentages are deceptive: 5% a day sounds small, yet kept up for a year it multiplies an account more than 200,000 times. The reality check works out where a full year at your rate leads and rates it from Conservative to Extremely high risk; the colored bar shows the same levels from green to red. It does not predict profit or loss; it measures how demanding your target is.",
-  b_plan: "If you like the numbers, save them as a plan and follow it day by day. The calculator shows where your balance should be today, compares it with your real balance, and can save the plan as a PDF to print or keep. The plan stays on this device only; nobody else can see it.",
+  b_plan: "If you like the numbers, save them as a plan and follow it day by day. In Today's check-in you enter your balance; the calculator compares it with today's target, tells you whether you are on plan, ahead or behind, and suggests what to do: stop and rest, keep going with a smaller lot, or hold your lot steady. Every balance you enter is kept in the daily log and printed in the PDF. The plan stays on this device only; nobody else can see it.",
   b_gold: "This turns your rate into an order size on your platform. Pick what you trade, whether gold, silver, oil, forex, crypto or indices, then enter how much of the price move you capture net and your stop. These are price moves, not money in your account: gold and crypto in dollars, forex and indices in points. For example, every 0.01 lot of gold makes or loses one dollar for each dollar gold moves.",
   b_sched: "The table lays out your plan period by period: the period number, its date, the profit due in it, the lot size to open, and your balance at its end. The gold row is when you reach your target. Dates start today. The lot column grows on its own each period as your capital grows, using the same math as the Translate it to lots section above, and only appears once you fill in the net move and lot profit there.",
   h_capital: "The amount you start with. If your account is 1,000 dollars, enter 1000.",
@@ -563,8 +643,9 @@ Object.assign(TXT.en, {
   h_risk: "How much of your account you lose if one trade hits its stop. Most professionals keep it between 0.5% and 1%.",
   h_start: "The day your plan starts; all dates count from it.",
   h_should: "Where your balance should be after the periods completed so far.",
-  h_end: "The balance to reach by the end of the current period.",
-  h_actual: "Enter your real balance, and the calculator shows whether you are ahead of or behind your plan.",
+  h_end: "The balance to reach by the end of the current period; in a daily plan, that is today's target.",
+  h_actual: "Enter your account balance now. If you reach or pass the target, it suggests stopping or trading a smaller lot; if you fall behind, it reminds you not to raise the lot.",
+  h_today: "Each day, enter your balance here. The calculator compares it with your plan, tells you whether you are on plan, ahead or behind, and what to do next. Every balance you enter is kept in the daily log below.",
   h_inst: "Pick what you trade; the calculator fills in the lot value and switches the unit: dollars for gold, silver, oil and crypto, points for forex and indices.",
   h_gVal: "How much one lot makes or loses for each dollar or point of movement. It fills in automatically: gold 100, forex 10, Nasdaq 1. Change it if your platform's specification differs.",
   h_gMove: "How much of the price move you capture, net, each period after losses, in the instrument's unit. Win 20 and lose 5, and your net is 15.",
@@ -582,7 +663,7 @@ Object.assign(TXT.en, {
   pdfResult: "Projected result", pdfFinal: "Projected balance at the end of the plan", pdfGoal: "In theory you reach the target after {n}, around {d}.",
   pdfVerdict: "Rating", pdfLots: "Translate it to lots: {i}", pdfMove: "Based on a net move of {m} and a stop of {s} {u}, with {v} dollars per lot for each {u1}.",
   pdfProgress: "Where you are today", pdfSched: "Period-by-period table",
-  pdfSchedNote: "Amounts in {cur}. The lot column shows the size to open that period, once you fill in the Translate it to lots section. Write your actual balance at the end of each period and tick ✓ when it is done.",
+  pdfSchedNote: "Amounts in {cur}. The lot column shows the size to open that period, once you fill in the Translate it to lots section. Balances you logged in Today's check-in are filled in for you; write the rest by hand and tick ✓ as each period is done.",
   pdfCap: "The table shows the first {n} periods; the rest are on the site.", pdfPage: "Page {k} of {n}",
   c_actual: "My actual balance", c_tgt: "Target balance"
 });
@@ -813,6 +894,115 @@ function renderGold(p, c) {
 const pos = x => x > 0 ? x : null;
 const planOf = (p, extra) => ({ capital: p.capital, currency: p.currency, rate: p.rate, periods: p.periods, ptype: p.ptype, tdays: !!p.tdays, target: pos(p.target),
   risk: pos(p.risk), inst: p.inst, gVal: pos(p.gVal), gMove: pos(p.gMove), gStop: pos(p.gStop), ...extra });
+const capFirst = s => lang === "en" ? s.charAt(0).toUpperCase() + s.slice(1) : s;
+const fmtDay = d => new Intl.DateTimeFormat(lang === "ar" ? "ar-u-nu-latn" : "en-GB", { weekday: "long", day: "numeric", month: "long" }).format(d);
+const fmtShort = d => new Intl.DateTimeFormat(lang === "ar" ? "ar-u-nu-latn" : "en-GB", { day: "numeric", month: "short" }).format(d);
+const logOf = pl => (pl && pl.log && typeof pl.log === "object") ? pl.log : {};
+const halfLot = x => Math.max(0.01, Math.floor(x * 50 + 1e-7) / 100);
+function tgtKey(pl, s, done, over, td) {
+  if (td < s) return "tg_first";
+  if (over) return "tg_plan";
+  if (pl.ptype !== "day") return "tg_" + pl.ptype;
+  return periodEnd(s, done + 1, pl.ptype, pl.tdays).getTime() === td.getTime() ? "tg_day" : "tg_next";
+}
+/* متابعة اليوم: يقارن رصيدك بهدف الفترة ويعطي الحالة والنصيحة.
+   الهامش = 10% من ربح الفترة: داخل الهامش حول الهدف = ملتزم، فوقه = تجاوز، بين بداية الفترة والهدف = ماشي، تحت بداية الفترة = متأخر، تحت رأس المال = خطر */
+function ciOf(pl, A, td, plain) {
+  if (!(A > 0) || !pl || !(pl.capital > 0) || !(pl.periods >= 1)) return null;
+  const s = parseDate(pl.start) || today(), r = pl.rate / 100, N = pl.periods, C = pl.capital, cur = pl.currency;
+  /* المبلغ والعملة والنسبة بمسافات ما تنكسر، عشان ما يتقسمون على سطرين. ملف PDF ياخذ المبلغ بدون النسبة */
+  const val = k => C * Math.pow(1 + r, k), M = x => moneyTxt(x) + " " + cur, MP = (x, p) => plain ? M(x) : M(x) + " (" + iso(pct(p)) + ")";
+  const base = { A, C, cur, d: A - C, rel: (A - C) / C, sub2: "" };
+  if (td < s) return { ...base, k: "wait", title: t("ciT_wait"), short: t("ciS_wait"), sub: t("ciSub_wait", { d: fmtDate(s) }), tips: [] };
+  const done = td > s ? countDone(s, td, pl.ptype, pl.tdays, N) : 0, over = done >= N;
+  const startT = val(Math.min(done, N)), endT = val(over ? N : done + 1);
+  const dayP = over ? val(N) - val(N - 1) : endT - startT, band = Math.max(0.01, Math.abs(dayP) * 0.1);
+  const unit = unitOf(pl.ptype, pl.tdays), tgt = t(tgtKey(pl, s, done, over, td));
+  const lotOk = r > 0 && pl.gVal > 0 && pl.gMove > 0, L = p => iso(lotTxt(lotOf(p, pl.gVal, pl.gMove)));
+  const eq = r > 0 ? Math.log(A / C) / Math.log1p(r) : NaN;
+  const tip = (h, p, v) => ({ h: t(h), p: t(p, v) });
+  let k, sub, tips, sub2 = "";
+  if (A < C - band) {
+    k = "below"; sub = t("ciSub_below", { x: MP(C - A, (C - A) / C) });
+    tips = [tip("tipBelowH", "tipBelowP"), tip("tipBelow2H", "tipBelow2P")];
+  } else if (over) {
+    if (A >= endT - band) { k = "done"; sub = t("ciSub_done", { x: M(A), b: M(endT) }); tips = [tip("tipDoneH", "tipDoneP")]; }
+    else { k = "end"; sub = t("ciSub_end", { x: M(endT - A) }); tips = [tip("tipEndH", "tipEndP")]; }
+  } else if (A >= endT + band) {
+    const lead = isFinite(eq) ? Math.floor(eq - (done + 1) + 1e-9) : 0;
+    k = "ahead"; sub = t("ciSub_ahead", { tgt, x: M(A - endT) }); if (lead >= 1) sub2 = t("ciLead", { n: count(lead, unit) });
+    tips = [tip("tipStopH", "tipStopP", { tgt }),
+      lotOk ? tip("tipLessH", "tipLessP", { l: iso(lotTxt(halfLot(lotOf(dayP, pl.gVal, pl.gMove)))), b: M(endT) }) : tip("tipLessH", "tipLessP0", { b: M(endT) })];
+  } else if (A >= endT - band) {
+    const nx = done + 2 <= N ? val(done + 2) - val(done + 1) : 0;
+    k = "on"; sub = t("ciSub_on", { tgt });
+    tips = [lotOk && nx > 0 ? tip("tipOnH", "tipOnP", { l: L(nx) }) : tip("tipOnH", "tipOnP0")];
+  } else if (A >= startT - band) {
+    k = "track"; sub = t("ciSub_track", { tgt, x: M(endT - A) });
+    tips = [lotOk ? tip("tipTrackH", "tipTrackP", { l: L(dayP), b: M(endT) }) : tip("tipTrackH", "tipTrackP0", { b: M(endT) })];
+  } else {
+    const lag = isFinite(eq) ? Math.floor(done - eq + 1e-9) : 0;
+    k = "behind"; sub = t("ciSub_behind", { x: MP(startT - A, (startT - A) / startT) }); if (lag >= 1) sub2 = t("ciLag", { n: count(lag, unit) });
+    tips = [lotOk ? tip("tipBehindH", "tipBehindP", { l: L(dayP) }) : tip("tipBehindH", "tipBehindP0"), tip("tipReplanH", "tipReplanP")];
+  }
+  return { ...base, k, title: t("ciT_" + k), short: t("ciS_" + k), sub, sub2, tips };
+}
+const VICO = {
+  ahead: '<path d="M12 3.8l2.5 5.1 5.6.8-4.05 3.95.95 5.6L12 16.6l-5 2.65.95-5.6L3.9 9.7l5.6-.8z" fill="currentColor" stroke="none"/>',
+  on: '<path d="M5.5 12.5l4.2 4.2 8.8-9"/>',
+  track: '<circle cx="12" cy="12" r="7.5"/><path d="M12 8v4.3l2.8 1.8"/>',
+  behind: '<path d="M12 6.5v7"/><circle cx="12" cy="17.3" r="1.4" fill="currentColor" stroke="none"/>',
+  below: '<path d="M9 7.5v9M15 7.5v9"/>'
+};
+VICO.done = VICO.ahead; VICO.end = VICO.behind; VICO.wait = VICO.track;
+function renderVerdict(pl, A, td) {
+  const v = ciOf(pl, A, td), box = $("verdict");
+  box.hidden = !v;
+  if (!v) return;
+  box.dataset.k = v.k;
+  $("vIco").innerHTML = VICO[v.k];
+  $("vTitle").textContent = v.title;
+  $("vSub").textContent = v.sub + (v.sub2 ? "\n" + v.sub2 : "");
+  const ch = $("vChg");
+  ch.textContent = "";
+  ch.hidden = v.k === "wait";
+  if (!ch.hidden) {
+    const up = v.d >= 0, b = document.createElement("b"), sp = document.createElement("span");
+    b.className = up ? "good" : "bad";
+    b.textContent = (up ? "▲ " : "▼ ") + iso((up ? "+" : "−") + moneyStr(Math.abs(v.d), v.cur)) + " " + iso("(" + (up ? "+" : "−") + pct(Math.abs(v.rel)) + ")");
+    sp.textContent = t("ciChg");
+    ch.append(b, sp);
+  }
+  const o = $("vOpts");
+  o.textContent = "";
+  for (const tp of v.tips) {
+    const d = document.createElement("div"), h = document.createElement("b"), p = document.createElement("p");
+    d.className = "v-opt"; h.textContent = tp.h; p.textContent = tp.p;
+    d.append(h, p); o.appendChild(d);
+  }
+}
+function renderLog(pl) {
+  const lg = logOf(pl), keys = Object.keys(lg).filter(k => parseDate(k) && lg[k] > 0).sort(), box = $("logBox");
+  box.hidden = !keys.length;
+  if (!keys.length) return;
+  $("logSum").textContent = t("logSum", { n: F0.format(keys.length) });
+  let prev = pl.capital;
+  const rows = keys.map(k => { const v = lg[k], c = ciOf(pl, v, parseDate(k)), d = v - prev; prev = v; return { k, v, c, d }; }).reverse();
+  const tb = $("logBody");
+  tb.textContent = "";
+  for (const r of rows) {
+    const tr = document.createElement("tr"), c1 = document.createElement("td"), c2 = document.createElement("td"), c3 = document.createElement("td");
+    const ch = document.createElement("small"), pill = document.createElement("span");
+    c1.textContent = fmtShort(parseDate(r.k));
+    c2.textContent = moneyTxt(r.v);
+    ch.className = r.d >= 0 ? "good" : "bad";
+    ch.textContent = (r.d >= 0 ? "▲ " : "▼ ") + iso((r.d >= 0 ? "+" : "−") + moneyTxt(Math.abs(r.d)));
+    c2.appendChild(ch);
+    pill.className = "pill"; pill.dataset.k = r.c ? r.c.k : "wait"; pill.textContent = r.c ? r.c.short : "—";
+    c3.appendChild(pill);
+    tr.append(c1, c2, c3); tb.appendChild(tr);
+  }
+}
 function renderPlan(p) {
   const pl = store.get(PKEY);
   $("planEmpty").hidden = !!pl;
@@ -832,15 +1022,15 @@ function renderPlan(p) {
     $("planNow").textContent = t("planNow", { k: F0.format(done + 1), n: F0.format(N), d: end.getTime() === td.getTime() ? t("todayW") : fmtDate(end) });
   }
   const should = val(Math.min(done, N));
+  $("planCap").textContent = moneyStr(pl.capital, pl.currency);
   $("planShould").textContent = moneyStr(should, pl.currency);
   $("planEnd").textContent = moneyStr(val(over ? N : done + 1), pl.currency);
-  if (document.activeElement !== $("planActual")) $("planActual").value = pl.actual > 0 ? pl.actual : "";
-  const d = $("planDiff");
-  if (pl.actual > 0) {
-    const df = pl.actual - should, rel = df / should, even = Math.abs(rel) < 0.0005;
-    d.className = "diff " + (even ? "" : df > 0 ? "good" : "bad");
-    d.textContent = even ? t("even") : t(df > 0 ? "ahead" : "behind", { x: moneyStr(Math.abs(df), pl.currency), p: iso(pct(Math.abs(rel))) });
-  } else d.textContent = "";
+  $("planEndL").textContent = capFirst(t(tgtKey(pl, s, done, over, td)));
+  $("todayDate").textContent = fmtDay(td);
+  const a = logOf(pl)[ymd(td)];
+  if (document.activeElement !== $("planActual")) $("planActual").value = a > 0 ? a : "";
+  renderVerdict(pl, a, td);
+  renderLog(pl);
   const same = Math.abs(pl.capital - p.capital) < 1e-9 && Math.abs(pl.rate - p.rate) < 1e-9 && pl.periods === p.periods
     && pl.ptype === p.ptype && pl.currency === p.currency && (pl.ptype !== "day" || !!pl.tdays === !!p.tdays);
   $("planMis").hidden = same;
@@ -1135,7 +1325,7 @@ function buildPdf(pl) {
     ["#", t("c_d"), t("c_p"), t("c_l"), t("c_tgt"), t("c_actual"), "✓"].forEach((h, i) => txt(h, X(colX(i) + COLS[i] / 2), y - 1.5, { a: "center", w: 600, sz: 9, c: K.muted }));
     y += 3;
   }
-  function tRow(k, date, prof, lotV, bal, hit, alt) {
+  function tRow(k, date, prof, lotV, bal, hit, alt, act, ok) {
     if (y + 19 > BOT) { end(); begin(); tHead(); }
     y += 19;
     if (draw) {
@@ -1144,8 +1334,10 @@ function buildPdf(pl) {
       rr(spanX(colX(5) + 8, colX(6) - 8), y - 12, COLS[5] - 16, 14, 3); g.stroke();
       const cx = X(colX(6) + COLS[6] / 2);
       rr(cx - 5.5, y - 10.5, 11, 11, 2); g.stroke();
+      if (ok) { g.strokeStyle = K.up; g.lineWidth = 1.6; g.lineCap = "round"; g.lineJoin = "round"; g.beginPath(); g.moveTo(cx - 3, y - 5.2); g.lineTo(cx - 0.8, y - 2.8); g.lineTo(cx + 3.2, y - 8); g.stroke(); }
     }
     [F0.format(k), date, prof, lotV, bal].forEach((v, i) => txt(v, X(colX(i) + COLS[i] / 2), y - 1.5, { a: "center", sz: 9.5, w: hit ? 700 : 400 }));
+    if (act) txt(act, X(colX(5) + COLS[5] / 2), y - 1.5, { a: "center", sz: 9, w: 600 });
   }
   function content() {
     const s = parseDate(pl.start) || today(), td = today(), r = pl.rate / 100, N = pl.periods, C = pl.capital, cur = pl.currency;
@@ -1194,13 +1386,16 @@ function buildPdf(pl) {
     title(t("pdfProgress"));
     const done = td > s ? countDone(s, td, pl.ptype, pl.tdays, N) : 0, over = done >= N, val = k => C * Math.pow(1 + r, k);
     para(td < s ? t("planWait", { d: fmtDate(s) }) : over ? t("planDone") : t("planNow", { k: F0.format(done + 1), n: F0.format(N), d: fmtDate(periodEnd(s, done + 1, pl.ptype, pl.tdays)) }), { w: 600, sz: 10.5 });
-    const should = val(Math.min(done, N));
+    const should = val(Math.min(done, N)), lg = logOf(pl), ci = ciOf(pl, lg[ymd(td)], td, true);
+    row(t("capital"), moneyStr(C, cur));
     row(t("shouldNow"), moneyStr(should, cur));
-    row(t("endTarget"), moneyStr(val(over ? N : done + 1), cur));
-    if (pl.actual > 0) {
-      const df = pl.actual - should, rel = df / should, even = Math.abs(rel) < 0.0005;
-      row(t("actual"), moneyStr(pl.actual, cur));
-      para(even ? t("even") : t(df > 0 ? "ahead" : "behind", { x: moneyStr(Math.abs(df), cur), p: pct(Math.abs(rel)) }), { w: 600, sz: 10.5, c: even ? K.ink : df > 0 ? K.up : K.down });
+    row(capFirst(t(tgtKey(pl, s, done, over, td))), moneyStr(val(over ? N : done + 1), cur));
+    if (ci) {
+      const col = { ahead: K.goldInk, done: K.goldInk, on: K.up, behind: K.warn, end: K.warn, below: K.down }[ci.k] || K.ink, up = ci.d >= 0;
+      row(t("actual"), moneyStr(ci.A, cur), { c: col });
+      if (ci.k !== "wait") row(t("ciChgL"), (up ? "+" : "−") + moneyStr(Math.abs(ci.d), cur) + "  (" + (up ? "+" : "−") + pct(Math.abs(ci.rel)) + ")", { c: up ? K.up : K.down });
+      para([ci.title, ci.sub, ci.sub2].filter(Boolean).join(" · "), { w: 700, sz: 11, c: col });
+      for (const tp of ci.tips) para("• " + tp.h + ": " + tp.p, { sz: 9.5 });
     }
     if (fineLater) para(t("fine"), { sz: 9, c: K.muted });
     section(t("pdfSched"));
@@ -1209,10 +1404,17 @@ function buildPdf(pl) {
     if (N > CAP) para(t("pdfCap", { n: F0.format(CAP) }), { sz: 9.5, c: K.muted });
     y += 4;
     tHead();
-    const lotReady = r > 0 && gv > 0 && pl.gMove > 0;
+    const lotReady = r > 0 && gv > 0 && pl.gMove > 0, logAt = {};
+    for (const d of Object.keys(lg).sort()) {
+      const dd = parseDate(d);
+      if (!dd || dd < s || !(lg[d] > 0)) continue;
+      const dn = dd > s ? countDone(s, dd, pl.ptype, pl.tdays, N) : 0;
+      if (dn < N) logAt[dn + 1] = lg[d];
+    }
     for (let k = 1; k <= rows; k++) {
-      const prof = val(k) - val(k - 1);
-      tRow(k, ymd(periodEnd(s, k, pl.ptype, pl.tdays)), moneyTxt(prof), lotReady ? lotTxt(lotOf(prof, gv, pl.gMove)) : "—", moneyTxt(val(k)), k === hit, k % 2 === 0);
+      const prof = val(k) - val(k - 1), a = logAt[k];
+      tRow(k, ymd(periodEnd(s, k, pl.ptype, pl.tdays)), moneyTxt(prof), lotReady ? lotTxt(lotOf(prof, gv, pl.gMove)) : "—", moneyTxt(val(k)), k === hit, k % 2 === 0,
+        a > 0 ? moneyTxt(a) : "", a > 0 && a >= val(k) - Math.max(0.01, Math.abs(prof) * 0.1));
     }
     end();
   }
@@ -1220,7 +1422,7 @@ function buildPdf(pl) {
   draw = true; page = 0; content();
   return pdfFromJpegs(imgs, cv.width, cv.height, PW, PH, t("pdfTitle"));
 }
-const dlP = (() => { try { return window.claude && typeof window.claude.use === "function" ? window.claude.use("downloads") : null; } catch (e) { return null; } })();
+const dlP = null;
 function pdfMsg(s, bad) { const m = $("pdfMsg"); m.textContent = s || ""; m.hidden = !s; m.classList.toggle("bad", !!bad); }
 function downloadBlob(blob, name) {
   const url = URL.createObjectURL(blob), a = document.createElement("a");
@@ -1279,14 +1481,14 @@ $("more").addEventListener("click", () => renderTable(false));
 $("planSave").addEventListener("click", () => {
   if (!last) return;
   const st = parseDate($("planStart").value) ? $("planStart").value : ymd(today());
-  store.set(PKEY, planOf(last.p, { start: st, actual: null }));
+  store.set(PKEY, planOf(last.p, { start: st, log: {} }));
   render();
   askPdf();
 });
 $("planReplace").addEventListener("click", () => {
   const pl = store.get(PKEY);
   if (!pl || !last) return;
-  store.set(PKEY, planOf(last.p, { start: pl.start, actual: pl.actual > 0 ? pl.actual : null }));
+  store.set(PKEY, planOf(last.p, { start: pl.start, log: logOf(pl) }));
   render();
 });
 $("planLoad").addEventListener("click", () => {
@@ -1314,8 +1516,10 @@ $("planStart2").addEventListener("change", () => {
 $("planActual").addEventListener("input", () => {
   const pl = store.get(PKEY);
   if (!pl) return;
-  const v = num($("planActual").value);
-  pl.actual = v > 0 ? v : null;
+  const v = num($("planActual").value), lg = { ...logOf(pl) }, k = ymd(today());
+  if (v > 0) lg[k] = v; else delete lg[k];
+  pl.log = lg;
+  delete pl.actual;
   store.set(PKEY, pl);
   renderPlan(readInputs());
 });

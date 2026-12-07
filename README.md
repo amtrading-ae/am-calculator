@@ -13,13 +13,13 @@
 - الرصيد المتوقع وصافي الربح والعائد الكلي، والمعادلة ظاهرة تحت الرقم.
 - متى توصل للهدف بالتاريخ، والنسبة المطلوبة للوصول له في نفس المدة.
 - رسم نمو الرصيد بمقياس خطي أو لوغاريتمي، مع خط الهدف ونقطة الوصول.
-- ميزان الواقعية: يحوّل أي عائد لما يعنيه في السنة ويعطيه تقييمًا من متحفظ إلى مقامرة.
+- ميزان الواقعية: يحوّل أي عائد لما يعنيه في السنة ويعطيه تقييمًا من متحفظ إلى عالي المخاطر جدًا.
 - ترجمة الخطة إلى لوت على الذهب والفضة والنفط والفوركس والكريبتو والمؤشرات، أو أي أداة بقيمة تكتبها بنفسك.
-- خطتي: احفظ خطتك وتابع كل يوم وين المفروض يكون رصيدك، واحفظها ملف<br>
+- خطتي: احفظ خطتك، وكل يوم اكتب رصيدك في «متابعة اليوم» والحاسبة تقولك إذا إنت ملتزم أو متقدم أو متأخر، وتنصحك توقف وترتاح أو تكمل بلوت أقل أو ما تزيد اللوت، مع سجل للأيام. وتقدر تحفظها ملف<br>
 PDF<br>
-فيه الملخص والجدول وخانات تكتب فيها رصيدك الفعلي.
+فيه الملخص والجدول والأرصدة اللي سجلتها.
 - شرح مبسط باللهجة الإماراتية لكل قسم ولكل خانة، يفتح بزر علامة الاستفهام أو زر «الشرح» فوق.
-- جدول فترة بفترة بالتواريخ، مع أيام التداول فقط أو كل الأيام.
+- جدول فترة بفترة بالتواريخ واللوت المطلوب لكل فترة، مع أيام التداول فقط أو كل الأيام.
 - عربي وإنجليزي، ووضع ليلي ونهاري حسب الجهاز، وتنضاف لشاشة الجوال مثل التطبيق.
 - ملف واحد بدون مكتبات ولا خادم، وكل البيانات تبقى في جهاز المستخدم.
 
@@ -101,7 +101,7 @@ PDF<br>
 
 ### التحمل
 
-الصفحة ملف واحد خفيف، حجمه مضغوط حوالي 33 كيلوبايت. واستضافة<br>
+الصفحة ملف واحد خفيف، حجمه مضغوط حوالي 39 كيلوبايت. واستضافة<br>
 GitHub Pages<br>
 تعطيك حد مرن 100 جيجابايت في الشهر، يعني تتحمل أكثر من مليون زيارة شهريًا بدون أي تكلفة. وما في خادم ولا قاعدة بيانات ممكن تتعطل، لأن كل الحسابات تصير في جهاز الزائر.
 
@@ -162,7 +162,7 @@ https://amtrading-ae.github.io/calculator/?capital=250&rate=3&periods=60&period=
 
 - الرصيد بعد عدد من الفترات = رأس المال × (1 + العائد) أس عدد الفترات.
 - النسبة المطلوبة للهدف = (الهدف ÷ رأس المال) أس (1 ÷ عدد الفترات)، ناقص 1.
-- ميزان الواقعية يحسب الناتج في سنة كاملة: 252 يوم تداول، أو 365 يومًا، أو 52 أسبوعًا، أو 12 شهرًا. متحفظ حتى +10%، قوي حتى +30%، استثنائي حتى ضعف الحساب، خطر عالي حتى 10 أضعاف، خطر شديد حتى 100 ضعف، وفوقها مقامرة.
+- ميزان الواقعية يحسب الناتج في سنة كاملة: 252 يوم تداول، أو 365 يومًا، أو 52 أسبوعًا، أو 12 شهرًا. متحفظ حتى +10%، قوي حتى +30%، استثنائي حتى ضعف الحساب، خطر عالي حتى 10 أضعاف، خطر شديد حتى 100 ضعف، وفوقها عالي المخاطر جدًا.
 - اللوت = ربح الفترة ÷ (الحركة الصافية × ربح اللوت لكل وحدة حركة)، مقرّبًا للأعلى. القيم الجاهزة هي الشائعة عند أغلب الوسطاء: الذهب 100، الفضة 5,000، النفط 100، الفوركس 10 لكل نقطة، البتكوين والإيثيريوم 1، والمؤشرات 1 لكل نقطة. تختلف من منصة لمنصة، فتأكد من مواصفات الرمز.
 
 ## الرخصة وحماية الاسم
@@ -195,13 +195,13 @@ AM Trading<br>
 
 A free, open-source calculator by **AM Trading**, developed by **Amer Ali AlSeiari**. It projects a balance growing at a fixed return per period, shows when you reach a target, translates the rate into what it means over a full year, and sizes the lot for the instrument you trade.
 
-**Features:** projected balance with the worked formula, time to target with a date, the rate needed to hit the target in the same time, a linear or log growth chart, a reality check that rates any return from conservative to gamble, a lot-size translator for gold, silver, oil, forex, crypto, indices or a custom instrument, a saved plan with daily progress and a PDF export (summary, schedule and space to log your actual balance), plain-language help for every section and field, a dated period-by-period table, Arabic and English, light and dark themes, and install-to-home-screen support. One file, no libraries, no server; data stays on the user's device.
+**Features:** projected balance with the worked formula, time to target with a date, the rate needed to hit the target in the same time, a linear or log growth chart, a reality check that rates any return from conservative to extremely high risk, a lot-size translator for gold, silver, oil, forex, crypto, indices or a custom instrument, a saved plan with a daily check-in (it compares your balance with the period's target and suggests stopping, easing the lot or holding it steady) plus a daily log, a PDF export (summary, schedule and your logged balances), plain-language help for every section and field, a dated period-by-period table with the lot for each period, Arabic and English, light and dark themes, and install-to-home-screen support. One file, no libraries, no server; data stays on the user's device.
 
 **Run:** open `index.html` in any browser.
 
 **Publish free on GitHub Pages:** create an organization named after your brand, create a public repository, upload all files, then *Settings → Pages → Deploy from a branch → main → Save*. Your site appears at `https://ORG.github.io/REPO/`. For a custom domain, add a `CNAME` record for `www` pointing to `ORG.github.io` (or `A` records to 185.199.108.153, 185.199.109.153, 185.199.110.153 and 185.199.111.153), enter it under *Settings → Pages → Custom domain*, then enable *Enforce HTTPS*.
 
-**Capacity:** the page is about 33 KB compressed; GitHub Pages has a soft limit of 100 GB of bandwidth per month, which is well over a million visits.
+**Capacity:** the page is about 39 KB compressed; GitHub Pages has a soft limit of 100 GB of bandwidth per month, which is well over a million visits.
 
 **Customize:** edit `CONFIG` at the top of the script in `index.html` (`brandName`, `owner`, `siteUrl`, `repoUrl`, `channelUrl`, `defaults`). Fields start empty (zero). Preset links work with query parameters: `capital`, `rate`, `periods`, `period` (day, week, month, year), `target`, `currency`, `inst` (xau, xag, oil, fx, btc, eth, nas, us30, spx), `lang`.
 
