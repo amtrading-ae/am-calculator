@@ -19,7 +19,7 @@
 PDF<br>
 فيه الملخص والجدول والأرصدة اللي سجلتها.
 - شرح مبسط باللهجة الإماراتية لكل قسم ولكل خانة، يفتح بزر علامة الاستفهام أو زر «الشرح» فوق.
-- جدول فترة بفترة بالتواريخ واللوت المطلوب لكل فترة، مع أيام التداول فقط أو كل الأيام.
+- جدول فترة بفترة بالتواريخ واللوت المطلوب لكل فترة، مع أيام التداول فقط أو كل الأيام. ولما تسجل رصيدك يتحدث الجدول بروحه: يعلّم ✓ على الفترات اللي حققت ربحها، ويوريك كم باقي لكل فترة ولهدف الخطة، وإذا إنت سابق أو متأخر، ومتى تخلص بهالمسار.
 - عربي وإنجليزي، ووضع ليلي ونهاري حسب الجهاز، وتنضاف لشاشة الجوال مثل التطبيق.
 - ملف واحد بدون مكتبات ولا خادم، وكل البيانات تبقى في جهاز المستخدم.
 
@@ -101,7 +101,7 @@ PDF<br>
 
 ### التحمل
 
-الصفحة ملف واحد خفيف، حجمه مضغوط حوالي 39 كيلوبايت. واستضافة<br>
+الصفحة ملف واحد خفيف، حجمه مضغوط حوالي 42 كيلوبايت. واستضافة<br>
 GitHub Pages<br>
 تعطيك حد مرن 100 جيجابايت في الشهر، يعني تتحمل أكثر من مليون زيارة شهريًا بدون أي تكلفة. وما في خادم ولا قاعدة بيانات ممكن تتعطل، لأن كل الحسابات تصير في جهاز الزائر.
 
@@ -195,13 +195,13 @@ AM Trading<br>
 
 A free, open-source calculator by **AM Trading**, developed by **Amer Ali AlSeiari**. It projects a balance growing at a fixed return per period, shows when you reach a target, translates the rate into what it means over a full year, and sizes the lot for the instrument you trade.
 
-**Features:** projected balance with the worked formula, time to target with a date, the rate needed to hit the target in the same time, a linear or log growth chart, a reality check that rates any return from conservative to extremely high risk, a lot-size translator for gold, silver, oil, forex, crypto, indices or a custom instrument, a saved plan with a daily check-in (it compares your balance with the period's target and suggests stopping, easing the lot or holding it steady) plus a daily log, a PDF export (summary, schedule and your logged balances), plain-language help for every section and field, a dated period-by-period table with the lot for each period, Arabic and English, light and dark themes, and install-to-home-screen support. One file, no libraries, no server; data stays on the user's device.
+**Features:** projected balance with the worked formula, time to target with a date, the rate needed to hit the target in the same time, a linear or log growth chart, a reality check that rates any return from conservative to extremely high risk, a lot-size translator for gold, silver, oil, forex, crypto, indices or a custom instrument, a saved plan with a daily check-in (it compares your balance with the period's target and suggests stopping, easing the lot or holding it steady) plus a daily log, a PDF export (summary, schedule and your logged balances), plain-language help for every section and field, a dated period-by-period table with the lot for each period that updates with your progress (it ticks the periods you've completed, shows what's left for each period and the plan, and projects your finish date), Arabic and English, light and dark themes, and install-to-home-screen support. One file, no libraries, no server; data stays on the user's device.
 
 **Run:** open `index.html` in any browser.
 
 **Publish free on GitHub Pages:** create an organization named after your brand, create a public repository, upload all files, then *Settings → Pages → Deploy from a branch → main → Save*. Your site appears at `https://ORG.github.io/REPO/`. For a custom domain, add a `CNAME` record for `www` pointing to `ORG.github.io` (or `A` records to 185.199.108.153, 185.199.109.153, 185.199.110.153 and 185.199.111.153), enter it under *Settings → Pages → Custom domain*, then enable *Enforce HTTPS*.
 
-**Capacity:** the page is about 39 KB compressed; GitHub Pages has a soft limit of 100 GB of bandwidth per month, which is well over a million visits.
+**Capacity:** the page is about 42 KB compressed; GitHub Pages has a soft limit of 100 GB of bandwidth per month, which is well over a million visits.
 
 **Customize:** edit `CONFIG` at the top of the script in `index.html` (`brandName`, `owner`, `siteUrl`, `repoUrl`, `channelUrl`, `defaults`). Fields start empty (zero). Preset links work with query parameters: `capital`, `rate`, `periods`, `period` (day, week, month, year), `target`, `currency`, `inst` (xau, xag, oil, fx, btc, eth, nas, us30, spx), `lang`.
 
