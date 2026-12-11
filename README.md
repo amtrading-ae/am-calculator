@@ -15,7 +15,7 @@
 - رسم نمو الرصيد بمقياس خطي أو لوغاريتمي، مع خط الهدف ونقطة الوصول.
 - ميزان الواقعية: يحوّل أي عائد لما يعنيه في السنة ويعطيه تقييمًا من متحفظ إلى عالي المخاطر جدًا.
 - ترجمة الخطة إلى لوت على الذهب والفضة والنفط والفوركس والكريبتو والمؤشرات، أو أي أداة بقيمة تكتبها بنفسك.
-- خطتي: احفظ خطتك، وكل يوم اكتب رصيدك في «متابعة اليوم» والحاسبة تقولك إذا إنت ملتزم أو متقدم أو متأخر، وتنصحك توقف وترتاح أو تكمل بلوت أقل أو ما تزيد اللوت، مع سجل للأيام. ولما تتعدى هدف اليوم يطلع لك تنبيه: تسحب جزء من الربح بمبلغ مقترح وتأكد السحب، والحاسبة تكمل من رصيدك الجديد وتحسب مجموع المسحوب، أو تخلي الربح يشتغل للهدف. وتقدر تحفظها ملف<br>
+- خطتي: احفظ خطتك، وكل يوم اكتب رصيدك في «متابعة اليوم» والحاسبة تقولك إذا إنت ملتزم أو متقدم أو متأخر، وتنصحك توقف وترتاح أو تكمل بلوت أقل أو ما تزيد اللوت، مع سجل للأيام، ولو نسيت تسجل يوم تقدر تغيّر التاريخ وتسجل رصيده على يومه. ولما تتعدى هدف اليوم يطلع لك تنبيه: تسحب جزء من الربح بمبلغ مقترح وتأكد السحب، والحاسبة تكمل من رصيدك الجديد وتحسب مجموع المسحوب، أو تخلي الربح يشتغل للهدف. وتقدر تحفظها ملف<br>
 PDF<br>
 فيه الملخص والجدول والأرصدة اللي سجلتها.
 - شرح مبسط باللهجة الإماراتية لكل قسم ولكل خانة، يفتح بزر علامة الاستفهام أو زر «الشرح» فوق.
@@ -101,7 +101,7 @@ PDF<br>
 
 ### التحمل
 
-الصفحة ملف واحد خفيف، حجمه مضغوط حوالي 46 كيلوبايت. واستضافة<br>
+الصفحة ملف واحد خفيف، حجمه مضغوط حوالي 49 كيلوبايت. واستضافة<br>
 GitHub Pages<br>
 تعطيك حد مرن 100 جيجابايت في الشهر، يعني تتحمل أكثر من مليون زيارة شهريًا بدون أي تكلفة. وما في خادم ولا قاعدة بيانات ممكن تتعطل، لأن كل الحسابات تصير في جهاز الزائر.
 
@@ -195,13 +195,13 @@ AM Trading<br>
 
 A free, open-source calculator by **AM Trading**, developed by **Amer Ali AlSeiari**. It projects a balance growing at a fixed return per period, shows when you reach a target, translates the rate into what it means over a full year, and sizes the lot for the instrument you trade.
 
-**Features:** projected balance with the worked formula, time to target with a date, the rate needed to hit the target in the same time, a linear or log growth chart, a reality check that rates any return from conservative to extremely high risk, a lot-size translator for gold, silver, oil, forex, crypto, indices or a custom instrument, a saved plan with a daily check-in (it compares your balance with the period's target and suggests stopping, easing the lot or holding it steady), a notification when you beat the target that lets you withdraw part of the profit (with a suggested amount you confirm, after which the plan continues from your new balance and tracks the total withdrawn) or keep it working toward the goal, plus a daily log, a PDF export (summary, schedule and your logged balances), plain-language help for every section and field, a dated period-by-period table with the lot for each period that updates with your progress (it ticks the periods you've completed, shows what's left for each period and the plan, and projects your finish date), Arabic and English, light and dark themes, and install-to-home-screen support. One file, no libraries, no server; data stays on the user's device.
+**Features:** projected balance with the worked formula, time to target with a date, the rate needed to hit the target in the same time, a linear or log growth chart, a reality check that rates any return from conservative to extremely high risk, a lot-size translator for gold, silver, oil, forex, crypto, indices or a custom instrument, a saved plan with a daily check-in (it compares your balance with the period's target and suggests stopping, easing the lot or holding it steady; if you forget a day, change the date and log it on its own date), a notification when you beat the target that lets you withdraw part of the profit (with a suggested amount you confirm, after which the plan continues from your new balance and tracks the total withdrawn) or keep it working toward the goal, plus a daily log, a PDF export (summary, schedule and your logged balances), plain-language help for every section and field, a dated period-by-period table with the lot for each period that updates with your progress (it ticks the periods you've completed, shows what's left for each period and the plan, and projects your finish date), Arabic and English, light and dark themes, and install-to-home-screen support. One file, no libraries, no server; data stays on the user's device.
 
 **Run:** open `index.html` in any browser.
 
 **Publish free on GitHub Pages:** create an organization named after your brand, create a public repository, upload all files, then *Settings → Pages → Deploy from a branch → main → Save*. Your site appears at `https://ORG.github.io/REPO/`. For a custom domain, add a `CNAME` record for `www` pointing to `ORG.github.io` (or `A` records to 185.199.108.153, 185.199.109.153, 185.199.110.153 and 185.199.111.153), enter it under *Settings → Pages → Custom domain*, then enable *Enforce HTTPS*.
 
-**Capacity:** the page is about 46 KB compressed; GitHub Pages has a soft limit of 100 GB of bandwidth per month, which is well over a million visits.
+**Capacity:** the page is about 49 KB compressed; GitHub Pages has a soft limit of 100 GB of bandwidth per month, which is well over a million visits.
 
 **Customize:** edit `CONFIG` at the top of the script in `index.html` (`brandName`, `owner`, `siteUrl`, `repoUrl`, `channelUrl`, `defaults`). Fields start empty (zero). Preset links work with query parameters: `capital`, `rate`, `periods`, `period` (day, week, month, year), `target`, `currency`, `inst` (xau, xag, oil, fx, btc, eth, nas, us30, spx), `lang`.
 
