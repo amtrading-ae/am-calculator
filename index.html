@@ -257,6 +257,18 @@ details.sub ul{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:4px}
 #nfUndo{margin-top:4px}
 .wdx{color:var(--gold-ink);font-weight:600}
 .logw td small.wdn{color:var(--gold-ink)}
+.logw td small.lsn{color:var(--warn)}
+.nf.dn{border-color:color-mix(in srgb,var(--warn) 42%,var(--line));background:linear-gradient(165deg,color-mix(in srgb,var(--warn) 11%,var(--panel)),var(--panel) 62%);box-shadow:0 14px 34px -16px color-mix(in srgb,var(--warn) 50%,transparent),0 2px 6px rgba(0,0,0,.06)}
+.nf.dn::before{background:linear-gradient(90deg,transparent,var(--warn),transparent)}
+.dn .nf-amt b{color:var(--down)}
+.dn-q{display:block;margin-top:14px;font-size:16px;line-height:1.4}
+.dn-btns{margin-top:10px}
+.dn-btns .btn{flex:1 1 150px}
+#dnSplit{margin-top:8px}
+#dRec .nf-body{margin-top:6px}
+#dRecUndo{margin-top:4px}
+#dRec[data-k=loss] .nf-ok{background:var(--warn)}
+#dRec[data-k=fix] .nf-ok{background:var(--muted)}
 .prog-l li[data-k=wd]{--c:var(--up)}
 @media (prefers-reduced-motion:no-preference){.nf.in{animation:nfIn .55s cubic-bezier(.2,.9,.25,1.12) both}}
 @keyframes nfIn{from{opacity:0;transform:translateY(-12px) scale(.97)}to{opacity:1;transform:none}}
@@ -426,6 +438,28 @@ tr.hit td{background:var(--gold-soft);font-weight:700}
           <div><dt><span id="planEndL">هدف اليوم</span><button type="button" class="qm" aria-controls="h-end" aria-expanded="false">؟</button></dt><dd id="planEnd">—</dd><dd class="hint" id="h-end" data-i18n="h_end" hidden></dd></div>
           <div><dt><label for="planActual" id="actualL" data-i18n="actual">رصيدك اليوم</label><button type="button" class="qm" aria-controls="h-actual" aria-expanded="false">؟</button></dt><dd><input id="planActual" class="num mini wide" dir="ltr" inputmode="decimal" autocomplete="off" placeholder="0"></dd><dd class="hint" id="h-actual" data-i18n="h_actual" hidden></dd></div>
         </dl>
+        <div class="nf dn" id="dn" role="status" hidden>
+          <div class="nf-top"><svg class="nf-app" viewBox="0 0 40 40" aria-hidden="true"><rect x="1" y="1" width="38" height="38" rx="11" fill="var(--panel)" stroke="var(--gold)" stroke-width="1.5"/><path d="M8 30C17 29.5 25 25 31.5 11V31H8Z" fill="var(--gold)" opacity=".22"/><path d="M8 30C17 29.5 25 25 31.5 11" fill="none" stroke="var(--gold)" stroke-width="3" stroke-linecap="round"/><circle cx="31.5" cy="11" r="3.4" fill="var(--up)"/></svg><b dir="ltr">AM Trading</b><span class="nf-when" id="dnWhen"></span></div>
+          <div id="dnAsk">
+            <b class="nf-title" id="dnTitle"></b>
+            <p class="nf-amt"><b id="dnAmt" dir="ltr"></b><span id="dnAmtL"></span></p>
+            <p class="nf-body" id="dnBody"></p>
+            <b class="dn-q" id="dnQ"></b>
+            <div class="nf-btns dn-btns"><button type="button" class="btn" id="dnLoss"></button><button type="button" class="btn" id="dnWd"></button><button type="button" class="btn ghost" id="dnFix"></button></div>
+            <button type="button" class="link" id="dnSplit"></button>
+          </div>
+          <div id="dnForm" hidden>
+            <label class="nf-title" for="dsAmt" id="dsQ"></label>
+            <div class="wd-row"><input id="dsAmt" class="num" dir="ltr" inputmode="decimal" autocomplete="off" placeholder="0"><span class="wd-cur" id="dsCur"></span></div>
+            <p class="wd-prev" id="dsPrev"></p>
+            <div class="nf-btns"><button type="button" class="btn" id="dsOk"></button><button type="button" class="link" id="dsBack"></button></div>
+          </div>
+        </div>
+        <div class="nf" id="dRec" role="status" data-m="done" hidden>
+          <div class="nf-done-h"><span class="nf-ok" aria-hidden="true"><svg viewBox="0 0 24 24" id="dRecIco"></svg></span><b id="dRecT"></b></div>
+          <p class="nf-body" id="dRecP"></p>
+          <button type="button" class="link" id="dRecUndo"></button>
+        </div>
         <div class="nf" id="nf" role="status" hidden>
           <div class="nf-top"><svg class="nf-app" viewBox="0 0 40 40" aria-hidden="true"><rect x="1" y="1" width="38" height="38" rx="11" fill="var(--panel)" stroke="var(--gold)" stroke-width="1.5"/><path d="M8 30C17 29.5 25 25 31.5 11V31H8Z" fill="var(--gold)" opacity=".22"/><path d="M8 30C17 29.5 25 25 31.5 11" fill="none" stroke="var(--gold)" stroke-width="3" stroke-linecap="round"/><circle cx="31.5" cy="11" r="3.4" fill="var(--up)"/></svg><b id="nfApp" dir="ltr">AM Trading</b><span class="nf-when" id="nfWhen" data-i18n="nfWhen">الحين</span></div>
           <div id="nfAsk">
@@ -598,7 +632,7 @@ const TXT = {
     nfDoneT: "تم تسجيل سحب {x}", nfDoneP: "رصيدك في الحساب صار {b}، ومجموع اللي سحبته من أرباحك {t}. الخطة تكمل من رصيدك الجديد.",
     nfDoneP0: "مجموع اللي سحبته من أرباحك {t}.", nfUndoW: "تراجع",
     nfKeptT: "ربحك يشتغل لك", nfKeptP: "خليت الزيادة في الحساب، فرأس مالك الحين أكبر من المخطط.", nfUndoK: "غيّرت رأيي",
-    pgWd: "سحبت من أرباحك {x} لين الحين", lgWd: "سحب {x}", ciWdS: "· وسحبت {x}", wdTotL: "المسحوب من الأرباح",
+    pgWd: "سحبت من حسابك {x} لين الحين", lgWd: "سحب {x}", ciWdS: "· وسحبت {x}", wdTotL: "المسحوب من الحساب",
     pdfWdToday: "سجلت اليوم سحب {x} من الربح.", pdfKeptToday: "قررت اليوم تخلي الربح الزيادة يشتغل للهدف.",
     tg_day: "هدف اليوم", tg_next: "هدف يوم التداول الجاي", tg_week: "هدف هالأسبوع", tg_month: "هدف هالشهر", tg_year: "هدف هالسنة", tg_plan: "هدف الخطة", tg_first: "هدف أول فترة",
     tgp_day: "هدف يوم {w}", tgp_week: "هدف ذاك الأسبوع", tgp_month: "هدف ذاك الشهر", tgp_year: "هدف ذيك السنة",
@@ -691,7 +725,7 @@ const TXT = {
     nfDoneT: "Withdrawal of {x} recorded", nfDoneP: "Your account balance is now {b}, and you've withdrawn {t} of your profits in total. The plan continues from your new balance.",
     nfDoneP0: "You've withdrawn {t} of your profits in total.", nfUndoW: "Undo",
     nfKeptT: "Your profit is working for you", nfKeptP: "You left the extra in the account, so your capital is ahead of plan.", nfUndoK: "Changed my mind",
-    pgWd: "You've withdrawn {x} of your profits so far", lgWd: "withdrew {x}", ciWdS: "· plus {x} withdrawn", wdTotL: "Profit withdrawn",
+    pgWd: "You've withdrawn {x} from your account so far", lgWd: "withdrew {x}", ciWdS: "· plus {x} withdrawn", wdTotL: "Withdrawn from the account",
     pdfWdToday: "Today you recorded a withdrawal of {x} from your profit.", pdfKeptToday: "Today you chose to keep the extra profit working toward your goal.",
     tg_day: "today's target", tg_next: "the next trading day's target", tg_week: "this week's target", tg_month: "this month's target", tg_year: "this year's target", tg_plan: "the plan's target", tg_first: "the first period's target",
     tgp_day: "{w}'s target", tgp_week: "that week's target", tgp_month: "that month's target", tgp_year: "that year's target",
@@ -740,7 +774,7 @@ Object.assign(TXT.ar, {
   b_inputs: "هني تكتب أرقامك: رأس مالك، وكم نسبة الربح اللي تباها كل فترة، وكم فترة. ما يبالك تضغط أي زر، النتيجة تتغير بروحها أول ما تكتب. الخانات اللازمة بس رأس المال وعدد الفترات، والباقي على كيفك. وزر «تصفير» يرجّع كل شي صفر.",
   b_result: "هني تشوف وين بيوصل حسابك لو مشيت على نفس النسبة كل فترة. الرقم الكبير رصيدك في آخر المدة، وتحته المعادلة اللي انحسب منها، وتحتها ربحك ونسبتك وكم يبالك عشان توصل هدفك. والرسم يوريك كيف يكبر الحساب فترة بفترة. وترا الحساب نظري، يعني يفترض إن ما في ولا يوم خسارة.",
   b_real: "النسبة اليومية تخدع: 5% في اليوم تبين شوية، بس لو كملت عليها سنة الحساب يكبر أكثر من 200 ألف ضعف. الميزان ياخذ نسبتك ويحسب وين بتوصل لو كملت عليها سنة كاملة، وعقب يعطيها درجة من «متحفظ» لين «عالي المخاطر جدًا»، والشريط الملون نفس الدرجات من الأخضر لين الأحمر. الميزان ما يقولك بتربح أو بتخسر، بس يقيس شكثر هدفك صعب.",
-  b_plan: "لو عجبتك الأرقام، احفظها كخطة وتابعها يوم بيوم. في «متابعة اليوم» تكتب رصيدك، والحاسبة تقارنه بهدف اليوم وتقولك إذا إنت ملتزم أو متقدم أو متأخر، وتنصحك شو الأفضل: توقف وترتاح، أو تكمل بلوت أقل، أو ما تزيد اللوت. ولو تعديت هدف اليوم، يطلع لك تنبيه تختار فيه: تسحب جزء من الربح بمبلغ نقترحه عليك، أو تخليه يشتغل للهدف. ولو سحبت، تأكد المبلغ والحاسبة تكمل من رصيدك الجديد وتحسب مجموع اللي سحبته. ولو نسيت تسجل رصيد يوم قبل ما ينتهي، غيّر التاريخ في «متابعة اليوم» بالأسهم أو بالضغط عليه، وسجّل رصيده على يومه. وكل رصيد تكتبه ينحفظ في سجل الأيام وينكتب في ملف PDF. الخطة تنحفظ في جهازك بس، وما حد غيرك يشوفها.",
+  b_plan: "لو عجبتك الأرقام، احفظها كخطة وتابعها يوم بيوم. في «متابعة اليوم» تكتب رصيدك، والحاسبة تقارنه بهدف اليوم وتقولك إذا إنت ملتزم أو متقدم أو متأخر، وتنصحك شو الأفضل: توقف وترتاح، أو تكمل بلوت أقل، أو ما تزيد اللوت. ولو تعديت هدف اليوم، يطلع لك تنبيه تختار فيه: تسحب جزء من الربح بمبلغ نقترحه عليك، أو تخليه يشتغل للهدف. ولو سحبت، تأكد المبلغ والحاسبة تكمل من رصيدك الجديد وتحسب مجموع اللي سحبته. ولو نسيت تسجل رصيد يوم قبل ما ينتهي، غيّر التاريخ في «متابعة اليوم» بالأسهم أو بالضغط عليه، وسجّل رصيده على يومه. وكل رصيد تكتبه ينحفظ في سجل الأيام وينكتب في ملف PDF. الخطة تنحفظ في جهازك بس، وما حد غيرك يشوفها. ولو كتبت رصيد أقل من اللي سجلته قبل في نفس اليوم، يسألك: خسرت المبلغ في صفقات، أو سحبته من الحساب، أو بس صححت الرقم؟ وتنحفظ إجابتك في سجل الأيام وملف PDF.",
   b_gold: "هالقسم يحوّل نسبتك لشي تنفذه في المنصة: كم لوت تدخل. اختار الأداة اللي تتداولها، ذهب أو فضة أو نفط أو فوركس أو كريبتو أو مؤشرات، واكتب كم تطلع صافي من حركة السعر وكم الستوب. الأرقام هني حركة سعر مو فلوس في حسابك: الذهب والكريبتو بالدولار، والفوركس والمؤشرات بالنقاط. مثلًا كل 0.01 لوت ذهب يربحك أو يخسرك دولار واحد مع كل دولار يتحركه الذهب.",
   b_sched: "الجدول يوريك خطتك فترة بفترة: رقم الفترة، وتاريخها، وكم المفروض تربح فيها، وكم لوت تفتح فيها، ورصيدك في آخرها. الصف الذهبي هو اليوم اللي توصل فيه هدفك، والتواريخ تبدا من اليوم. عمود اللوت يكبر وحده كل فترة مع كبر رأس مالك، نفس حساب قسم «ترجمها للوت» فوق، وما يطلع إلا بعد ما تعبي الحركة الصافية وربح اللوت في ذاك القسم. ولو حفظت خطتك وسجلت رصيدك في «متابعة اليوم»، الجدول يمشي على تواريخ خطتك ويتحدث بروحه: يعلّم ✓ على كل فترة حققت ربحها، ويوريك كم باقي لك على كل فترة وعلى هدف الخطة، وإذا إنت سابق أو متأخر.",
   h_capital: "المبلغ اللي بتبدا فيه. مثلًا لو حسابك 1,000 دولار، اكتب 1000.",
@@ -763,7 +797,7 @@ Object.assign(TXT.ar, {
   h_should: "الرصيد اللي المفروض توصله بعد الفترات اللي خلصت.",
   h_end: "الرصيد اللي لازم توصله في آخر الفترة اللي إنت فيها الحين. في الخطة اليومية هذا هدف اليوم.",
   h_actual: "اكتب رصيد حسابك الحين. لو وصلت الهدف أو تعديته، الحاسبة تنصحك توقف أو تخفف اللوت، ولو تأخرت تذكرك ما تزيد اللوت.",
-  h_today: "كل يوم اكتب رصيدك هني، والحاسبة تقارنه بخطتك وتقولك وين إنت: ملتزم، متقدم، أو متأخر، وشو الأفضل تسوي. وكل رصيد تكتبه ينحفظ في سجل الأيام تحت. ولو نسيت تسجل رصيد يوم سابق، غيّر التاريخ بالأسهم أو بالضغط عليه، وسجّل رصيده على يومه.",
+  h_today: "كل يوم اكتب رصيدك هني، والحاسبة تقارنه بخطتك وتقولك وين إنت: ملتزم، متقدم، أو متأخر، وشو الأفضل تسوي. وكل رصيد تكتبه ينحفظ في سجل الأيام تحت. ولو نسيت تسجل رصيد يوم سابق، غيّر التاريخ بالأسهم أو بالضغط عليه، وسجّل رصيده على يومه. ولو كتبت رصيد أقل من اللي سجلته قبله في نفس اليوم، يطلع لك سؤال: خسرتها، ولا سحبتها، ولا بس تصحيح للرقم؟",
   h_inst: "اختار الأداة اللي تتداولها، والحاسبة تعبّي لك ربح اللوت وتغيّر وحدة الحركة: دولار للذهب والفضة والنفط والكريبتو، ونقطة للفوركس والمؤشرات.",
   h_gVal: "كم يربحك أو يخسرك لوت واحد مع كل دولار أو نقطة حركة. يتعبّى بروحه: الذهب 100، والفوركس 10، والناسداك 1. لو مواصفات منصتك غير، عدّله.",
   h_gMove: "كم تطلع صافي من حركة السعر في الفترة بعد خسارتك، بنفس وحدة الأداة. مثلًا ربحت 20 وخسرت 5، يعني صافيك 15.",
@@ -790,7 +824,7 @@ Object.assign(TXT.en, {
   b_inputs: "Enter your numbers here: your capital, the return you aim for each period, and how many periods. There is no button to press; results update as you type. Only capital and number of periods are required. Clear sets everything back to zero.",
   b_result: "This shows where your balance ends up if you earn the same return every period. The big number is your final balance, with the formula under it, then your profit, total return and what you need to reach your target. The chart shows the growth period by period. It is theoretical: it assumes no losing periods.",
   b_real: "Daily percentages are deceptive: 5% a day sounds small, yet kept up for a year it multiplies an account more than 200,000 times. The reality check works out where a full year at your rate leads and rates it from Conservative to Extremely high risk; the colored bar shows the same levels from green to red. It does not predict profit or loss; it measures how demanding your target is.",
-  b_plan: "If you like the numbers, save them as a plan and follow it day by day. In Today's check-in you enter your balance; the calculator compares it with today's target, tells you whether you are on plan, ahead or behind, and suggests what to do: stop and rest, keep going with a smaller lot, or hold your lot steady. When you beat today's target, a notification lets you choose: withdraw part of the profit, with an amount we suggest, or keep it working toward your goal. If you withdraw, confirm the amount and the calculator carries on from your new balance and keeps a running total of what you've taken out. If you forget to log a day before it ends, change the date in Today's check-in with the arrows or by tapping it, and log that day's balance on its own date. Every balance you enter is kept in the daily log and printed in the PDF. The plan stays on this device only; nobody else can see it.",
+  b_plan: "If you like the numbers, save them as a plan and follow it day by day. In Today's check-in you enter your balance; the calculator compares it with today's target, tells you whether you are on plan, ahead or behind, and suggests what to do: stop and rest, keep going with a smaller lot, or hold your lot steady. When you beat today's target, a notification lets you choose: withdraw part of the profit, with an amount we suggest, or keep it working toward your goal. If you withdraw, confirm the amount and the calculator carries on from your new balance and keeps a running total of what you've taken out. If you forget to log a day before it ends, change the date in Today's check-in with the arrows or by tapping it, and log that day's balance on its own date. Every balance you enter is kept in the daily log and printed in the PDF. The plan stays on this device only; nobody else can see it. If you enter a balance lower than the one you logged earlier the same day, you are asked what happened: did you lose the amount in trades, withdraw it from the account, or just correct the number? Your answer is kept in the daily log and the PDF.",
   b_gold: "This turns your rate into an order size on your platform. Pick what you trade, whether gold, silver, oil, forex, crypto or indices, then enter how much of the price move you capture net and your stop. These are price moves, not money in your account: gold and crypto in dollars, forex and indices in points. For example, every 0.01 lot of gold makes or loses one dollar for each dollar gold moves.",
   b_sched: "The table lays out your plan period by period: the period number, its date, the profit due in it, the lot size to open, and your balance at its end. The gold row is when you reach your target. Dates start today. The lot column grows on its own each period as your capital grows, using the same math as the Translate it to lots section above, and only appears once you fill in the net move and lot profit there. Once you save a plan and log your balance in Today's check-in, the table follows your plan's dates and updates on its own: it ticks ✓ every period whose profit you've made, shows what's left for each period and for the plan's target, and whether you're ahead or behind.",
   h_capital: "The amount you start with. If your account is 1,000 dollars, enter 1000.",
@@ -813,7 +847,7 @@ Object.assign(TXT.en, {
   h_should: "Where your balance should be after the periods completed so far.",
   h_end: "The balance to reach by the end of the current period; in a daily plan, that is today's target.",
   h_actual: "Enter your account balance now. If you reach or pass the target, it suggests stopping or trading a smaller lot; if you fall behind, it reminds you not to raise the lot.",
-  h_today: "Each day, enter your balance here. The calculator compares it with your plan, tells you whether you are on plan, ahead or behind, and what to do next. Every balance you enter is kept in the daily log below. If you forgot to log a past day, change the date with the arrows or by tapping it, and log that day's balance on its own date.",
+  h_today: "Each day, enter your balance here. The calculator compares it with your plan, tells you whether you are on plan, ahead or behind, and what to do next. Every balance you enter is kept in the daily log below. If you forgot to log a past day, change the date with the arrows or by tapping it, and log that day's balance on its own date. If you enter a balance lower than the one you logged earlier the same day, you'll be asked what happened: a loss, a withdrawal, or just a corrected number.",
   h_inst: "Pick what you trade; the calculator fills in the lot value and switches the unit: dollars for gold, silver, oil and crypto, points for forex and indices.",
   h_gVal: "How much one lot makes or loses for each dollar or point of movement. It fills in automatically: gold 100, forex 10, Nasdaq 1. Change it if your platform's specification differs.",
   h_gMove: "How much of the price move you capture, net, each period after losses, in the instrument's unit. Win 20 and lose 5, and your net is 15.",
@@ -835,12 +869,40 @@ Object.assign(TXT.en, {
   pdfCap: "The table shows the first {n} periods; the rest are on the site.", pdfPage: "Page {k} of {n}",
   c_actual: "My actual balance", c_tgt: "Target balance"
 });
+/* ====== نزول الرصيد داخل اليوم: سؤال «شو صار؟» وإيصال القرار ====== */
+Object.assign(TXT.ar, {
+  dnT: "نزل رصيدك عن آخر تسجيل", dnAmtL: "نزول عن آخر رصيد سجلته",
+  dnB1: "سجلت {f} الساعة {tm}، وبعد {dur} صار رصيدك {a}.", dnB2: "سجلت {f} يوم {d} الساعة {tm}، والحين رصيدك {a}.", dnB0: "آخر رصيد سجلته {f}، والحين رصيدك {a}.",
+  dnQ: "شو صار؟", dnLoss: "خسرتها في صفقات", dnWd: "سحبتها من الحساب", dnFix: "بس تصحيح للرقم", dnSplit: "سحبت جزء وخسرت الباقي",
+  dsQ: "كم سحبت من {x}؟", dsPrevOk: "يتسجل: سحب {w}، وخسارة {l}.", dsPrevBad: "اكتب مبلغ أكبر من صفر وأقل من {x}.", dsOk: "تأكيد التسجيل",
+  durNow: "لحظات", durAnd: " و",
+  dcLT: "تم تسجيل خسارة {x}", dcLP: "يعادل {p} من رصيدك قبل النزول.", dcLP2: "يعادل {p} من رصيدك قبل النزول، ومجموع خسائر اليوم {t}.",
+  dcLG1: "لا تعوّض الخسارة بزيادة اللوت، وكمل بلوتك المعتاد أو أقل.", dcLG2: "خسارة بهالحجم تستاهل وقفة: سكّر المنصة اليوم وراجع صفقاتك قبل ما تكمل.",
+  dcWP: "رصيدك في الحساب صار {b}. السحب ما ينحسب خسارة، ونحسبه مع رصيدك لما نقارنك بالخطة.",
+  dcMT: "تم تسجيل سحب {w} وخسارة {l}", dcMP: "من النزول ({d}) سحبت {w} وخسرت {l}، ورصيدك في الحساب صار {b}. المسحوب ما ينحسب خسارة.",
+  dcFT: "اعتمدنا رصيدك الجديد", dcFP: "ما سجلنا النزول كخسارة ولا سحب، والخطة تكمل من رصيدك {b}.", dcUndo: "تراجع",
+  ciAdj: "حسبنا معه {x} سحبتها من الحساب، لأن السحب مو خسارة.", lgLs: "خسارة {x}", pdfLsToday: "سجلت اليوم خسارة {x} من رصيدك.", pdfDwToday: "سجلت اليوم سحب {x} من الحساب."
+});
+Object.assign(TXT.en, {
+  dnT: "Your balance dropped since your last entry", dnAmtL: "below your last logged balance",
+  dnB1: "You logged {f} at {tm}, and {dur} later your balance is {a}.", dnB2: "You logged {f} on {d} at {tm}, and now your balance is {a}.", dnB0: "Your last logged balance was {f}, and now it's {a}.",
+  dnQ: "What happened?", dnLoss: "I lost it in trades", dnWd: "I withdrew it from the account", dnFix: "Just correcting the number", dnSplit: "I withdrew part and lost the rest",
+  dsQ: "How much of {x} did you withdraw?", dsPrevOk: "Will be recorded: withdrawal {w}, loss {l}.", dsPrevBad: "Enter an amount above zero and below {x}.", dsOk: "Confirm",
+  durNow: "a few moments", durAnd: " and ",
+  dcLT: "Loss of {x} recorded", dcLP: "That's {p} of your balance before the drop.", dcLP2: "That's {p} of your balance before the drop, and {t} lost in total today.",
+  dcLG1: "Don't try to win it back with a bigger lot; keep your usual lot or go smaller.", dcLG2: "A loss this size deserves a pause: close the platform for today and review your trades before you continue.",
+  dcWP: "Your account balance is now {b}. The withdrawal isn't counted as a loss, and we add it to your balance when we compare you to the plan.",
+  dcMT: "Withdrawal of {w} and loss of {l} recorded", dcMP: "Of the {d} drop, you withdrew {w} and lost {l}. Your account balance is now {b}, and the withdrawn part isn't counted as a loss.",
+  dcFT: "Your new balance is confirmed", dcFP: "The drop wasn't recorded as a loss or a withdrawal, and the plan continues from your balance of {b}.", dcUndo: "Undo",
+  ciAdj: "This counts the {x} you withdrew from the account, since a withdrawal isn't a loss.", lgLs: "lost {x}", pdfLsToday: "Today you recorded a loss of {x} from your balance.", pdfDwToday: "Today you recorded a withdrawal of {x} from the account."
+});
 const AR_FORMS = {
   day: ["يوم واحد", "يومين", "أيام", "يومًا", "يوم"], tday: ["يوم تداول واحد", "يومي تداول", "أيام تداول", "يوم تداول", "يوم تداول"],
   week: ["أسبوع واحد", "أسبوعين", "أسابيع", "أسبوعًا", "أسبوع"], month: ["شهر واحد", "شهرين", "أشهر", "شهرًا", "شهر"],
-  year: ["سنة واحدة", "سنتين", "سنوات", "سنة", "سنة"], period: ["فترة واحدة", "فترتين", "فترات", "فترة", "فترة"]
+  year: ["سنة واحدة", "سنتين", "سنوات", "سنة", "سنة"], period: ["فترة واحدة", "فترتين", "فترات", "فترة", "فترة"],
+  hour: ["ساعة واحدة", "ساعتين", "ساعات", "ساعةً", "ساعة"], min: ["دقيقة واحدة", "دقيقتين", "دقائق", "دقيقةً", "دقيقة"]
 };
-const EN_FORMS = { day: ["day", "days"], tday: ["trading day", "trading days"], week: ["week", "weeks"], month: ["month", "months"], year: ["year", "years"], period: ["period", "periods"] };
+const EN_FORMS = { day: ["day", "days"], tday: ["trading day", "trading days"], week: ["week", "weeks"], month: ["month", "months"], year: ["year", "years"], period: ["period", "periods"], hour: ["hour", "hours"], min: ["minute", "minutes"] };
 const ORDER = ["calm", "strong", "rare", "high", "severe", "gamble"];
 const LIMITS = [1.1, 1.3, 2, 10, 100, Infinity];
 const VCLS = { calm: "v-up", strong: "v-up", rare: "v-gold", high: "v-warn", severe: "v-down", gamble: "v-hot", loss: "v-down", flat: "v-mute" };
@@ -1163,14 +1225,66 @@ function kpSet(pl, k, on) {
   if (on) a.push(k);
   if (a.length) pl.kp = a; else delete pl.kp;
 }
+/* ====== نزول الرصيد داخل اليوم ======
+   pl.st[يوم] = آخر رصيد «مستقر» سجلته لذاك اليوم: {a: الرصيد، t: وقت تسجيله بالميلي ثانية، أو 0 لو ما نعرفه}.
+   لو كتبت رصيد أقل منه ووقفت عن الكتابة (أو طلعت من الخانة)، يتسجل «نزول» في pl.dr[يوم] ونسألك شو صار:
+   {t: وقت تسجيل النزول، f: الرصيد قبل، ft: وقته، a: الرصيد بعد، k: القرار، w: المسحوب}.
+   القرار k: loss خسارة، wd سحب، mix سحب وخسارة، fix تصحيح للرقم. والنزول اللي ما انجاوب مؤقت: لو غيّرت الرقم ينبدل، ولو رجع الرصيد لفوق ينشال.
+   السحب اللي ينسجل من النزول يدخل pl.wd مع r = وقت النزول، عشان نفرقه عن سحب الربح ونتراجع عنه لحاله.
+   pl.ed علامة تعديل ما انتهى بعد (اليوم ووقت آخر ضغطة)، عشان لو انقفلت الصفحة وإنت تكتب ما يضيع شي. */
+const DROP_IDLE = 1800, EPS = 0.005;
+const stOf = (pl, k) => { const x = pl && pl.st && pl.st[k]; return x && x.a > 0 ? x : null; };
+const drOf = (pl, k) => Array.isArray(pl && pl.dr && pl.dr[k]) ? pl.dr[k].filter(x => x && x.f > 0 && x.a > 0 && x.f > x.a) : [];
+const drOpen = (pl, k) => { const a = drOf(pl, k), x = a[a.length - 1]; return x && !x.k ? x : null; };
+const dropAsk = (pl, k) => { const o = drOpen(pl, k); return o && Math.abs(o.a - (logOf(pl)[k] || 0)) < EPS ? o : null; };
+const wdProf = (pl, k) => wdOf(pl).reduce((s, x) => s + (!x.r && (!k || x.d === k) ? x.a : 0), 0);
+/* السحب اللي سجلته من «شو صار؟» (فيه r) لين يوم معين: ما هو خسارة، فنحسبه مع رصيدك لما نحكم على الخطة */
+const dwTo = (pl, k) => wdOf(pl).reduce((s, x) => s + (x.r && x.d <= k ? x.a : 0), 0);
+const lossOf = (pl, k) => r2(drOf(pl, k).reduce((s, x) => s + (x.k === "loss" ? x.f - x.a : x.k === "mix" ? x.f - x.a - (x.w || 0) : 0), 0));
+/* يثبّت الرصيد المكتوب ليوم k: يقارنه بآخر رصيد مستقر، ولو صار أقل يسجل نزول (أو يعدّل النزول المفتوح) */
+function settle(pl, k, now) {
+  const v = logOf(pl)[k];
+  if (!(v > 0)) return;
+  const ev = drOf(pl, k), open = ev.length && !ev[ev.length - 1].k ? ev[ev.length - 1] : null;
+  const base = open ? { a: open.f, t: open.ft || 0 } : stOf(pl, k);
+  const st = { ...(pl.st || {}) }, dr = { ...(pl.dr || {}) };
+  let list = ev;
+  if (!base) st[k] = { a: v, t: now };
+  else if (Math.abs(v - base.a) < EPS) { if (open) { list = ev.slice(0, -1); st[k] = { a: base.a, t: base.t || 0 }; } }
+  else if (v > base.a) { if (open) list = ev.slice(0, -1); st[k] = { a: v, t: now }; }
+  else if (open) list = [...ev.slice(0, -1), { ...open, a: v, t: now }];
+  else list = [...ev, { t: now, f: base.a, ft: base.t || 0, a: v }].slice(-30);
+  if (list.length) dr[k] = list; else delete dr[k];
+  pl.st = st;
+  if (Object.keys(dr).length) pl.dr = dr; else delete pl.dr;
+}
+/* بداية تعديل على رصيد يوم: نثبّت خط الأساس للأرصدة القديمة (بدون وقت) ونعلّم إن فيه تعديل ما انتهى */
+function armEdit(pl, k) {
+  if (pl.ed && pl.ed.d !== k) { const e = pl.ed; delete pl.ed; settle(pl, e.d, e.t || Date.now()); }
+  const v = logOf(pl)[k];
+  if (v > 0 && !stOf(pl, k) && !drOpen(pl, k)) pl.st = { ...(pl.st || {}), [k]: { a: v, t: 0 } };
+  pl.ed = { d: k, t: Date.now() };
+}
+/* يثبّت التعديل اللي ما انتهى (لو فيه): يرجع true لو كان فيه شي يثبّته */
+function commitEdit() {
+  const pl = store.get(PKEY);
+  if (!pl || !pl.ed) return false;
+  const e = pl.ed;
+  delete pl.ed;
+  settle(pl, e.d, e.t || Date.now());
+  store.set(PKEY, pl);
+  return true;
+}
 /* متابعة اليوم: يقارن رصيدك بهدف الفترة ويعطي الحالة والنصيحة.
    الهامش = 10% من ربح الفترة: داخل الهامش حول الهدف = ملتزم، فوقه = تجاوز، بين بداية الفترة والهدف = ماشي، تحت بداية الفترة = متأخر، تحت رأس المال = خطر */
-function ciOf(pl, A, td, plain) {
-  if (!(A > 0) || !pl || !(pl.capital > 0) || !(pl.periods >= 1)) return null;
+function ciOf(pl, A0, td, plain, adj) {
+  if (!(A0 > 0) || !pl || !(pl.capital > 0) || !(pl.periods >= 1)) return null;
+  /* الحكم على الخطة يحسب رصيدك + اللي سحبته من «شو صار؟» (السحب مو خسارة). والرصيد الحقيقي يبقى هو اللي ينعرض */
+  const dw = adj > 0 ? adj : 0, A = A0 + dw;
   const s = parseDate(pl.start) || today(), r = pl.rate / 100, N = pl.periods, C = pl.capital, cur = pl.currency;
   /* المبلغ والعملة والنسبة بمسافات ما تنكسر، عشان ما يتقسمون على سطرين. ملف PDF ياخذ المبلغ بدون النسبة */
   const val = k => C * Math.pow(1 + r, k), M = x => moneyTxt(x) + " " + cur, MP = (x, p) => plain ? M(x) : M(x) + " (" + iso(pct(p)) + ")";
-  const base = { A, C, cur, d: A - C, rel: (A - C) / C, sub2: "" };
+  const base = { A: A0, C, cur, d: A - C, rel: (A - C) / C, sub2: "", sub3: dw > 0 ? t("ciAdj", { x: M(dw) }) : "" };
   if (td < s) return { ...base, k: "wait", title: t("ciT_wait"), short: t("ciS_wait"), sub: t("ciSub_wait", { d: fmtDate(s) }), tips: [] };
   const done = td > s ? countDone(s, td, pl.ptype, pl.tdays, N) : 0, over = done >= N;
   const startT = val(Math.min(done, N)), endT = val(over ? N : done + 1);
@@ -1204,7 +1318,7 @@ function ciOf(pl, A, td, plain) {
     tips = [lotOk ? tip("tipBehindH", "tipBehindP", { l: L(dayP) }) : tip("tipBehindH", "tipBehindP0"), tip("tipReplanH", "tipReplanP")];
   }
   /* نصايح التداول (وقف، لوت أقل...) للحين بس. يوم فات تسجّله وتشوف حالته بدون نصايح */
-  return { ...base, k, title: t("ciT_" + k), short: t("ciS_" + k), sub, sub2, tips: past ? [] : tips, endT, tgt };
+  return { ...base, k, title: t("ciT_" + k), short: t("ciS_" + k), sub, sub2, tips: past ? [] : tips, endT, tgt, ra: !over && A0 >= endT + band };
 }
 const VICO = {
   ahead: '<path d="M12 3.8l2.5 5.1 5.6.8-4.05 3.95.95 5.6L12 16.6l-5 2.65.95-5.6L3.9 9.7l5.6-.8z" fill="currentColor" stroke="none"/>',
@@ -1215,13 +1329,13 @@ const VICO = {
 };
 VICO.done = VICO.ahead; VICO.end = VICO.behind; VICO.wait = VICO.track;
 function renderVerdict(pl, A, td) {
-  const v = ciOf(pl, A, td), box = $("verdict");
+  const v = ciOf(pl, A, td, false, dwTo(pl, ymd(td))), box = $("verdict");
   box.hidden = !v;
   if (!v) return null;
   box.dataset.k = v.k;
   $("vIco").innerHTML = VICO[v.k];
   $("vTitle").textContent = v.title;
-  $("vSub").textContent = v.sub + (v.sub2 ? "\n" + v.sub2 : "");
+  $("vSub").textContent = v.sub + (v.sub2 ? "\n" + v.sub2 : "") + (v.sub3 ? "\n" + v.sub3 : "");
   const ch = $("vChg");
   ch.textContent = "";
   ch.hidden = v.k === "wait";
@@ -1248,8 +1362,9 @@ function renderVerdict(pl, A, td) {
 let nfMode = "ask", wdTouched = false, nfCtx = null;
 const NFICO = { done: '<path d="M5.5 12.5l4.2 4.2 8.8-9"/>', kept: '<path d="M12 19V5.5M6 11.5l6-6 6 6"/>' };
 function renderNotif(pl, v, td) {
-  const box = $("nf"), k = ymd(td), wT = wdSum(pl, k), M = x => moneyTxt(x) + " " + pl.currency, past = isPast(td);
-  const mode = wT > 0 ? "done" : v && v.k === "ahead" ? (kpHas(pl, k) ? "kept" : nfMode === "form" ? "form" : "ask") : "";
+  const box = $("nf"), k = ymd(td), wT = wdProf(pl, k), M = x => moneyTxt(x) + " " + pl.currency, past = isPast(td);
+  const hold = !!drOpen(pl, k) || !!(pl.ed && pl.ed.d === k);
+  const mode = hold ? "" : wT > 0 ? "done" : v && v.k === "ahead" && v.ra ? (kpHas(pl, k) ? "kept" : nfMode === "form" ? "form" : "ask") : "";
   const was = !box.hidden;
   box.hidden = !mode;
   nfCtx = null;
@@ -1261,7 +1376,7 @@ function renderNotif(pl, v, td) {
   $("nfForm").hidden = mode !== "form";
   $("nfDone").hidden = mode !== "done" && mode !== "kept";
   if (mode === "done") {
-    const bal = logOf(pl)[k], tot = wdSum(pl);
+    const bal = logOf(pl)[k], tot = wdProf(pl);
     $("nfOkIco").innerHTML = NFICO.done;
     $("nfDoneT").textContent = t("nfDoneT", { x: M(wT) });
     $("nfDoneP").textContent = bal > 0 ? t(past ? "nfDoneP2" : "nfDoneP", { b: M(bal), t: M(tot), w: fmtWd(td) }) : t("nfDoneP0", { t: M(tot) });
@@ -1306,6 +1421,90 @@ function updWd() {
   p.className = "wd-prev" + (gap < -0.005 ? " warn" : "");
   p.textContent = gap > 0.005 ? t("wdPrevUp", { b: M(after), tgt, x: M(gap) }) : gap < -0.005 ? t("wdPrevDn", { b: M(after), tgt, x: M(-gap) }) : t("wdPrevEq", { b: M(after), tgt });
 }
+/* ====== بطاقة «شو صار؟» لما ينزل رصيدك داخل اليوم، وإيصال القرار ====== */
+let dnMode = "ask", dnCtx = null;
+const DNICO = { loss: '<path d="M12 5v13.5M6 12.5l6 6 6-6"/>', wd: '<path d="M5.5 12.5l4.2 4.2 8.8-9"/>', fix: '<path d="M4.5 19.5l3.8-.9L18 8.9a2 2 0 0 0-2.8-2.8L5.4 15.8zM13.8 7.5l2.8 2.8"/>' };
+DNICO.mix = DNICO.wd;
+/* الساعة بنص عربي: الأرقام معزولة، وص أو م برا العزل */
+function clockTxt(ms) {
+  const o = lang === "ar" ? { hour: "numeric", minute: "2-digit", hour12: true } : { hour: "2-digit", minute: "2-digit", hourCycle: "h23" }, p = {};
+  for (const x of new Intl.DateTimeFormat(lang === "ar" ? "ar-u-nu-latn" : "en-GB", o).formatToParts(new Date(ms))) p[x.type] = x.value;
+  return iso(p.hour + ":" + p.minute) + (p.dayPeriod ? " " + p.dayPeriod : "");
+}
+function durTxt(ms) {
+  const m = Math.max(0, Math.round(ms / 60000));
+  if (m < 1) return t("durNow");
+  if (m < 60) return count(m, "min");
+  const h = Math.floor(m / 60), r = m % 60;
+  return count(h, "hour") + (r ? t("durAnd") + count(r, "min") : "");
+}
+/* وصف النزول: متى سجلت الرصيد السابق، وكم مرّ بين التسجيلين (مو الوقت الحين) */
+function dropBody(o, M) {
+  const f = M(o.f), a = M(o.a);
+  if (!(o.ft > 0)) return t("dnB0", { f, a });
+  if (ymd(new Date(o.ft)) === ymd(new Date(o.t))) return t("dnB1", { f, a, tm: clockTxt(o.ft), dur: durTxt(o.t - o.ft) });
+  return t("dnB2", { f, a, d: fmtShort(new Date(o.ft)), tm: clockTxt(o.ft) });
+}
+function renderDrop(pl, td) {
+  const k = ymd(td), box = $("dn"), rec = $("dRec"), cur = pl.currency, past = isPast(td), M = x => moneyTxt(x) + " " + cur;
+  const ev = drOf(pl, k), lastE = ev[ev.length - 1], bal = logOf(pl)[k] || 0;
+  const open = dropAsk(pl, k), done = lastE && lastE.k && Math.abs(lastE.a - bal) < EPS ? lastE : null;
+  const wasBox = !box.hidden, wasRec = !rec.hidden;
+  box.hidden = !open;
+  rec.hidden = !done;
+  dnCtx = null;
+  if (open) {
+    const D = r2(open.f - open.a);
+    dnCtx = { D, M };
+    if (!wasBox) { box.classList.remove("in"); void box.offsetWidth; box.classList.add("in"); }
+    $("dnWhen").textContent = past ? fmtShort(td) : t("nfWhen");
+    $("dnAsk").hidden = dnMode !== "ask";
+    $("dnForm").hidden = dnMode !== "form";
+    $("dnTitle").textContent = t("dnT");
+    $("dnAmt").textContent = "−" + M(D);
+    $("dnAmtL").textContent = t("dnAmtL");
+    $("dnBody").textContent = dropBody(open, M);
+    $("dnQ").textContent = t("dnQ");
+    for (const id of ["dnLoss", "dnWd", "dnFix", "dnSplit"]) $(id).textContent = t(id);
+    $("dsQ").textContent = t("dsQ", { x: M(D) });
+    $("dsCur").textContent = cur;
+    $("dsBack").textContent = t("wdBack");
+    if (dnMode === "form") updSplit();
+  } else dnMode = "ask";
+  if (!done) return;
+  if (!wasRec) { rec.classList.remove("in"); void rec.offsetWidth; rec.classList.add("in"); }
+  const D = r2(done.f - done.a), w = done.w || 0, tot = lossOf(pl, k), b = M(done.a);
+  let T, P;
+  if (done.k === "loss") {
+    const heavy = !past && ev[0] && tot >= ev[0].f * 0.03 - 1e-9;
+    T = t("dcLT", { x: M(D) });
+    P = t(tot > D + EPS ? "dcLP2" : "dcLP", { p: iso(pct(D / done.f)), t: M(tot) }) + (past ? "" : " " + t(heavy ? "dcLG2" : "dcLG1"));
+  } else if (done.k === "wd") {
+    T = t("nfDoneT", { x: M(D) });
+    P = t("dcWP", { b });
+  } else if (done.k === "mix") {
+    T = t("dcMT", { w: M(w), l: M(r2(D - w)) });
+    P = t("dcMP", { d: M(D), w: M(w), l: M(r2(D - w)), b });
+  } else {
+    T = t("dcFT");
+    P = t("dcFP", { b });
+  }
+  rec.dataset.k = done.k;
+  $("dRecIco").innerHTML = DNICO[done.k];
+  $("dRecT").textContent = T;
+  $("dRecP").textContent = P;
+  $("dRecUndo").textContent = t("dcUndo");
+}
+/* معاينة «سحبت جزء وخسرت الباقي»: المسحوب لازم يكون أقل من النزول كله */
+function updSplit() {
+  if (!dnCtx) return;
+  const { D, M } = dnCtx, raw = String($("dsAmt").value).trim(), W = r2(num(raw)), p = $("dsPrev"), ok = W > 0 && W < D - EPS;
+  $("dsOk").disabled = !ok;
+  $("dsOk").textContent = t("dsOk");
+  if (!ok) { p.className = "wd-prev bad"; p.textContent = raw ? t("dsPrevBad", { x: M(D) }) : ""; return; }
+  p.className = "wd-prev";
+  p.textContent = t("dsPrevOk", { w: M(W), l: M(r2(D - W)) });
+}
 function renderLog(pl) {
   const lg = logOf(pl), keys = Object.keys(lg).filter(k => parseDate(k) && lg[k] > 0).sort(), box = $("logBox");
   box.hidden = !keys.length;
@@ -1315,7 +1514,7 @@ function renderLog(pl) {
   const wd = {};
   for (const x of wdOf(pl)) wd[x.d] = (wd[x.d] || 0) + x.a;
   let prev = pl.capital;
-  const rows = keys.map(k => { const v = lg[k], c = ciOf(pl, v, parseDate(k)), w = wd[k] || 0, d = v + w - prev; prev = v; return { k, v, c, d, w }; }).reverse();
+  const rows = keys.map(k => { const v = lg[k], c = ciOf(pl, v, parseDate(k), false, dwTo(pl, k)), w = wd[k] || 0, d = v + w - prev; prev = v; return { k, v, c, d, w, ls: lossOf(pl, k) }; }).reverse();
   const tb = $("logBody");
   tb.textContent = "";
   for (const r of rows) {
@@ -1327,6 +1526,7 @@ function renderLog(pl) {
     ch.textContent = (r.d >= 0 ? "▲ " : "▼ ") + iso((r.d >= 0 ? "+" : "−") + moneyTxt(Math.abs(r.d)));
     c2.appendChild(ch);
     if (r.w > 0) { const wn = document.createElement("small"); wn.className = "wdn"; wn.textContent = t("lgWd", { x: moneyTxt(r.w) }); c2.appendChild(wn); }
+    if (r.ls > 0) { const ln = document.createElement("small"); ln.className = "lsn"; ln.textContent = t("lgLs", { x: moneyTxt(r.ls) }); c2.appendChild(ln); }
     pill.className = "pill"; pill.dataset.k = r.c ? r.c.k : "wait"; pill.textContent = r.c ? r.c.short : "—";
     c3.appendChild(pill);
     tr.append(c1, c2, c3); tb.appendChild(tr);
@@ -1377,6 +1577,7 @@ function renderPlan(p) {
   const a = logOf(pl)[ymd(td)];
   if (document.activeElement !== $("planActual")) $("planActual").value = a > 0 ? a : "";
   renderNotif(pl, renderVerdict(pl, a, td), td);
+  renderDrop(pl, td);
   renderLog(pl);
   $("planMis").hidden = samePlan(pl, p);
   $("toTable").hidden = $("verdict").hidden;
@@ -1536,6 +1737,7 @@ function init() {
   if (CURRENCIES.includes(cur)) p.currency = cur;
   if (q.has("tdays")) p.tdays = q.get("tdays") !== "0";
   writeInputs(p);
+  commitEdit();
   const lq = q.get("lang");
   setLang(lq === "en" || lq === "ar" ? lq : store.get(LKEY) || "ar");
 }
@@ -1746,7 +1948,7 @@ function buildPdf(pl) {
     title(t("pdfProgress"));
     const done = td > s ? countDone(s, td, pl.ptype, pl.tdays, N) : 0, over = done >= N, val = k => C * Math.pow(1 + r, k);
     para(td < s ? t("planWait", { d: fmtDate(s) }) : over ? t("planDone") : t("planNow", { k: F0.format(done + 1), n: F0.format(N), d: fmtDate(periodEnd(s, done + 1, pl.ptype, pl.tdays)) }), { w: 600, sz: 10.5 });
-    const should = val(Math.min(done, N)), lg = logOf(pl), ci = ciOf(pl, lg[ymd(td)], td, true);
+    const should = val(Math.min(done, N)), lg = logOf(pl), ci = ciOf(pl, lg[ymd(td)], td, true, dwTo(pl, ymd(td)));
     row(t("capital"), moneyStr(C, cur));
     row(t("shouldNow"), moneyStr(should, cur));
     row(capFirst(t(tgtKey(pl, s, done, over, td))), moneyStr(val(over ? N : done + 1), cur));
@@ -1756,16 +1958,19 @@ function buildPdf(pl) {
       row(t("actual"), moneyStr(ci.A, cur), { c: col });
       if (ci.k !== "wait") row(t("ciChgL"), (up ? "+" : "−") + moneyStr(Math.abs(ci.d), cur) + "  (" + (up ? "+" : "−") + pct(Math.abs(ci.rel)) + ")", { c: up ? K.up : K.down });
     }
-    const wAll = wdSum(pl), wDay = wdSum(pl, ymd(td));
+    const wAll = wdSum(pl), wDay = wdProf(pl, ymd(td));
     if (wAll > 0) row(t("wdTotL"), moneyStr(wAll, cur), { c: K.goldInk });
     if (pg.A > 0) {
       row(t("pgGotL"), F0.format(pg.got) + " / " + F0.format(N), { c: pg.got > 0 ? K.up : K.ink });
       row(t("pgEndL"), pg.got >= N ? t("reached") : moneyStr(val(N) - pg.A, cur));
     }
     if (ci) {
-      para([ci.title, ci.sub, ci.sub2].filter(Boolean).join(" · "), { w: 700, sz: 11, c: col });
+      para([ci.title, ci.sub, ci.sub2, ci.sub3].filter(Boolean).join(" · "), { w: 700, sz: 11, c: col });
       if (wDay > 0) para(t("pdfWdToday", { x: moneyStr(wDay, cur) }), { w: 600, sz: 10, c: K.goldInk });
       else if (ci.k === "ahead" && kpHas(pl, ymd(td))) para(t("pdfKeptToday"), { w: 600, sz: 10, c: K.goldInk });
+      const dw = r2(wdSum(pl, ymd(td)) - wDay), dls = lossOf(pl, ymd(td));
+      if (dw > 0) para(t("pdfDwToday", { x: moneyStr(dw, cur) }), { w: 600, sz: 10, c: K.goldInk });
+      if (dls > 0) para(t("pdfLsToday", { x: moneyStr(dls, cur) }), { w: 600, sz: 10, c: K.warn });
       for (const tp of ci.tips) para("• " + tp.h + ": " + tp.p, { sz: 9.5 });
     }
     if (fineLater) para(t("fine"), { sz: 9, c: K.muted });
@@ -1860,7 +2065,7 @@ $("planSave").addEventListener("click", () => {
 $("planReplace").addEventListener("click", () => {
   const pl = store.get(PKEY);
   if (!pl || !last) return;
-  store.set(PKEY, planOf(last.p, { start: pl.start, log: logOf(pl), wd: wdOf(pl), kp: kpOf(pl).length ? kpOf(pl) : undefined }));
+  store.set(PKEY, planOf(last.p, { start: pl.start, log: logOf(pl), wd: wdOf(pl), kp: kpOf(pl).length ? kpOf(pl) : undefined, st: pl.st, dr: pl.dr }));
   render();
 });
 $("planLoad").addEventListener("click", () => {
@@ -1886,18 +2091,30 @@ $("planStart2").addEventListener("change", () => {
   renderPlan(readInputs());
   renderTable(true);
 });
+const nfRefresh = () => { renderPlan(readInputs()); renderTable(true); };
+/* الرصيد اللي تكتبه يتثبّت لما تطلع من الخانة أو تضغط إدخال أو توقف عن الكتابة لحظة، وبعدها نقارنه بآخر رصيد سجلته */
+let dropTimer = 0;
+function commitNow() {
+  clearTimeout(dropTimer);
+  dropTimer = 0;
+  if (commitEdit()) nfRefresh();
+}
 $("planActual").addEventListener("input", () => {
   const pl = store.get(PKEY);
   if (!pl) return;
   const v = num($("planActual").value), lg = { ...logOf(pl) }, k = ymd(ciTd(pl));
+  armEdit(pl, k);
   if (v > 0) lg[k] = v; else delete lg[k];
   pl.log = lg;
   delete pl.actual;
   store.set(PKEY, pl);
+  clearTimeout(dropTimer);
+  dropTimer = setTimeout(commitNow, DROP_IDLE);
   renderPlan(readInputs());
   renderTable(true);
 });
-const nfRefresh = () => { renderPlan(readInputs()); renderTable(true); };
+$("planActual").addEventListener("blur", commitNow);
+$("planActual").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); $("planActual").blur(); } });
 $("nfWd").addEventListener("click", () => { nfMode = "form"; wdTouched = false; renderPlan(readInputs()); });
 $("nfKeep").addEventListener("click", () => {
   const pl = store.get(PKEY);
@@ -1916,6 +2133,8 @@ $("wdOk").addEventListener("click", () => {
   if (!pl || !(A > 0) || !(W > 0) || W >= A) return;
   pl.log = { ...logOf(pl), [k]: r2(A - W) };
   pl.wd = [...wdOf(pl), { d: k, a: W }];
+  pl.st = { ...(pl.st || {}), [k]: { a: pl.log[k], t: Date.now() } };
+  delete pl.ed;
   kpSet(pl, k, false);
   store.set(PKEY, pl);
   nfMode = "ask"; wdTouched = false;
@@ -1924,21 +2143,62 @@ $("wdOk").addEventListener("click", () => {
 $("nfUndo").addEventListener("click", () => {
   const pl = store.get(PKEY), k = ymd(ciTd(pl));
   if (!pl) return;
-  const w = wdSum(pl, k);
+  const w = wdProf(pl, k);
   if (w > 0) {
     const lg = { ...logOf(pl) };
-    if (lg[k] > 0) lg[k] = r2(lg[k] + w);
+    if (lg[k] > 0) { lg[k] = r2(lg[k] + w); pl.st = { ...(pl.st || {}), [k]: { a: lg[k], t: Date.now() } }; }
     pl.log = lg;
-    pl.wd = wdOf(pl).filter(x => x.d !== k);
+    pl.wd = wdOf(pl).filter(x => x.d !== k || x.r);
+    delete pl.ed;
   } else kpSet(pl, k, false);
   store.set(PKEY, pl);
   nfMode = "ask";
   nfRefresh();
 });
+/* قرار نزول الرصيد المفتوح: loss خسارة، wd سحب، mix سحب جزء وخسارة الباقي، fix تصحيح للرقم. w المبلغ المسحوب في mix */
+function dropDecide(kind, w) {
+  const pl = store.get(PKEY);
+  if (!pl) return;
+  const k = ymd(ciTd(pl)), o = dropAsk(pl, k);
+  if (!o) return;
+  const D = r2(o.f - o.a), ev = drOf(pl, k), x = { ...o, k: kind };
+  if (kind === "wd") x.w = D;
+  else if (kind === "mix") { if (!(w > 0 && w < D - EPS)) return; x.w = w; }
+  if (x.w > 0) pl.wd = [...wdOf(pl), { d: k, a: x.w, r: o.t }];
+  pl.dr = { ...(pl.dr || {}), [k]: [...ev.slice(0, -1), x] };
+  pl.st = { ...(pl.st || {}), [k]: { a: o.a, t: o.t } };
+  store.set(PKEY, pl);
+  dnMode = "ask";
+  nfRefresh();
+}
+/* التراجع عن القرار: يرجع السؤال مفتوح، ويشيل السحب اللي انسجل معه (الرصيد نفسه ما يتغير) */
+function dropUndo() {
+  const pl = store.get(PKEY);
+  if (!pl) return;
+  const k = ymd(ciTd(pl)), ev = drOf(pl, k), l = ev[ev.length - 1];
+  if (!l || !l.k) return;
+  const x = { ...l };
+  delete x.k;
+  delete x.w;
+  pl.dr = { ...(pl.dr || {}), [k]: [...ev.slice(0, -1), x] };
+  pl.wd = wdOf(pl).filter(y => !(y.d === k && y.r === l.t));
+  pl.st = { ...(pl.st || {}), [k]: { a: l.f, t: l.ft || 0 } };
+  store.set(PKEY, pl);
+  dnMode = "ask";
+  nfRefresh();
+}
+$("dnLoss").addEventListener("click", () => dropDecide("loss"));
+$("dnWd").addEventListener("click", () => dropDecide("wd"));
+$("dnFix").addEventListener("click", () => dropDecide("fix"));
+$("dnSplit").addEventListener("click", () => { dnMode = "form"; $("dsAmt").value = ""; renderPlan(readInputs()); });
+$("dsBack").addEventListener("click", () => { dnMode = "ask"; renderPlan(readInputs()); });
+$("dsAmt").addEventListener("input", updSplit);
+$("dsOk").addEventListener("click", () => dropDecide("mix", r2(num($("dsAmt").value))));
+$("dRecUndo").addEventListener("click", dropUndo);
 /* اختيار اليوم في «متابعة اليوم»: الأسهم أو الضغط على التاريخ، وزر الرجوع لليوم */
 function setCiDay(d) {
   ciDay = d && isPast(d) ? ymd(d) : null;
-  nfMode = "ask"; wdTouched = false;
+  nfMode = "ask"; wdTouched = false; dnMode = "ask";
   $("planActual").blur();
   renderPlan(readInputs());
 }
@@ -1959,8 +2219,11 @@ function dayTick() {
   renderPlan(readInputs());
   renderTable(true);
 }
-document.addEventListener("visibilitychange", () => { if (!document.hidden) dayTick(); });
-for (const ev of ["focus", "pageshow"]) window.addEventListener(ev, dayTick);
+/* لو الصفحة انقفلت أو انتقلت لتطبيق ثاني وإنت تكتب، نثبّت الرقم. ولو رجعنا لعلامة تعديل قديمة (انقفلت الصفحة فجأة) نثبّتها بدون ما نقاطعك وإنت تكتب */
+const recoverEdit = () => { if (document.activeElement !== $("planActual")) commitNow(); };
+document.addEventListener("visibilitychange", () => { if (document.hidden) commitNow(); else { recoverEdit(); dayTick(); } });
+window.addEventListener("pagehide", commitNow);
+for (const ev of ["focus", "pageshow"]) window.addEventListener(ev, () => { recoverEdit(); dayTick(); });
 setInterval(dayTick, 30000);
 $("toTable").addEventListener("click", () => {
   const box = $("schedBox");
